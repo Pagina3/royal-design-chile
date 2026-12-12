@@ -96,7 +96,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [rut, setRut] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('+56 9 ');
-  const [region, setRegion] = useState('Región Metropolitana');
+  const [region, setRegion] = useState('Coquimbo');
   const [comuna, setComuna] = useState('');
   const [address, setAddress] = useState('');
   const [documentType, setDocumentType] = useState<'boleta' | 'factura'>('boleta');
@@ -340,7 +340,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <Lock size={18} color="var(--gold-dark)" />
             <h3 style={{ margin: 0, fontFamily: 'var(--font-serif)', fontSize: '24px' }}>
-              {step === 'form' && 'Finalizar Compra · Royal Design Chile'}
+              {step === 'form' && 'Finalizar Compra · Maestri Vodnizza'}
               {step === 'gateway_sim' && 'Pasarela de Pago Segura'}
               {step === 'receipt' && 'Comprobante de Pedido'}
             </h3>
@@ -414,7 +414,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       className="form-input"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+56 9 8765 4321"
+                      placeholder="+56 9 9790 2291"
                     />
                   </div>
 
@@ -447,7 +447,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       className="form-input"
                       value={comuna}
                       onChange={(e) => setComuna(e.target.value)}
-                      placeholder="Ej: Vitacura"
+                      placeholder="Ej: La Serena / Coquimbo"
                     />
                   </div>
 
@@ -462,7 +462,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       className="form-input"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      placeholder="Ej: Av. Vitacura 4200, Depto 802"
+                      placeholder="Ej: Av. del Mar 1450, La Serena"
                     />
                   </div>
 
@@ -635,7 +635,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       </div>
                       <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
                         Ahorra {formatCLP(Math.round(subtotal * 0.05))} transfiriendo directo a
-                        Royal Design Chile SpA.
+                        Maestri Vodnizza SpA.
                       </span>
                     </div>
                   </label>
@@ -762,7 +762,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   textAlign: 'center',
                 }}
               >
-                Transacción protegida · Royal Design Chile SpA
+                Transacción protegida · Maestri Vodnizza SpA
               </p>
             </div>
           </form>
@@ -1116,7 +1116,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </button>
               <a
                 href={buildWhatsAppUrl(
-                  `Hola Royal Design Chile, acabo de generar el pedido *${orderReceipt.orderId}* por ${formatCLP(
+                  `Hola Maestri Vodnizza, acabo de generar el pedido *${orderReceipt.orderId}* por ${formatCLP(
                     orderReceipt.amounts.total
                   )} a nombre de ${orderReceipt.customer.fullName}. Deseo coordinar fabricación y despacho.`
                 )}

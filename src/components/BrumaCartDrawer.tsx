@@ -25,13 +25,13 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
 
   if (!isDrawerOpen) return null;
 
-  const remainingForFreeRm = Math.max(0, STORE_CONFIG.freeRmShippingThreshold - subtotal);
+  const remainingForFreeLocal = Math.max(0, STORE_CONFIG.freeLocalShippingThreshold - subtotal);
   const transferSubtotal = Math.round(subtotal * 0.95);
 
   const cartWaMessage =
     items.length > 0
       ? [
-          'Hola Royal Design Chile, quiero consultar por los siguientes sillones de mi bolsa:',
+          'Hola Maestri Vodnizza, quiero consultar por los siguientes sillones de mi bolsa:',
           ...items.map(
             (i) =>
               `• ${i.quantity}× ${i.name} (${i.colorName}, ${i.sizeLabel}) - ${formatCLP(
@@ -40,7 +40,7 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
           ),
           `Total estimado: ${formatCLP(subtotal)}`,
         ].join('\n')
-      : 'Hola Royal Design Chile, necesito asesoría para elegir un sillón.';
+      : 'Hola Maestri Vodnizza, necesito asesoría para elegir un sillón.';
 
   return (
     <div
@@ -53,7 +53,7 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
       <aside className="bruma-drawer" onClick={(e) => e.stopPropagation()}>
         <div className="drawer-inner">
           <div className="drawer-head">
-            <p className="drawer-kicker">TU SELECCIÓN ROYAL DESIGN</p>
+            <p className="drawer-kicker">TU SELECCIÓN MAESTRI VODNIZZA</p>
             <button
               type="button"
               className="drawer-close"
@@ -76,14 +76,14 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
                 color: '#4c4234',
               }}
             >
-              {remainingForFreeRm === 0 ? (
+              {remainingForFreeLocal === 0 ? (
                 <span>
-                  <strong>Despacho gratuito desbloqueado</strong> en toda la Región Metropolitana.
+                  <strong>Despacho gratuito desbloqueado</strong> en La Serena y Coquimbo.
                 </span>
               ) : (
                 <span>
-                  Te faltan <strong>{formatCLP(remainingForFreeRm)}</strong> para despacho sin
-                  costo en Región Metropolitana.
+                  Te faltan <strong>{formatCLP(remainingForFreeLocal)}</strong> para despacho sin
+                  costo en La Serena y Coquimbo.
                 </span>
               )}
             </div>

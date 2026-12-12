@@ -52,7 +52,7 @@ export const BrumaCustomSection: React.FC = () => {
 
   const whatsappMessage = useMemo(() => {
     const lines = [
-      'Hola *Royal Design Chile*, deseo cotizar un *Sillón a la Medida*:',
+      'Hola *Maestri Vodnizza*, deseo cotizar un *Sillón a la Medida*:',
       '',
       `• *Modelo / Tipo:* ${sofaType}`,
       `• *Largo total:* ${widthCm || 'Por definir'} cm`,
@@ -121,19 +121,20 @@ export const BrumaCustomSection: React.FC = () => {
         }}
       >
         Adaptamos largo, profundidad, firmeza de espuma HR-35 y tapicería europea a tus planos.
-        Completa tu especificación y envíala directo por WhatsApp a nuestro taller en Vitacura.
+        Completa tu especificación y envíala directo por WhatsApp a nuestras sucursales de La Serena
+        y Coquimbo.
       </p>
 
       <div className="custom-atelier-grid">
         <div className="atelier-showcase">
           <img
             src="./images/atelier-tapiceria.jpg"
-            alt="Muestrario de telas europeas y maderas nobles en Royal Design Chile"
+            alt="Muestrario de telas europeas y maderas nobles en Maestri Vodnizza"
           />
           <div className="atelier-showcase__body">
             <div>
               <p className="section-kicker" style={{ marginBottom: '8px' }}>
-                PROTOCOLO ATELIER CHILE
+                PROTOCOLO ATELIER · LA SERENA &amp; COQUIMBO
               </p>
               <strong
                 style={{
@@ -336,7 +337,7 @@ export const BrumaCustomSection: React.FC = () => {
                 className="form-input"
                 value={comuna}
                 onChange={(e) => setComuna(e.target.value)}
-                placeholder="Ej: Las Condes / Viña del Mar"
+                placeholder="Ej: La Serena / Coquimbo"
               />
             </div>
 

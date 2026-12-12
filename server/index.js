@@ -41,7 +41,7 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
-    service: 'royal-design-chile-api',
+    service: 'maestri-vodnizza-api',
     timestamp: new Date().toISOString(),
   });
 });
@@ -343,5 +343,5 @@ if (fs.existsSync(distDir)) {
 }
 
 app.listen(PORT, () => {
-  console.log(`Royal Design Chile API escuchando en http://localhost:${PORT}`);
+  console.log(`Maestri Vodnizza API escuchando en http://localhost:${PORT}`);
 });

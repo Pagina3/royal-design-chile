@@ -56,7 +56,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
   const unitPrice = product.basePrice + activeSize.priceDelta;
 
   const waUrl = buildWhatsAppUrl(
-    `Hola Royal Design Chile, me interesa el modelo *${product.name}* (SKU ${product.sku}) en tapiz *${activeColor.name} (${activeColor.fabric})*, pero necesito cotizarlo *a la medida*.`
+    `Hola *Maestri Vodnizza*, me interesa el modelo *${product.name}* (SKU ${product.sku}) en tapiz *${activeColor.name} (${activeColor.fabric})*, pero necesito cotizarlo *a la medida*.`
   );
 
   const handleAddWithFly = () => {

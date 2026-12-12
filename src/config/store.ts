@@ -1,29 +1,54 @@
+export interface StoreBranch {
+  id: string;
+  name: string;
+  city: string;
+  hours: string;
+  note: string;
+}
+
 export const STORE_CONFIG = {
-  brandName: 'Royal Design Chile',
+  brandName: 'Maestri Vodnizza',
   tagline: 'Alta Tapicería & Sillones a la Medida',
-  whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '56987654321',
-  whatsappDisplay: '+56 9 8765 4321',
-  email: 'contacto@royaldesignchile.cl',
-  showroomAddress: 'Av. Alonso de Córdova 3890, Vitacura, Santiago',
+  whatsappNumber: (import.meta.env.VITE_WHATSAPP_NUMBER as string) || '56997902291',
+  whatsappDisplay: '+56 9 9790 2291',
+  email: 'contacto@maestrivodnizza.cl',
+  showroomAddress: '2 Sucursales: La Serena & Coquimbo, Región de Coquimbo',
   showroomHours: 'Lunes a Sábado · 10:00 a 19:30 hrs',
   freeRmShippingThreshold: 1000000,
+  freeLocalShippingThreshold: 1000000,
+  branches: [
+    {
+      id: 'la-serena',
+      name: 'Sucursal La Serena',
+      city: 'La Serena · Región de Coquimbo',
+      hours: 'Lunes a Sábado · 10:00 a 19:30 hrs',
+      note: 'Showroom principal, muestrario de telas europeas y asesoría para proyectos a la medida.',
+    },
+    {
+      id: 'coquimbo',
+      name: 'Sucursal Coquimbo',
+      city: 'Coquimbo · Región de Coquimbo',
+      hours: 'Lunes a Sábado · 10:00 a 19:30 hrs',
+      note: 'Exhibición permanente de sofás, seccionales, poltronas y retiro / despacho regional.',
+    },
+  ] as StoreBranch[],
 };
 
 export const CHILE_REGIONS: { name: string; shippingClp: number }[] = [
-  { name: 'Región Metropolitana', shippingClp: 29990 },
-  { name: 'Valparaíso', shippingClp: 49990 },
-  { name: "O'Higgins", shippingClp: 49990 },
-  { name: 'Coquimbo', shippingClp: 59990 },
+  { name: 'Coquimbo', shippingClp: 19990 },
+  { name: 'Región Metropolitana', shippingClp: 39990 },
+  { name: 'Valparaíso', shippingClp: 44990 },
+  { name: 'Atacama', shippingClp: 49990 },
+  { name: "O'Higgins", shippingClp: 54990 },
   { name: 'Maule', shippingClp: 59990 },
   { name: 'Ñuble', shippingClp: 64990 },
   { name: 'Biobío', shippingClp: 69990 },
-  { name: 'La Araucanía', shippingClp: 69990 },
-  { name: 'Atacama', shippingClp: 69990 },
-  { name: 'Los Ríos', shippingClp: 74990 },
+  { name: 'La Araucanía', shippingClp: 74990 },
+  { name: 'Antofagasta', shippingClp: 69990 },
+  { name: 'Los Ríos', shippingClp: 79990 },
   { name: 'Los Lagos', shippingClp: 79990 },
-  { name: 'Antofagasta', shippingClp: 79990 },
-  { name: 'Tarapacá', shippingClp: 84990 },
-  { name: 'Arica y Parinacota', shippingClp: 89990 },
+  { name: 'Tarapacá', shippingClp: 79990 },
+  { name: 'Arica y Parinacota', shippingClp: 84990 },
   { name: 'Aysén', shippingClp: 89990 },
   { name: 'Magallanes', shippingClp: 89990 },
 ];
@@ -38,13 +63,13 @@ export function formatCLP(amount: number): string {
 
 export function calculateShippingEstimate(regionName: string, subtotal: number): number {
   if (
-    regionName === 'Región Metropolitana' &&
-    subtotal >= STORE_CONFIG.freeRmShippingThreshold
+    regionName === 'Coquimbo' &&
+    subtotal >= STORE_CONFIG.freeLocalShippingThreshold
   ) {
     return 0;
   }
   const found = CHILE_REGIONS.find((r) => r.name === regionName);
-  return found ? found.shippingClp : 69990;
+  return found ? found.shippingClp : 59990;
 }
 
 export function buildWhatsAppUrl(message: string): string {

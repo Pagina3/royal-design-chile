@@ -43,7 +43,7 @@ export interface SofaProduct {
 export const PRODUCTS: SofaProduct[] = [
   {
     id: 'sofa-vitacura-esmeralda',
-    sku: 'RDC-VIT-301',
+    sku: 'MV-VIT-301',
     name: 'Sofá Vitacura Velvet',
     category: 'Sofás 3 Cuerpos',
     tag: 'Colección Insignia',
@@ -75,7 +75,7 @@ export const PRODUCTS: SofaProduct[] = [
   },
   {
     id: 'seccional-cordillera-arena',
-    sku: 'RDC-COR-402',
+    sku: 'MV-COR-402',
     name: 'Seccional Cordillera Lino',
     category: 'Seccionales',
     tag: 'Más Solicitado',
@@ -107,7 +107,7 @@ export const PRODUCTS: SofaProduct[] = [
   },
   {
     id: 'poltrona-providencia-cuero',
-    sku: 'RDC-PRV-105',
+    sku: 'MV-PRV-105',
     name: 'Poltrona Providencia Cuero',
     category: 'Poltronas',
     tag: 'Cuero 100% Natural',
@@ -137,7 +137,7 @@ export const PRODUCTS: SofaProduct[] = [
   },
   {
     id: 'poltrona-las-condes-boucle',
-    sku: 'RDC-LCD-108',
+    sku: 'MV-LCD-108',
     name: 'Poltrona Las Condes Bouclé',
     category: 'Poltronas',
     tag: 'Entrega Prioritaria',
@@ -167,7 +167,7 @@ export const PRODUCTS: SofaProduct[] = [
   },
   {
     id: 'sofa-lo-barnechea-grafito',
-    sku: 'RDC-LBA-312',
+    sku: 'MV-LBA-312',
     name: 'Sofá Lo Barnechea Grafito',
     category: 'Sofás 3 Cuerpos',
     tag: 'Pet-Friendly',
@@ -198,7 +198,7 @@ export const PRODUCTS: SofaProduct[] = [
   },
   {
     id: 'chaise-costanera-terracota',
-    sku: 'RDC-COS-201',
+    sku: 'MV-COS-201',
     name: 'Chaise Longue Costanera',
     category: 'Chaise Longue',
     tag: 'Edición Atelier',
@@ -228,7 +228,7 @@ export const PRODUCTS: SofaProduct[] = [
   },
   {
     id: 'seccional-andes-modular',
-    sku: 'RDC-AND-410',
+    sku: 'MV-AND-410',
     name: 'Seccional Andes Modular U',
     category: 'Seccionales',
     tag: 'Formato Familiar',
@@ -236,7 +236,7 @@ export const PRODUCTS: SofaProduct[] = [
     shortDesc:
       'Gran seccional configurable en U para 6 a 7 personas con módulos independientes y lino premium.',
     fullDesc:
-      'Nuestro formato más amplio para salas de estar familiares y casas en el sector oriente o regiones. Cada módulo se conecta mediante anclajes metálicos ocultos para reconfigurar cuando lo necesite.',
+      'Nuestro formato más amplio para salas de estar familiares y casas en La Serena, Coquimbo y todo Chile. Cada módulo se conecta mediante anclajes metálicos ocultos para reconfigurar cuando lo necesite.',
     image: './images/hero-sofa.jpg',
     leadTime: '18 a 22 días hábiles',
     colors: [

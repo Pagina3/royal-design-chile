@@ -51,9 +51,9 @@ const LOCAL_BANK_ACCOUNT = {
   bankName: 'Banco Santander Chile',
   accountType: 'Cuenta Corriente',
   accountNumber: '0-000-7482910-4',
-  holderName: 'Royal Design Chile SpA',
+  holderName: 'Maestri Vodnizza SpA',
   rut: '77.482.910-K',
-  email: 'pagos@royaldesignchile.cl',
+  email: 'pagos@maestrivodnizza.cl',
   discountPercent: 5,
   expirationHours: 48,
 };
@@ -93,7 +93,7 @@ function buildLocalOrder(
 
   const randomPart = Math.floor(1000 + Math.random() * 9000);
   const suffix = String(Date.now()).slice(-3);
-  const orderId = `RDC-2026-${randomPart}${suffix}`;
+  const orderId = `MV-2026-${randomPart}${suffix}`;
   const now = new Date().toISOString();
 
   const order: OrderRecord = {

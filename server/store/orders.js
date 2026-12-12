@@ -7,20 +7,20 @@ const DATA_DIR = path.resolve(__dirname, '../data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 
 export const SHIPPING_RATES_CLP = {
-  'Región Metropolitana': 29990,
-  'Valparaíso': 49990,
-  "O'Higgins": 49990,
+  'Coquimbo': 19990,
+  'Región Metropolitana': 39990,
+  'Valparaíso': 44990,
+  "O'Higgins": 54990,
   'Maule': 59990,
   'Biobío': 69990,
   'Ñuble': 64990,
-  'La Araucanía': 69990,
-  'Los Ríos': 74990,
+  'La Araucanía': 74990,
+  'Los Ríos': 79990,
   'Los Lagos': 79990,
-  'Coquimbo': 59990,
-  'Atacama': 69990,
-  'Antofagasta': 79990,
-  'Tarapacá': 84990,
-  'Arica y Parinacota': 89990,
+  'Atacama': 49990,
+  'Antofagasta': 69990,
+  'Tarapacá': 79990,
+  'Arica y Parinacota': 84990,
   'Aysén': 89990,
   'Magallanes': 89990,
 };
@@ -54,10 +54,10 @@ function writeAllOrders(orders) {
 }
 
 export function calculateShippingClp(region, subtotal) {
-  if (region === 'Región Metropolitana' && subtotal >= FREE_RM_SHIPPING_THRESHOLD) {
+  if (region === 'Coquimbo' && subtotal >= FREE_RM_SHIPPING_THRESHOLD) {
     return 0;
   }
-  return SHIPPING_RATES_CLP[region] ?? 69990;
+  return SHIPPING_RATES_CLP[region] ?? 59990;
 }
 
 export function calculateTotals({ items, region, paymentMethod }) {
@@ -67,7 +67,7 @@ export function calculateTotals({ items, region, paymentMethod }) {
     return {
       productId: String(item.productId || ''),
       sku: String(item.sku || ''),
-      name: String(item.name || 'Sillón Royal Design'),
+      name: String(item.name || 'Sillón Maestri Vodnizza'),
       colorName: String(item.colorName || ''),
       sizeLabel: String(item.sizeLabel || ''),
       unitPrice,
@@ -95,13 +95,13 @@ export function calculateTotals({ items, region, paymentMethod }) {
 export function generateOrderId() {
   const randomPart = Math.floor(1000 + Math.random() * 9000);
   const timeSuffix = String(Date.now()).slice(-3);
-  return `RDC-2026-${randomPart}${timeSuffix}`;
+  return `MV-2026-${randomPart}${timeSuffix}`;
 }
 
 export function createOrder({ customer, items, paymentMethod, gatewayMeta = {} }) {
   const totals = calculateTotals({
     items,
-    region: customer?.region || 'Región Metropolitana',
+    region: customer?.region || 'Coquimbo',
     paymentMethod,
   });
 
@@ -123,7 +123,7 @@ export function createOrder({ customer, items, paymentMethod, gatewayMeta = {} }
       rut: String(customer?.rut || '').trim(),
       email: String(customer?.email || '').trim(),
       phone: String(customer?.phone || '').trim(),
-      region: String(customer?.region || 'Región Metropolitana').trim(),
+      region: String(customer?.region || 'Coquimbo').trim(),
       comuna: String(customer?.comuna || '').trim(),
       address: String(customer?.address || '').trim(),
       documentType: customer?.documentType === 'factura' ? 'factura' : 'boleta',

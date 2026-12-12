@@ -12,23 +12,23 @@ export const BrumaHeader: React.FC<BrumaHeaderProps> = ({ bagRef, bagBumping }) 
 
   return (
     <header className="header">
-      <a className="brand" href="#proceso" aria-label="Royal Design Chile, inicio">
-        <i>royal</i>
-        <span>DESIGN CHILE</span>
-        <small>VITACURA · SANTIAGO</small>
+      <a className="brand" href="#proceso" aria-label="Maestri Vodnizza, inicio">
+        <i>maestri</i>
+        <span>VODNIZZA</span>
+        <small>LA SERENA · COQUIMBO</small>
       </a>
 
       <nav aria-label="Principal">
         <a href="#proceso">PROCESO</a>
         <a href="#catalogo">CATÁLOGO</a>
         <a href="#a-la-medida">A LA MEDIDA</a>
-        <a href="#visitanos">SHOWROOM</a>
+        <a href="#visitanos">SUCURSALES</a>
       </nav>
 
       <div className="header-end">
         <span className="status">
           <b />
-          SHOWROOM ABIERTO · A MEDIDA
+          2 SUCURSALES · LA SERENA &amp; COQUIMBO
         </span>
 
         <button

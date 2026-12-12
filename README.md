@@ -1,6 +1,6 @@
-# Royal Design Chile
+# Maestri Vodnizza
 
-Tienda online de alta tapicería, sofás, seccionales y poltronas de autor en Chile, con carrito de compras multi-pasarela (**Transbank Webpay Plus**, **Mercado Pago / Mercado Libre**, **Khipu** y **Transferencia Bancaria con 5% de descuento**) y un configurador interactivo de **Sillones a la Medida con redirección directa a WhatsApp**.
+Tienda online de alta tapicería, sofás, seccionales y poltronas de autor en Chile (**2 sucursales en La Serena y Coquimbo**), con vista 3D 360°, carrito de compras multi-pasarela (**Transbank Webpay Plus**, **Mercado Pago / Mercado Libre**, **Khipu** y **Transferencia Bancaria con 5% de descuento**) y configurador de **Sillones a la Medida con redirección directa a WhatsApp (+56 9 9790 2291)**.
 
 ## Requisitos y Ejecución Local
 
@@ -8,50 +8,33 @@ Tienda online de alta tapicería, sofás, seccionales y poltronas de autor en Ch
    ```bash
    npm.cmd install
    ```
-2. Copiar `.env.example` a `.env` (ya incluido por defecto en modo `sandbox_sim` para probar todo sin credenciales).
-3. Levantar frontend + servidor de pagos en paralelo:
+2. Copiar `.env.example` a `.env` (incluido en modo `sandbox_sim` para probar sin credenciales).
+3. Levantar frontend + servidor de pagos:
    ```bash
    npm.cmd run dev
    ```
    - Frontend Vite: `http://localhost:5173`
    - API de Pagos Express: `http://localhost:3001`
-4. O compilar y servir todo desde un único servidor:
+4. Compilar y servir todo desde un único servidor:
    ```bash
    npm.cmd run build
    npm.cmd run start
    ```
-   Luego abrir `http://localhost:3001`.
 
-## Configurar WhatsApp Comercial
+## WhatsApp Comercial
 
-Edita `.env` (o `src/config/store.ts`) con el número comercial real de la tienda en formato internacional sin `+`:
+Configurado por defecto en `.env` y `src/config/store.ts`:
 ```env
-VITE_WHATSAPP_NUMBER=56987654321
+VITE_WHATSAPP_NUMBER=56997902291
 ```
+
+## Sucursales
+- **Sucursal La Serena** — Región de Coquimbo (`Lunes a Sábado · 10:00 a 19:30 hrs`)
+- **Sucursal Coquimbo** — Región de Coquimbo (`Lunes a Sábado · 10:00 a 19:30 hrs`)
 
 ## Pasar Pasarelas a Producción (Chile)
-
-### 1. Transbank Webpay Plus (REST API v1.2)
-El archivo `server/payments/transbank.js` implementa `POST /rswebpaytransaction/api/webpay/v1.2/transactions` y `PUT /rswebpaytransaction/api/webpay/v1.2/transactions/{token}`.
-- Para pruebas reales en el portal de integración Transbank:
-  ```env
-  TRANSBANK_MODE=integration_live
-  TRANSBANK_ENV=integration
-  ```
-- Para producción con tus credenciales de comercio:
-  ```env
-  TRANSBANK_MODE=live
-  TRANSBANK_ENV=production
-  TRANSBANK_COMMERCE_CODE=TU_CODIGO_COMERCIO
-  TRANSBANK_API_KEY=TU_API_KEY_SECRET
-  ```
-
-### 2. Mercado Pago / Mercado Libre (Checkout Pro)
-El archivo `server/payments/mercadopago.js` crea preferencias reales en `https://api.mercadopago.com/checkout/preferences` en moneda `CLP`:
-```env
-MP_ACCESS_TOKEN=APP_USR-tu-access-token-productivo
-```
-
-### 3. Khipu y Transferencia Directa
-- Para Khipu productivo, configura `KHIPU_RECEIVER_ID` y `KHIPU_SECRET` en `.env`.
-- Los datos de la cuenta corriente para Transferencia Directa (-5% dcto.) se editan en `server/payments/transfer.js`.
+Configura las credenciales reales en `.env`:
+- **Transbank Webpay Plus**: `TRANSBANK_MODE=live`, `TRANSBANK_ENV=production`, `TRANSBANK_COMMERCE_CODE`, `TRANSBANK_API_KEY`.
+- **Mercado Pago / Mercado Libre**: `MP_ACCESS_TOKEN`.
+- **Khipu**: `KHIPU_RECEIVER_ID`, `KHIPU_SECRET`.
+- **Transferencia Directa (-5% dcto.)**: edita la cuenta en `server/payments/transfer.js`.

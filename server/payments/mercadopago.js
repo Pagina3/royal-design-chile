@@ -25,7 +25,7 @@ export async function createMercadoPagoPreference({ order, baseUrl }) {
 
   if (order.amounts.shipping > 0) {
     items.push({
-      id: 'DESPACHO-RDC',
+      id: 'DESPACHO-MV',
       title: `Despacho e Instalación (${order.customer.region})`,
       quantity: 1,
       currency_id: 'CLP',
@@ -48,7 +48,7 @@ export async function createMercadoPagoPreference({ order, baseUrl }) {
             email: order.customer.email,
           },
           external_reference: order.orderId,
-          statement_descriptor: 'ROYAL DESIGN CHILE',
+          statement_descriptor: 'MAESTRI VODNIZZA',
           back_urls: {
             success: `${baseUrl}/?mp_status=approved&orderId=${encodeURIComponent(order.orderId)}`,
             failure: `${baseUrl}/?mp_status=failure&orderId=${encodeURIComponent(order.orderId)}`,
