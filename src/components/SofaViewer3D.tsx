@@ -69,22 +69,22 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
     maxDim: number,
     centerY: number
   ): { pos: THREE.Vector3; lookAt: THREE.Vector3 } => {
-    const dist = Math.max(2.1, maxDim * 1.48);
+    const dist = Math.max(1.85, maxDim * 1.38);
     const lookAt = new THREE.Vector3(0, centerY, 0);
 
     switch (preset) {
       case 'front':
-        return { pos: new THREE.Vector3(0, centerY + dist * 0.22, dist), lookAt };
+        return { pos: new THREE.Vector3(0, centerY + dist * 0.2, dist), lookAt };
       case 'side':
-        return { pos: new THREE.Vector3(dist, centerY + dist * 0.24, 0.05), lookAt };
+        return { pos: new THREE.Vector3(dist, centerY + dist * 0.22, 0.05), lookAt };
       case 'back':
-        return { pos: new THREE.Vector3(0, centerY + dist * 0.26, -dist), lookAt };
+        return { pos: new THREE.Vector3(0, centerY + dist * 0.24, -dist), lookAt };
       case 'top':
-        return { pos: new THREE.Vector3(0, centerY + dist * 1.15, dist * 0.25), lookAt };
+        return { pos: new THREE.Vector3(0, centerY + dist * 1.12, dist * 0.25), lookAt };
       case 'studio':
       default:
         return {
-          pos: new THREE.Vector3(dist * 0.72, centerY + dist * 0.42, dist * 0.74),
+          pos: new THREE.Vector3(dist * 0.68, centerY + dist * 0.36, dist * 0.78),
           lookAt,
         };
     }
@@ -111,13 +111,13 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.06;
+    renderer.toneMappingExposure = 1.08;
 
     mount.innerHTML = '';
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#F3EFE8');
+    scene.background = new THREE.Color('#EFEAE0');
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
@@ -136,41 +136,42 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
     controls.enableDamping = true;
     controls.dampingFactor = 0.065;
     controls.enablePan = true;
-    controls.minDistance = 1.3;
+    controls.minDistance = 1.15;
     controls.maxDistance = 7.0;
     controls.maxPolarAngle = Math.PI / 2 - 0.025;
     controls.autoRotateSpeed = 1.15;
 
     // 3-point warm architectural studio lighting
-    const hemi = new THREE.HemisphereLight('#FFFBF4', '#DDD4C5', 0.65);
+    const hemi = new THREE.HemisphereLight('#FFFBF4', '#DDD4C5', 0.72);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight('#FFF6EA', 2.0);
-    keyLight.position.set(3.8, 5.2, 4.2);
+    const keyLight = new THREE.DirectionalLight('#FFF7EC', 2.15);
+    keyLight.position.set(3.8, 5.4, 4.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 2048;
     keyLight.shadow.mapSize.height = 2048;
     keyLight.shadow.camera.near = 0.5;
     keyLight.shadow.camera.far = 16;
-    const d = 3.2;
+    const d = 2.8;
     keyLight.shadow.camera.left = -d;
     keyLight.shadow.camera.right = d;
     keyLight.shadow.camera.top = d;
     keyLight.shadow.camera.bottom = -d;
-    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.bias = -0.0003;
+    keyLight.shadow.normalBias = 0.015;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#EAF0F8', 0.75);
+    const fillLight = new THREE.DirectionalLight('#EEF2F8', 0.85);
     fillLight.position.set(-4.2, 2.8, 2.5);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight('#FFF1DC', 0.85);
+    const rimLight = new THREE.DirectionalLight('#FFEED4', 1.05);
     rimLight.position.set(-2.5, 3.6, -4.5);
     scene.add(rimLight);
 
-    // Shadow-receiving floor + subtle studio turntable ring
+    // Shadow-receiving floor + subtle warm brass studio turntable ring
     const floorGeo = new THREE.CircleGeometry(4.5, 64);
-    const floorMat = new THREE.ShadowMaterial({ opacity: 0.22 });
+    const floorMat = new THREE.ShadowMaterial({ opacity: 0.26 });
     const floor = new THREE.Mesh(floorGeo, floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
@@ -178,10 +179,10 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
 
     const ringGeo = new THREE.RingGeometry(1.92, 1.94, 96);
     const ringMat = new THREE.MeshBasicMaterial({
-      color: '#D7CEBF',
+      color: '#C8A270',
       side: THREE.DoubleSide,
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.36,
     });
     const ring = new THREE.Mesh(ringGeo, ringMat);
     ring.rotation.x = -Math.PI / 2;
