@@ -1687,10 +1687,18 @@ a {
   .viewer-3d-dims {
     display: none;
   }
+  .viewer-3d-hud-bottom {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    justify-content: center;
+  }
   .viewer-3d-presets {
     flex-wrap: nowrap;
     overflow-x: auto;
     max-width: 100%;
+    padding: 3px;
+    gap: 2px;
     scrollbar-width: none;
   }
   .viewer-3d-presets::-webkit-scrollbar {
@@ -1698,5 +1706,7 @@ a {
   }
   .viewer-preset-btn {
     flex-shrink: 0;
+    padding: 5px 7px;
+    font-size: 10px;
   }
 }

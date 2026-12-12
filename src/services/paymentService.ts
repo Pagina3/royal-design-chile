@@ -139,6 +139,9 @@ function updateLocalOrder(orderId: string, patchFn: (o: OrderRecord) => Partial<
 }
 
 async function tryApiPost<T>(endpoint: string, body: unknown): Promise<T | null> {
+  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+    return null;
+  }
   try {
     const res = await fetch(endpoint, {
       method: 'POST',
