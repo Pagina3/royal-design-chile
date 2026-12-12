@@ -89,7 +89,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
   };
 
   return (
-    <section className="companion-section" id="catalogo">
+    <section className="companion-section" id="catalogo" data-reveal>
       <div className="companion-copy">
         <p className="section-kicker">— CATÁLOGO COMPLETO · 7 MODELOS</p>
         <h2>

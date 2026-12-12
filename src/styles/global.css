@@ -248,7 +248,13 @@ img {
 
 .visual {
   z-index: -3;
-  background: radial-gradient(ellipse at 68% 48%, #2e2619 0%, #19160f 65%);
+  background: #19160f;
+}
+
+.visual-glow {
+  position: absolute;
+  inset: 0;
+  transition: background 0.85s ease;
 }
 
 .table {
@@ -277,13 +283,48 @@ img {
   opacity: 0.62;
   font: 600 11px var(--font-sans);
   letter-spacing: 8px;
+  will-change: transform;
 }
 
 .orbit-item {
   position: absolute;
-  will-change: transform, opacity;
+  will-change: transform, opacity, filter;
   display: grid;
   place-items: center;
+  perspective: 1000px;
+}
+
+.medallion-tilt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.orbit-item--active .medallion-tilt {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+}
+
+.medallion-halo {
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+  border: 1px dashed rgba(200, 162, 112, 0.36);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+  pointer-events: none;
+}
+
+.orbit-item--active .medallion-halo {
+  opacity: 1;
+  animation: halo-spin 28s linear infinite;
+}
+
+@keyframes halo-spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .sofa-medallion {
@@ -292,10 +333,28 @@ img {
   height: 100%;
   border-radius: 50%;
   padding: 8px;
-  background: radial-gradient(circle at 35% 30%, rgba(200, 162, 112, 0.25), rgba(25, 22, 15, 0.92));
-  border: 1.5px solid rgba(200, 162, 112, 0.45);
-  box-shadow: 0 24px 48px rgba(8, 6, 4, 0.8), inset 0 0 18px rgba(0, 0, 0, 0.6);
+  background: radial-gradient(circle at 35% 30%, rgba(200, 162, 112, 0.28), rgba(25, 22, 15, 0.94));
+  border: 1.5px solid rgba(200, 162, 112, 0.52);
+  box-shadow: 0 24px 52px rgba(8, 6, 4, 0.85), inset 0 0 18px rgba(0, 0, 0, 0.6);
   z-index: 1;
+}
+
+.orbit-item--active .sofa-medallion {
+  animation: medallion-float 5.2s ease-in-out infinite;
+  box-shadow:
+    0 30px 64px rgba(8, 6, 4, 0.88),
+    0 0 38px rgba(200, 162, 112, 0.16),
+    inset 0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes medallion-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
 }
 
 .sofa-medallion img {
@@ -311,6 +370,11 @@ img {
   border: 2px solid rgba(238, 231, 213, 0.45);
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
   z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.orbit-item--active .swatch-orbit {
+  transform: translate(var(--par-x, 0px), var(--par-y, 0px));
 }
 
 .sw1 {
@@ -592,6 +656,69 @@ h1 {
 .indicators button[aria-current='true'] {
   background: var(--gold);
   width: 46px;
+}
+
+.stage-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-arrows button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(238, 231, 213, 0.25);
+  background: rgba(25, 22, 15, 0.55);
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  transition: all 0.2s ease;
+}
+
+.stage-arrows button:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.stage-arrows button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.copy-stage-animate .copy-stagger-1 {
+  animation: copy-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) 0.04s both;
+}
+
+.copy-stage-animate .copy-stagger-2 {
+  animation: copy-rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.11s both;
+}
+
+.copy-stage-animate .copy-stagger-3 {
+  animation: copy-rise 0.52s cubic-bezier(0.2, 0.8, 0.2, 1) 0.18s both;
+}
+
+@keyframes copy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.2, 0.75, 0.2, 1), transform 0.75s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 .scroll-tip {
@@ -1754,32 +1881,33 @@ h1 {
   .hero-copy {
     left: 6%;
     width: 88%;
-    top: 17%;
+    top: 10.5%;
     transform: none;
     max-width: none;
   }
 
   .eyebrow {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   h1 {
-    font-size: clamp(38px, 10vw, 58px);
-    margin-bottom: 8px;
+    font-size: clamp(34px, 9.2vw, 52px);
+    margin-bottom: 6px;
   }
 
   .hero-copy p {
-    max-width: 320px;
-    font-size: 13px;
+    max-width: 340px;
+    font-size: 12.5px;
+    line-height: 1.45;
   }
 
   .sub-label {
-    margin: 8px 0 5px;
+    margin: 6px 0 4px;
   }
 
   .tastes {
-    margin: 10px 0 14px;
-    gap: 10px;
+    margin: 8px 0 10px;
+    gap: 8px;
   }
 
   .buy-row {
@@ -1966,6 +2094,10 @@ h1 {
   }
   .fly {
     display: none;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

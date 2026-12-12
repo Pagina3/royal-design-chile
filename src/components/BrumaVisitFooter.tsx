@@ -5,7 +5,7 @@ import { STORE_CONFIG } from '../config/store';
 export const BrumaVisitFooter: React.FC = () => {
   return (
     <>
-      <section className="visit" id="visitanos">
+      <section className="visit" id="visitanos" data-reveal>
         <p className="section-kicker">— VITACURA · SANTIAGO DE CHILE</p>
         <h2>
           Un diseño.

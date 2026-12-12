@@ -35,7 +35,30 @@ export const App: React.FC = () => {
       setExternalOrderId(orderIdParam);
       setIsCheckoutOpen(true);
     }
+
+    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let observer: IntersectionObserver | null = null;
+
+    if (prefersReduced || !('IntersectionObserver' in window)) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer?.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealEls.forEach((el) => observer?.observe(el));
+    }
+
     return () => {
+      observer?.disconnect();
       if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
     };
   }, []);

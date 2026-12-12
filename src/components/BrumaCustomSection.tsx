@@ -104,7 +104,7 @@ export const BrumaCustomSection: React.FC = () => {
   };
 
   return (
-    <section id="a-la-medida" className="custom-atelier">
+    <section id="a-la-medida" className="custom-atelier" data-reveal>
       <p className="section-kicker">— FABRICACIÓN A LA MEDIDA · WHATSAPP DIRECTO</p>
       <h2>
         Tu espacio, <em>exacto</em>
