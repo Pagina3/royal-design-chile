@@ -106,21 +106,21 @@ const CATEGORY_STAGES: CategoryStage[] = [
   {
     id: 'cat-mesas',
     category: 'Mesas de Centro',
-    image: './images/atelier-tapiceria.jpg',
-    isProductPhoto: false,
+    featuredProductId: 'mesa-centro-ovalada',
+    image: './images/mesa-centro-ovalada.jpg',
+    isProductPhoto: true,
     lines: [
       ['Mesas ', false],
       ['de Centro', true],
     ],
-    subLabel: 'CATEGORÍA 05 · CARPINTERÍA A LA MEDIDA',
-    desc: 'Mesas de centro diseñadas en Pino, Castaño o Roble chileno con cubiertas en madera noble, mármol o cristal. Cotiza formatos rectangulares u orgánicos a tu living.',
-    tastes: ['PINO · CASTAÑO · ROBLE', 'A LA MEDIDA', 'DESPACHO CHILE'],
-    swatches: ['#6B472B', '#B68A5C', '#C8A270'],
+    subLabel: 'CATEGORÍA 05 · 2 MODELOS EN MADERA ACANALADA',
+    desc: 'Mesas de centro acanaladas en madera maciza barnizada a mano: Ovalada de 100 × 50 cm ($190.000) y Redonda de 50 cm de diámetro ($140.000).',
+    tastes: ['OVALADA 100×50 CM', 'REDONDA Ø 50 CM', 'MADERA ACANALADA'],
+    swatches: ['#B67E47', '#CBB9A0', '#6B3D22'],
     ambientGlow:
-      'radial-gradient(ellipse at 67% 50%, rgba(200, 162, 112, 0.28) 0%, rgba(120, 82, 44, 0.22) 40%, #19160f 70%)',
-    specValue: 'A MEDIDA',
-    specUnit: 'CARPINTERÍA PROPIA',
-    ctaLabel: 'VER MESAS',
+      'radial-gradient(ellipse at 67% 50%, rgba(196, 134, 72, 0.34) 0%, rgba(120, 74, 34, 0.24) 40%, #19160f 70%)',
+    priceFrom: 140000,
+    ctaLabel: 'VER MESAS DE CENTRO',
   },
 ];
 

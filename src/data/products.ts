@@ -542,4 +542,62 @@ export const PRODUCTS: SofaProduct[] = [
       garantia: '5 años en estructura · 2 años en tapicería',
     },
   },
+  {
+    id: 'mesa-centro-ovalada',
+    sku: 'MV-MCO-017',
+    name: 'Mesa de Centro Ovalada',
+    category: 'Mesas de Centro',
+    tag: 'Madera Acanalada · 100×50',
+    basePrice: 190000,
+    shortDesc:
+      'Mesa de centro ovalada grande (100 × 50 cm · $190.000) con base tambor en listones de madera acanalada.',
+    fullDesc:
+      'Mesa de centro ovalada de 100 × 50 × 45 cm confeccionada en madera sólida barnizada a mano. Su cubierta redondeada tipo bullnose descansa sobre una base ovalada revestida íntegramente con listones verticales de madera acanalada.',
+    image: './images/mesa-centro-ovalada.jpg',
+    leadTime: '10 a 14 días hábiles',
+    colors: [
+      { id: 'miel', name: 'Pino Miel Barnizado', fabric: 'Madera Sólida Sellada', hex: '#B67E47' },
+      { id: 'natural', name: 'Pino Natural Mate', fabric: 'Madera Sólida Sellada', hex: '#CBB9A0' },
+      { id: 'castano', name: 'Castaño Oscuro', fabric: 'Madera Sólida Sellada', hex: '#6B3D22' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Grande 100 × 50 cm', dimensions: '100 × 50 × 45 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Base tambor en listones torneados macizos de pino radiata o castaño',
+      relleno: 'Cubierta sólida 4.2 cm espesor con canto bullnose suavizado',
+      tapiz: 'Terminación poliuretano satinado resistente a humedad y uso diario',
+      patas: 'Deslizadores protectores de fieltro en la base completa',
+      garantia: '5 años en estructura de madera',
+    },
+  },
+  {
+    id: 'mesa-centro-redonda',
+    sku: 'MV-MCR-018',
+    name: 'Mesa de Centro Redonda',
+    category: 'Mesas de Centro',
+    tag: 'Madera Acanalada · Ø 50 cm',
+    basePrice: 140000,
+    shortDesc:
+      'Mesa de centro redonda (50 cm de diámetro · $140.000) en madera sólida acanalada barnizada.',
+    fullDesc:
+      'Mesa lateral y de apoyo circular (Ø 50 × 45 cm alto) ideal para combinar en set junto a nuestra Mesa Ovalada o lucirse por sí sola. Base cilíndrica 360° de listones verticales macizos y cubierta redondeada barnizada.',
+    image: './images/mesa-centro-redonda.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'miel', name: 'Pino Miel Barnizado', fabric: 'Madera Sólida Sellada', hex: '#B67E47' },
+      { id: 'natural', name: 'Pino Natural Mate', fabric: 'Madera Sólida Sellada', hex: '#CBB9A0' },
+      { id: 'castano', name: 'Castaño Oscuro', fabric: 'Madera Sólida Sellada', hex: '#6B3D22' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Chica Ø 50 cm', dimensions: '50 cm diámetro × 45 cm alto', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Cilindro macizo rodeado de 32 listones verticales de madera',
+      relleno: 'Cubierta circular sólida de 4.2 cm con borde redondeado',
+      tapiz: 'Sellado poliuretano tono miel natural, mate o castaño a elección',
+      patas: 'Base apoyada en fieltro antirrayaduras',
+      garantia: '5 años en estructura de madera',
+    },
+  },
 ];

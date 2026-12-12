@@ -2554,6 +2554,117 @@ function buildBanquetaBaul(
   );
 }
 
+function getTableWoodMaterial(accents: AccentMaterials, colorId?: string): THREE.Material {
+  if (colorId === 'castano') return accents.castano;
+  if (colorId === 'natural') return accents.oak;
+  return accents.pine;
+}
+
+/** 17. Mesa de Centro Ovalada (100×50×45 cm · Stadium Fluted Wood Drum Base + Bullnose Tabletop) */
+function buildMesaOvalada(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  accents: AccentMaterials,
+  colorId?: string
+) {
+  const woodMat = getTableWoodMaterial(accents, colorId);
+  const length = 1.0;
+  const width = 0.5;
+  const totalH = 0.45;
+  const topThick = 0.044;
+  const baseH = totalH - topThick;
+
+  // Stadium (pill) shape top & inner drum
+  const topR = width / 2;
+  const straightHalf = (length - width) / 2;
+  const topShape = new THREE.Shape();
+  topShape.absarc(straightHalf, 0, topR, -Math.PI / 2, Math.PI / 2, false);
+  topShape.absarc(-straightHalf, 0, topR, Math.PI / 2, (Math.PI * 3) / 2, false);
+  topShape.closePath();
+
+  const bevelT = 0.014;
+  const topGeo = gt.extrude(topShape, {
+    depth: topThick - bevelT * 2,
+    bevelEnabled: true,
+    bevelThickness: bevelT,
+    bevelSize: 0.014,
+    bevelSegments: 4,
+    curveSegments: 24,
+  });
+  topGeo.rotateX(-Math.PI / 2);
+  topGeo.translate(0, baseH + bevelT, 0);
+  addMesh(group, topGeo, woodMat);
+
+  // Recessed solid core drum
+  const coreR = topR - 0.045;
+  const coreShape = new THREE.Shape();
+  coreShape.absarc(straightHalf, 0, coreR, -Math.PI / 2, Math.PI / 2, false);
+  coreShape.absarc(-straightHalf, 0, coreR, Math.PI / 2, (Math.PI * 3) / 2, false);
+  coreShape.closePath();
+
+  const coreGeo = gt.extrude(coreShape, {
+    depth: baseH,
+    bevelEnabled: false,
+    curveSegments: 24,
+  });
+  coreGeo.rotateX(-Math.PI / 2);
+  addMesh(group, coreGeo, woodMat);
+
+  // 46 individual vertical rounded solid-wood flutes wrapping the entire stadium perimeter!
+  const fluteGeo = gt.cylinder(0.014, 0.014, baseH, 8);
+  const perimCurve = new THREE.Path();
+  perimCurve.absarc(straightHalf, 0, coreR + 0.006, -Math.PI / 2, Math.PI / 2, false);
+  perimCurve.absarc(-straightHalf, 0, coreR + 0.006, Math.PI / 2, (Math.PI * 3) / 2, false);
+  perimCurve.closePath();
+  const flutePts = perimCurve.getSpacedPoints(46);
+  for (let i = 0; i < flutePts.length - 1; i++) {
+    const p = flutePts[i];
+    addMesh(group, fluteGeo, woodMat, [p.x, baseH / 2, -p.y]);
+  }
+}
+
+/** 18. Mesa de Centro Redonda (Ø 50 × 45 cm · Cylindrical Fluted Wood Drum Base + Bullnose Disc Top) */
+function buildMesaRedonda(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  accents: AccentMaterials,
+  colorId?: string
+) {
+  const woodMat = getTableWoodMaterial(accents, colorId);
+  const radius = 0.25;
+  const totalH = 0.45;
+  const topThick = 0.044;
+  const baseH = totalH - topThick;
+
+  // Bullnose rounded circular disc top via LatheGeometry
+  const topPts = [
+    new THREE.Vector2(0, baseH),
+    new THREE.Vector2(radius - 0.012, baseH),
+    new THREE.Vector2(radius, baseH + topThick * 0.35),
+    new THREE.Vector2(radius, baseH + topThick * 0.68),
+    new THREE.Vector2(radius - 0.012, totalH),
+    new THREE.Vector2(0, totalH),
+  ];
+  addMesh(group, gt.lathe(topPts, 36), woodMat);
+
+  // Inner wooden cylinder drum
+  const coreR = radius - 0.042;
+  addMesh(group, gt.cylinder(coreR, coreR, baseH, 32), woodMat, [0, baseH / 2, 0]);
+
+  // 32 vertical rounded solid-wood flutes evenly spaced 360° around drum
+  const fluteGeo = gt.cylinder(0.014, 0.014, baseH, 8);
+  const fluteCount = 32;
+  for (let i = 0; i < fluteCount; i++) {
+    const a = (i / fluteCount) * Math.PI * 2;
+    addMesh(
+      group,
+      fluteGeo,
+      woodMat,
+      [Math.cos(a) * (coreR + 0.005), baseH / 2, Math.sin(a) * (coreR + 0.005)]
+    );
+  }
+}
+
 export function buildSofaModel({
   productId,
   colorId,
@@ -2615,6 +2726,12 @@ export function buildSofaModel({
       break;
     case 'banqueta-baul':
       buildBanquetaBaul(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'mesa-centro-ovalada':
+      buildMesaOvalada(group, gt, accents, colorId);
+      break;
+    case 'mesa-centro-redonda':
+      buildMesaRedonda(group, gt, accents, colorId);
       break;
     default:
       buildChesterPremium(group, gt, upholstery, pipingMat, accents, sizeId);
