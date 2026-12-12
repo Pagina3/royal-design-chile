@@ -78,7 +78,7 @@ const PROCESS_STAGES: ProcessStage[] = [
       ['Premium', true],
     ],
     subLabel: 'RESULTADO FINAL · 01 + 02 + 03 TERMINADO',
-    desc: 'Así cobra vida la unión de madera seca en cámara, espuma HR-35 y tapicería artesanal. Rótalo en 3D 360°, elige tu tela o explora los 10 modelos reales abajo.',
+    desc: 'Así cobra vida la unión de madera seca en cámara, espuma HR-35 y tapicería artesanal. Rótalo en 3D 360°, elige tu tela o explora los 11 modelos reales abajo.',
     tastes: ['200 × 85 CM', '12 CUOTAS SIN INTERÉS', 'DESPACHO CHILE'],
     swatches: ['#6E3A24', '#43281C', '#222120'],
     ambientGlow:
@@ -440,7 +440,7 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
                 <div className="medallion-tilt">
                   <div className="medallion-halo" />
                   <div
-                    className="sofa-medallion"
+                    className={`sofa-medallion ${stage.isFinalSofa ? 'sofa-medallion--product' : ''}`}
                     onClick={
                       stage.isFinalSofa
                         ? () => onSelectProduct(finalProduct, '3d')

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, MessageCircle } from 'lucide-react';
 import { PRODUCTS, ProductCategory, SofaProduct } from '../data/products';
-import { formatCLP } from '../config/store';
+import { buildWhatsAppUrl, formatCLP } from '../config/store';
 
 interface BrumaCompanionMenuProps {
   onSelectProduct: (product: SofaProduct, viewMode?: 'photo' | '3d') => void;
@@ -8,11 +9,41 @@ interface BrumaCompanionMenuProps {
 
 const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Todos',
-  'Chesterfield',
-  'Sofás 3 Cuerpos',
-  'Seccionales',
+  'Sofás',
   'Comedores',
+  'Respaldos',
+  'Mesas de Centro',
 ];
+
+const CUSTOM_CATEGORY_INFO: Partial<
+  Record<
+    ProductCategory,
+    {
+      kicker: string;
+      title: string;
+      desc: string;
+      bullets: string[];
+      waMessage: string;
+    }
+  >
+> = {
+  Respaldos: {
+    kicker: 'LÍNEA DORMITORIO · FABRICACIÓN A LA MEDIDA',
+    title: 'Respaldos de Cama a la Medida',
+    desc: 'Confeccionamos respaldos tapizados en capitoné inglés, lisos o en gajos verticales para camas de 1.5 plazas, 2 plazas, King y Super King en terciopelo alemán, lino belga o cuero.',
+    bullets: ['Anchos 105 / 150 / 180 / 200 cm', 'Colgado mural o patas piso', 'Entrega 10 a 14 días'],
+    waMessage:
+      'Hola *Maestri Vodnizza*, quiero cotizar un *Respaldo de Cama a la Medida* (favor indicar plaza/tamaño y tela disponible).',
+  },
+  'Mesas de Centro': {
+    kicker: 'CARPINTERÍA DE AUTOR · PINO, CASTAÑO Y ROBLE',
+    title: 'Mesas de Centro de Autor',
+    desc: 'Diseñamos y fabricamos mesas de centro en madera sólida de Pino, Castaño o Roble chileno con cubiertas en madera noble, mármol o cristal templado adaptadas a las medidas de tu sofá.',
+    bullets: ['Pino, Castaño o Roble macizo', 'Formatos rectangulares, redondos u orgánicos', 'Envíos a todo Chile'],
+    waMessage:
+      'Hola *Maestri Vodnizza*, deseo cotizar una *Mesa de Centro* fabricada a medida para mi living.',
+  },
+};
 
 export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
   onSelectProduct,
@@ -88,24 +119,31 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
     setIsHovering(false);
   };
 
+  const scrollToCustom = () => {
+    document.getElementById('a-la-medida')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const customInfo =
+    selectedCategory !== 'Todos' ? CUSTOM_CATEGORY_INFO[selectedCategory] : undefined;
+
   return (
     <section className="companion-section" id="catalogo" data-reveal>
       <div className="companion-copy">
         <p className="section-kicker">— CATÁLOGO COMPLETO · {PRODUCTS.length} MODELOS</p>
         <h2>
-          Cada sillón,
+          Cada pieza,
           <br />
-          <em>hecho a mano.</em>
+          <em>hecha a mano.</em>
         </h2>
         <p>
-          Todos nuestros chesterfield, sofás, seccionales y comedores nacen con esta misma
+          Todos nuestros sofás, comedores, respaldos y mesas de centro nacen con esta misma
           estructura y tapicería en Maestri Vodnizza (La Serena). Pasa el cursor para previsualizar
           o haz clic para rotarlos en{' '}
           <strong style={{ color: 'var(--cream)' }}>3D 360°</strong>, elegir tapiz y comprar con
           Webpay o Mercado Libre.
         </p>
 
-        <div className="catalog-filter-pills" role="tablist" aria-label="Filtrar sillones">
+        <div className="catalog-filter-pills" role="tablist" aria-label="Filtrar catálogo">
           {CATEGORIES.map((category) => (
             <button
               key={category}
@@ -124,33 +162,73 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
       </div>
 
       <div className="companion-menu">
-        {visibleProducts.map((item, idx) => (
-          <button
-            key={item.id}
-            type="button"
-            className="companion-row"
-            onPointerEnter={(e) => handlePointerEnter(e, item.image)}
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
-            onClick={() => {
-              handlePointerLeave();
-              onSelectProduct(item, 'photo');
-            }}
-          >
-            <span className="num">{String(idx + 1).padStart(2, '0')}</span>
-            <img className="companion-thumb-mobile" src={item.image} alt="" loading="lazy" />
-            <span>
-              <strong>{item.name}</strong>
-              <small>
-                {item.category} · {item.sizes[0].dimensions.replace(' × 78 cm', '').replace(' × 80 cm', '').replace(' × 82 cm', '').replace(' × 76 cm', '')} · {item.colors[0].fabric}
-              </small>
-            </span>
-            <span className="companion-row__end">
-              <span className="companion-price">{formatCLP(item.basePrice)}</span>
-              <span className="companion-row__tag">VER + 3D ↗</span>
-            </span>
-          </button>
-        ))}
+        {visibleProducts.length > 0 ? (
+          visibleProducts.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              className="companion-row"
+              onPointerEnter={(e) => handlePointerEnter(e, item.image)}
+              onPointerMove={handlePointerMove}
+              onPointerLeave={handlePointerLeave}
+              onClick={() => {
+                handlePointerLeave();
+                onSelectProduct(item, 'photo');
+              }}
+            >
+              <span className="num">{String(idx + 1).padStart(2, '0')}</span>
+              <img className="companion-thumb-mobile" src={item.image} alt="" loading="lazy" />
+              <span>
+                <strong>{item.name}</strong>
+                <small>
+                  {item.category} ·{' '}
+                  {item.sizes[0].dimensions
+                    .replace(' × 78 cm', '')
+                    .replace(' × 80 cm', '')
+                    .replace(' × 82 cm', '')
+                    .replace(' × 76 cm', '')}{' '}
+                  · {item.colors[0].fabric}
+                </small>
+              </span>
+              <span className="companion-row__end">
+                <span className="companion-price">{formatCLP(item.basePrice)}</span>
+                <span className="companion-row__tag">VER + 3D ↗</span>
+              </span>
+            </button>
+          ))
+        ) : (
+          customInfo && (
+            <div className="category-empty-atelier">
+              <span className="category-empty-atelier__kicker">{customInfo.kicker}</span>
+              <h3>{customInfo.title}</h3>
+              <p>{customInfo.desc}</p>
+              <div className="category-empty-atelier__bullets">
+                {customInfo.bullets.map((b) => (
+                  <span key={b}>{b}</span>
+                ))}
+              </div>
+              <div className="category-empty-atelier__actions">
+                <a
+                  href={buildWhatsAppUrl(customInfo.waMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-wa-primary"
+                >
+                  <MessageCircle size={15} />
+                  Cotizar {selectedCategory} por WhatsApp
+                </a>
+                <button
+                  type="button"
+                  className="dark-filter-pill"
+                  onClick={scrollToCustom}
+                >
+                  <ArrowDown size={14} />
+                  Configurar Medidas
+                </button>
+              </div>
+            </div>
+          )
+        )}
       </div>
 
       <div

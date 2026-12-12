@@ -3,12 +3,11 @@ import { Check, Copy, MessageCircle } from 'lucide-react';
 import { buildWhatsAppUrl, STORE_CONFIG } from '../config/store';
 
 const SOFA_TYPES = [
-  'Chesterfield',
-  'Sofá Recto',
-  'Seccional en L',
-  'Seccional en U',
+  'Sofá / Chesterfield',
+  'Seccional en L / U',
   'Comedor de Madera + Sillas',
-  'Sofá Cama de Autor',
+  'Respaldo de Cama',
+  'Mesa de Centro',
 ];
 
 const FABRICS = [

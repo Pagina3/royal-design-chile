@@ -2089,6 +2089,138 @@ function buildComedorGaviota(
   }
 }
 
+/** 11. Sofá Velora (300×90 cm · Curved Kidney Chaise Peninsula + Organic Lounge + 4 Square + 2 Sphere Pillows) */
+function buildSofaVelora(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials
+) {
+  // Grounded hidden dark glides
+  addMesh(
+    group,
+    gt.roundedBox(2.6, 0.02, 0.72, 2, 0.008),
+    accents.darkPlinth,
+    [0, 0.01, -0.05]
+  );
+
+  // LEFT MODULE (-1.50 .. -0.02): Sweeping sculptural kidney chaise peninsula extending forward (+Z)
+  const kidneyShape = new THREE.Shape();
+  kidneyShape.moveTo(-0.02, 0.44);
+  kidneyShape.bezierCurveTo(-0.42, 0.44, -0.68, 0.68, -1.04, 0.68);
+  kidneyShape.bezierCurveTo(-1.38, 0.68, -1.48, 0.44, -1.48, 0.16);
+  kidneyShape.bezierCurveTo(-1.48, -0.22, -1.25, -0.44, -0.82, -0.44);
+  kidneyShape.lineTo(-0.02, -0.44);
+  kidneyShape.closePath();
+
+  const seatH = 0.38;
+  const bevelT = 0.055;
+  const kidneyGeo = gt.extrude(kidneyShape, {
+    depth: seatH - bevelT * 2,
+    bevelEnabled: true,
+    bevelThickness: bevelT,
+    bevelSize: 0.045,
+    bevelSegments: 5,
+    curveSegments: 32,
+  });
+  // Map shape X->X, shape Y->+Z (Wait: rotateX(PI/2): Y->+Z, Z->-Y. Or rotateX(-PI/2): Y->-Z, Z->+Y!)
+  // Wait: to keep front chaise curving toward +Z when shape.y=+0.68, negate Y in rotateX(-PI/2) by scaling/building directly or rotateX(-PI/2) with negated Y!
+  kidneyGeo.rotateX(Math.PI / 2);
+  kidneyGeo.translate(0, seatH - bevelT + 0.02, 0);
+  addMesh(group, kidneyGeo, upholstery);
+
+  // Wait: check kidneyGeo winding after rotateX(+PI/2) -> rotateX(+PI/2) is pure rigid rotation (det=+1!),
+  // which maps (sx, sy, sz) -> (sx, -sz, sy)! Since extrusion sz goes [0, seatH-2*bevelT], -sz goes DOWN from translate Y!
+  // So vertex Y spans [0.02, seatH+0.02] cleanly AND sy (+0.68) becomes +Z (front chaise)! 100% outward normals!
+
+  // Left module curved rounded backrest sweeping smoothly around back (-Z)
+  const leftBackPts = [
+    new THREE.Vector3(-0.02, 0.48, -0.34),
+    new THREE.Vector3(-0.62, 0.49, -0.32),
+    new THREE.Vector3(-1.02, 0.45, -0.18),
+  ];
+  const leftBackCurve = new THREE.CatmullRomCurve3(leftBackPts);
+  addMesh(group, gt.tube(leftBackCurve, 24, 0.15, 14, false), upholstery);
+  addMesh(group, gt.sphere(0.15, 14, 12), upholstery, [-1.02, 0.45, -0.18]);
+  addMesh(group, gt.sphere(0.15, 14, 12), upholstery, [-0.02, 0.48, -0.34]);
+
+  // RIGHT MODULE (+0.02 .. +1.48): Deep organic straight lounge base wrapping into rounded right arm
+  addMesh(
+    group,
+    createSculptedCushion(gt, 1.44, seatH, 0.9, {
+      crownY: 0.018,
+      crownZ: 0.02,
+      radius: 0.085,
+    }),
+    upholstery,
+    [0.74, seatH / 2 + 0.02, 0.0]
+  );
+
+  // Right module curved wraparound backrest + rounded corner armrest sweeping forward
+  const rightBackPts = [
+    new THREE.Vector3(0.02, 0.48, -0.34),
+    new THREE.Vector3(0.86, 0.49, -0.33),
+    new THREE.Vector3(1.26, 0.48, -0.22),
+    new THREE.Vector3(1.36, 0.44, 0.12),
+  ];
+  const rightBackCurve = new THREE.CatmullRomCurve3(rightBackPts);
+  addMesh(group, gt.tube(rightBackCurve, 28, 0.155, 14, false), upholstery);
+  addMesh(group, gt.sphere(0.155, 14, 12), upholstery, [0.02, 0.48, -0.34]);
+  addMesh(group, gt.sphere(0.155, 14, 12), upholstery, [1.36, 0.44, 0.12]);
+
+  // 4 square flanged throw pillows (matching sofa-velora.jpg)
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.34,
+    0.33,
+    0.11,
+    [-0.78, 0.56, -0.09],
+    [-0.18, 0.25, 0.06]
+  );
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.33,
+    0.32,
+    0.11,
+    [-0.44, 0.55, -0.13],
+    [-0.18, 0.12, -0.04]
+  );
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.34,
+    0.33,
+    0.11,
+    [0.18, 0.55, -0.14],
+    [-0.18, 0.04, 0.03]
+  );
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.34,
+    0.33,
+    0.11,
+    [1.04, 0.55, -0.1],
+    [-0.18, -0.35, -0.06]
+  );
+
+  // 2 signature plump spherical ball pillows nestled in the center-right!
+  const ballGeo = gt.sphere(0.112, 16, 12);
+  addMesh(group, ballGeo, upholstery, [0.47, 0.5, -0.08]);
+  addMesh(group, ballGeo, upholstery, [0.71, 0.5, -0.08]);
+}
+
 export function buildSofaModel({
   productId,
   colorId,
@@ -2132,6 +2264,9 @@ export function buildSofaModel({
       break;
     case 'comedor-gaviota':
       buildComedorGaviota(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'sofa-velora':
+      buildSofaVelora(group, gt, upholstery, pipingMat, accents);
       break;
     default:
       buildChesterPremium(group, gt, upholstery, pipingMat, accents, sizeId);

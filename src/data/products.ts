@@ -1,8 +1,8 @@
 export type ProductCategory =
-  | 'Chesterfield'
-  | 'Sofás 3 Cuerpos'
-  | 'Seccionales'
-  | 'Comedores';
+  | 'Sofás'
+  | 'Comedores'
+  | 'Respaldos'
+  | 'Mesas de Centro';
 
 export interface ProductColorVariant {
   id: string;
@@ -46,7 +46,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'chester-premium',
     sku: 'MV-CHP-001',
     name: 'Chester Premium',
-    category: 'Chesterfield',
+    category: 'Sofás',
     tag: 'Colección Insignia',
     basePrice: 449990,
     shortDesc:
@@ -76,7 +76,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'chester-colores',
     sku: 'MV-CHC-002',
     name: 'Chester Colores',
-    category: 'Chesterfield',
+    category: 'Sofás',
     tag: 'Edición Patchwork',
     basePrice: 789990,
     shortDesc:
@@ -105,7 +105,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'chester-seccional',
     sku: 'MV-CHS-003',
     name: 'Chester Seccional',
-    category: 'Seccionales',
+    category: 'Sofás',
     tag: 'Gran Formato 250×200',
     basePrice: 649990,
     shortDesc:
@@ -135,7 +135,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'chester-tradicional',
     sku: 'MV-CHT-004',
     name: 'Chester Tradicional',
-    category: 'Chesterfield',
+    category: 'Sofás',
     tag: 'Clásico Acogedor',
     basePrice: 389990,
     shortDesc:
@@ -164,7 +164,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'chesterfit-estilo',
     sku: 'MV-CHF-005',
     name: 'Sofá Chesterfit Estilo',
-    category: 'Chesterfield',
+    category: 'Sofás',
     tag: 'Tachas Doradas',
     basePrice: 449990,
     shortDesc:
@@ -210,7 +210,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'sofa-alonso',
     sku: 'MV-ALO-006',
     name: 'Sofá Alonso',
-    category: 'Sofás 3 Cuerpos',
+    category: 'Sofás',
     tag: 'Capitoné 360°',
     basePrice: 449990,
     shortDesc:
@@ -239,7 +239,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'sofa-anis',
     sku: 'MV-ANI-007',
     name: 'Sofá Anís',
-    category: 'Sofás 3 Cuerpos',
+    category: 'Sofás',
     tag: 'Tuxedo 3 Cuerpos',
     basePrice: 449990,
     shortDesc:
@@ -268,7 +268,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'sofa-adonay',
     sku: 'MV-ADO-008',
     name: 'Sofá Adonay',
-    category: 'Sofás 3 Cuerpos',
+    category: 'Sofás',
     tag: 'Bouclé & Caoba',
     basePrice: 379990,
     shortDesc:
@@ -297,7 +297,7 @@ export const PRODUCTS: SofaProduct[] = [
     id: 'sofa-inglaterra',
     sku: 'MV-ING-009',
     name: 'Sofá Inglaterra',
-    category: 'Sofás 3 Cuerpos',
+    category: 'Sofás',
     tag: 'Costura Vertical',
     basePrice: 389990,
     shortDesc:
@@ -360,6 +360,35 @@ export const PRODUCTS: SofaProduct[] = [
       tapiz: 'Respaldos capitoné y tachas bronce en sillería; cubierta sellada poliuretano',
       patas: 'Sillería de madera maciza entintada a juego con la cubierta',
       garantia: '5 años en estructura de mesa y sillas',
+    },
+  },
+  {
+    id: 'sofa-velora',
+    sku: 'MV-VEL-011',
+    name: 'Sofá Velora',
+    category: 'Sofás',
+    tag: 'Diseño Orgánico 300×90',
+    basePrice: 1199990,
+    shortDesc:
+      'Sofá modular curvo de 300 × 90 cm tapizado en lino bouclé marfil con península riñón y 6 cojines incluidos.',
+    fullDesc:
+      'Pieza escultórica de 300 × 90 cm dividida en dos módulos orgánicos de curvas suaves. Su península tipo riñón invita al descanso envolvente, acompañada por cuatro cojines cuadrados con pestaña y dos cojines esféricos centrales.',
+    image: './images/sofa-velora.jpg',
+    leadTime: '15 a 18 días hábiles',
+    colors: [
+      { id: 'marfil', name: 'Marfil Velora', fabric: 'Lino Bouclé Europeo', hex: '#DDD7CC' },
+      { id: 'arena', name: 'Arena Tostada', fabric: 'Lino Bouclé Europeo', hex: '#C5B8A5' },
+      { id: 'piedra', name: 'Gris Piedra', fabric: 'Lino Bouclé Europeo', hex: '#9D9C98' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Estándar 300 × 90 cm', dimensions: '300 × 90 × 76 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Terciado estructural curvado + madera nativa seca al 8%',
+      relleno: 'Espuma HR 35 kg/m³ anatómica + fibra hueca siliconada',
+      tapiz: 'Lino bouclé europeo antimanchas + 4 cojines cuadrados + 2 esféricos',
+      patas: 'Base oculta con deslizadores de nivelación antideslizantes',
+      garantia: '5 años en estructura · 2 años en tapicería',
     },
   },
 ];

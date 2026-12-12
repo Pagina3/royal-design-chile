@@ -14,10 +14,10 @@ interface CatalogSectionProps {
 
 const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Todos',
-  'Chesterfield',
-  'Sofás 3 Cuerpos',
-  'Seccionales',
+  'Sofás',
   'Comedores',
+  'Respaldos',
+  'Mesas de Centro',
 ];
 
 export const CatalogSection: React.FC<CatalogSectionProps> = ({ onSelectProduct }) => {
