@@ -2221,6 +2221,339 @@ function buildSofaVelora(
   addMesh(group, ballGeo, upholstery, [0.71, 0.5, -0.08]);
 }
 
+/** 12. Respaldo Geométrico (150/180×135×10 cm · Diagonal X-Diamond & Vertical Geometric Stitched Panels) */
+function buildRespaldoGeometrico(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials,
+  sizeId: string
+) {
+  const width = sizeId === 'king' ? 1.8 : 1.5;
+  const totalH = 1.35;
+  const depth = 0.1;
+  const legH = 0.11;
+  const boardH = totalH - legH;
+
+  // Rear mounting wood legs
+  const legGeo = gt.roundedBox(0.055, legH + 0.08, 0.045, 2, 0.008);
+  addMesh(group, legGeo, accents.walnut, [-width / 2 + 0.12, (legH + 0.08) / 2, -0.015]);
+  addMesh(group, legGeo, accents.walnut, [width / 2 - 0.12, (legH + 0.08) / 2, -0.015]);
+
+  // Main padded headboard panel
+  addMesh(
+    group,
+    createSculptedCushion(gt, width, boardH, depth, {
+      crownY: 0.006,
+      crownZ: 0.014,
+      radius: 0.025,
+    }),
+    upholstery,
+    [0, legH + boardH / 2, 0]
+  );
+
+  // Subtle puffed geometric quadrants + crisp recessed diagonal X & center seams on front face (+Z)
+  const frontZ = depth / 2 + 0.005;
+  const yMid = legH + boardH / 2;
+  const yTop = legH + boardH - 0.03;
+  const yBot = legH + 0.03;
+  const xL = -width / 2 + 0.03;
+  const xR = width / 2 - 0.03;
+
+  const seamCurves: THREE.Vector3[][] = [
+    [new THREE.Vector3(0, yBot, frontZ), new THREE.Vector3(0, yTop, frontZ)],
+    [new THREE.Vector3(xL, yBot, frontZ), new THREE.Vector3(xR, yTop, frontZ)],
+    [new THREE.Vector3(xL, yTop, frontZ), new THREE.Vector3(xR, yBot, frontZ)],
+    [new THREE.Vector3(xL, yMid, frontZ), new THREE.Vector3(0, yTop, frontZ)],
+    [new THREE.Vector3(0, yTop, frontZ), new THREE.Vector3(xR, yMid, frontZ)],
+    [new THREE.Vector3(xL, yMid, frontZ), new THREE.Vector3(0, yBot, frontZ)],
+    [new THREE.Vector3(0, yBot, frontZ), new THREE.Vector3(xR, yMid, frontZ)],
+  ];
+
+  for (const pts of seamCurves) {
+    const c = new THREE.CatmullRomCurve3(pts);
+    addMesh(group, gt.tube(c, 12, 0.0045, 5, false), pipingMat);
+  }
+}
+
+/** 13. Respaldo Capitoné (150/180×135×11 cm · Mitered Frame + Studs + Deep Diamond Capitoné) */
+function buildRespaldoCapitone(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials,
+  sizeId: string
+) {
+  const width = sizeId === 'king' ? 1.8 : 1.5;
+  const totalH = 1.35;
+  const depth = 0.11;
+  const legH = 0.1;
+  const boardH = totalH - legH;
+  const borderW = 0.12;
+
+  const legGeo = gt.roundedBox(0.055, legH + 0.08, 0.045, 2, 0.008);
+  addMesh(group, legGeo, accents.espressoWood, [-width / 2 + 0.12, (legH + 0.08) / 2, -0.015]);
+  addMesh(group, legGeo, accents.espressoWood, [width / 2 - 0.12, (legH + 0.08) / 2, -0.015]);
+
+  // Solid core backing
+  addMesh(
+    group,
+    gt.roundedBox(width, boardH, depth - 0.03, 3, 0.02),
+    upholstery,
+    [0, legH + boardH / 2, -0.015]
+  );
+
+  // Outer padded frame borders (top, bottom, left, right)
+  addMesh(
+    group,
+    gt.roundedBox(width, borderW, depth, 3, 0.024),
+    upholstery,
+    [0, legH + boardH - borderW / 2, 0]
+  );
+  addMesh(
+    group,
+    gt.roundedBox(width, borderW, depth, 3, 0.024),
+    upholstery,
+    [0, legH + borderW / 2, 0]
+  );
+  addMesh(
+    group,
+    gt.roundedBox(borderW, boardH - borderW * 1.4, depth, 3, 0.024),
+    upholstery,
+    [-width / 2 + borderW / 2, legH + boardH / 2, 0]
+  );
+  addMesh(
+    group,
+    gt.roundedBox(borderW, boardH - borderW * 1.4, depth, 3, 0.024),
+    upholstery,
+    [width / 2 - borderW / 2, legH + boardH / 2, 0]
+  );
+
+  // Inner deep diamond capitoné panel + buttons
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    width - borderW * 1.9,
+    boardH - borderW * 1.9,
+    0.06,
+    sizeId === 'king' ? 8 : 7,
+    4,
+    [0, legH + boardH / 2, 0.015],
+    [0, 0, 0],
+    { dimpleDepth: 0.022, puffHeight: 0.014 }
+  );
+
+  // Perimeter nailhead studs lining outer frame front face
+  const studGeo = gt.sphere(0.0052, 6, 5);
+  const studZ = depth / 2 + 0.002;
+  const studMat = accents.brushedBrass;
+  const xCount = 26;
+  for (let i = 0; i <= xCount; i++) {
+    const sx = -width / 2 + 0.02 + ((width - 0.04) * i) / xCount;
+    addMesh(group, studGeo, studMat, [sx, legH + boardH - 0.022, studZ], [0, 0, 0], [1, 1, 0.5]);
+  }
+  const yCount = 20;
+  for (let i = 1; i < yCount; i++) {
+    const sy = legH + 0.03 + ((boardH - 0.06) * i) / yCount;
+    addMesh(group, studGeo, studMat, [-width / 2 + 0.022, sy, studZ], [0, 0, 0], [1, 1, 0.5]);
+    addMesh(group, studGeo, studMat, [width / 2 - 0.022, sy, studZ], [0, 0, 0], [1, 1, 0.5]);
+  }
+}
+
+/** 14. Respaldo Princess (150/180×140×11 cm · Arched Crown Silhouette + Piping + Capitoné) */
+function buildRespaldoPrincess(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials,
+  sizeId: string
+) {
+  const width = sizeId === 'king' ? 1.8 : 1.5;
+  const hw = width / 2;
+  const legH = 0.09;
+  const baseH = 1.31; // Reaches total height ~1.40m at crown peak
+  const depth = 0.11;
+
+  const legGeo = gt.roundedBox(0.055, legH + 0.08, 0.045, 2, 0.008);
+  addMesh(group, legGeo, accents.walnut, [-hw + 0.12, (legH + 0.08) / 2, -0.015]);
+  addMesh(group, legGeo, accents.walnut, [hw - 0.12, (legH + 0.08) / 2, -0.015]);
+
+  // Sculpted scalloped crown silhouette in X-Y plane
+  const sideShoulderY = 0.86;
+  const stepShelfY = 1.12;
+  const crownPeakY = baseH;
+
+  const crownShape = new THREE.Shape();
+  crownShape.moveTo(-hw, 0);
+  crownShape.lineTo(hw, 0);
+  crownShape.lineTo(hw, sideShoulderY);
+  crownShape.quadraticCurveTo(hw * 0.72, sideShoulderY + 0.04, hw * 0.56, stepShelfY);
+  crownShape.quadraticCurveTo(hw * 0.42, crownPeakY - 0.14, hw * 0.25, crownPeakY - 0.04);
+  crownShape.quadraticCurveTo(0, crownPeakY + 0.06, -hw * 0.25, crownPeakY - 0.04);
+  crownShape.quadraticCurveTo(-hw * 0.42, crownPeakY - 0.14, -hw * 0.56, stepShelfY);
+  crownShape.quadraticCurveTo(-hw * 0.72, sideShoulderY + 0.04, -hw, sideShoulderY);
+  crownShape.closePath();
+
+  const boardGeo = gt.extrude(crownShape, {
+    depth: depth - 0.036,
+    bevelEnabled: true,
+    bevelThickness: 0.018,
+    bevelSize: 0.016,
+    bevelSegments: 4,
+    curveSegments: 24,
+  });
+  boardGeo.translate(0, legH, -(depth - 0.036) / 2);
+  addMesh(group, boardGeo, upholstery);
+
+  // Matching curved piping trim border inset slightly on the front crown face
+  const pts = crownShape.getPoints(36).map((p) => new THREE.Vector3(p.x * 0.94, legH + p.y * 0.94 + 0.03, depth / 2 - 0.002));
+  const rimCurve = new THREE.CatmullRomCurve3(pts, true);
+  addMesh(group, gt.tube(rimCurve, 64, 0.012, 6, true), upholstery);
+  addMesh(group, gt.tube(rimCurve, 64, 0.0042, 5, true), pipingMat);
+
+  // Central deep diamond capitoné + buttons across body + crown crest
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    width - 0.28,
+    sideShoulderY - 0.12,
+    0.055,
+    sizeId === 'king' ? 8 : 7,
+    3,
+    [0, legH + (sideShoulderY - 0.04) / 2, depth / 2 - 0.012],
+    [0, 0, 0],
+    { dimpleDepth: 0.02, puffHeight: 0.014 }
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    width * 0.54,
+    0.34,
+    0.055,
+    4,
+    2,
+    [0, legH + sideShoulderY + 0.14, depth / 2 - 0.012],
+    [0, 0, 0],
+    { dimpleDepth: 0.018, puffHeight: 0.012 }
+  );
+}
+
+/** 15. Respaldo Acanalado (150/180×135×10 cm · 10 Vertical Channel-Tufted Padded Ribs) */
+function buildRespaldoAcanalado(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials,
+  sizeId: string
+) {
+  const width = sizeId === 'king' ? 1.8 : 1.5;
+  const totalH = 1.35;
+  const legH = 0.11;
+  const boardH = totalH - legH;
+  const depth = 0.1;
+
+  const legGeo = gt.roundedBox(0.055, legH + 0.08, 0.045, 2, 0.008);
+  addMesh(group, legGeo, accents.walnut, [-width / 2 + 0.12, (legH + 0.08) / 2, -0.015]);
+  addMesh(group, legGeo, accents.walnut, [width / 2 - 0.12, (legH + 0.08) / 2, -0.015]);
+
+  // Clean structural backing panel
+  addMesh(
+    group,
+    gt.roundedBox(width - 0.02, boardH - 0.02, depth * 0.55, 2, 0.016),
+    upholstery,
+    [0, legH + boardH / 2, -depth * 0.2]
+  );
+
+  // 10 plump vertical channel-tufted rib pillows side by side
+  const ribCount = sizeId === 'king' ? 12 : 10;
+  const ribW = width / ribCount;
+  const ribGeo = createSculptedCushion(gt, ribW - 0.006, boardH, depth * 0.68, {
+    crownY: 0.008,
+    crownZ: 0.022,
+    radius: 0.026,
+  });
+
+  for (let i = 0; i < ribCount; i++) {
+    const rx = -width / 2 + ribW / 2 + i * ribW;
+    addMesh(group, ribGeo, upholstery, [rx, legH + boardH / 2, 0.016]);
+  }
+  void pipingMat;
+}
+
+/** 16. Banqueta Capitoné (140/160×45×46 cm · Navy Capitoné Top Lid + Box Trunk + Tapered Espresso Legs) */
+function buildBanquetaBaul(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials,
+  sizeId: string
+) {
+  const width = sizeId === 'king' ? 1.6 : 1.4;
+  const depth = 0.45;
+  const legH = 0.115;
+  const boxH = 0.215;
+  const lidH = 0.13;
+
+  // 4 tapered splayed espresso wooden legs
+  const legGeo = gt.cylinder(0.026, 0.017, legH, 14);
+  for (const [lx, lz, rx, rz] of [
+    [-width / 2 + 0.07, depth / 2 - 0.06, 0.04, -0.04],
+    [width / 2 - 0.07, depth / 2 - 0.06, 0.04, 0.04],
+    [-width / 2 + 0.07, -depth / 2 + 0.06, -0.04, -0.04],
+    [width / 2 - 0.07, -depth / 2 + 0.06, -0.04, 0.04],
+  ] as [number, number, number, number][]) {
+    addMesh(group, legGeo, accents.espressoWood, [lx, legH / 2, lz], [rx, 0, rz]);
+  }
+
+  // Crisp upholstered rectangular trunk box body
+  addMesh(
+    group,
+    gt.roundedBox(width - 0.03, boxH, depth - 0.03, 3, 0.016),
+    upholstery,
+    [0, legH + boxH / 2, 0]
+  );
+
+  // Subtle horizontal seam cord separating trunk box & overhanging hinged lid
+  addHorizontalPiping(
+    group,
+    gt,
+    pipingMat,
+    width - 0.01,
+    0.016,
+    depth - 0.01,
+    0.018,
+    0.004,
+    [0, legH + boxH, 0]
+  );
+
+  // Overhanging tufted capitoné top lid with recessed buttons on TOP sitting surface!
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    width,
+    lidH,
+    depth,
+    sizeId === 'king' ? 9 : 8,
+    3,
+    [0, legH + boxH + lidH / 2, 0],
+    [0, 0, 0],
+    { tuftFront: false, tuftTop: true, dimpleDepth: 0.022, puffHeight: 0.015 }
+  );
+}
+
 export function buildSofaModel({
   productId,
   colorId,
@@ -2267,6 +2600,21 @@ export function buildSofaModel({
       break;
     case 'sofa-velora':
       buildSofaVelora(group, gt, upholstery, pipingMat, accents);
+      break;
+    case 'respaldo-geometrico':
+      buildRespaldoGeometrico(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'respaldo-capitone':
+      buildRespaldoCapitone(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'respaldo-princess':
+      buildRespaldoPrincess(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'respaldo-acanalado':
+      buildRespaldoAcanalado(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'banqueta-baul':
+      buildBanquetaBaul(group, gt, upholstery, pipingMat, accents, sizeId);
       break;
     default:
       buildChesterPremium(group, gt, upholstery, pipingMat, accents, sizeId);

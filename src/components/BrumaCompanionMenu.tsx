@@ -4,6 +4,8 @@ import { PRODUCTS, ProductCategory, SofaProduct } from '../data/products';
 import { buildWhatsAppUrl, formatCLP } from '../config/store';
 
 interface BrumaCompanionMenuProps {
+  selectedCategory: 'Todos' | ProductCategory;
+  onSelectCategory: (category: 'Todos' | ProductCategory) => void;
   onSelectProduct: (product: SofaProduct, viewMode?: 'photo' | '3d') => void;
 }
 
@@ -12,6 +14,7 @@ const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Sofás',
   'Comedores',
   'Respaldos',
+  'Banquetas',
   'Mesas de Centro',
 ];
 
@@ -27,14 +30,6 @@ const CUSTOM_CATEGORY_INFO: Partial<
     }
   >
 > = {
-  Respaldos: {
-    kicker: 'LÍNEA DORMITORIO · FABRICACIÓN A LA MEDIDA',
-    title: 'Respaldos de Cama a la Medida',
-    desc: 'Confeccionamos respaldos tapizados en capitoné inglés, lisos o en gajos verticales para camas de 1.5 plazas, 2 plazas, King y Super King en terciopelo alemán, lino belga o cuero.',
-    bullets: ['Anchos 105 / 150 / 180 / 200 cm', 'Colgado mural o patas piso', 'Entrega 10 a 14 días'],
-    waMessage:
-      'Hola *Maestri Vodnizza*, quiero cotizar un *Respaldo de Cama a la Medida* (favor indicar plaza/tamaño y tela disponible).',
-  },
   'Mesas de Centro': {
     kicker: 'CARPINTERÍA DE AUTOR · PINO, CASTAÑO Y ROBLE',
     title: 'Mesas de Centro de Autor',
@@ -46,9 +41,10 @@ const CUSTOM_CATEGORY_INFO: Partial<
 };
 
 export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
+  selectedCategory,
+  onSelectCategory,
   onSelectProduct,
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProductCategory>('Todos');
   const [hoverSrc, setHoverSrc] = useState<string>('');
   const [isHovering, setIsHovering] = useState(false);
 
@@ -136,9 +132,9 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
           <em>hecha a mano.</em>
         </h2>
         <p>
-          Todos nuestros sofás, comedores, respaldos y mesas de centro nacen con esta misma
-          estructura y tapicería en Maestri Vodnizza (La Serena). Pasa el cursor para previsualizar
-          o haz clic para rotarlos en{' '}
+          Todos nuestros sofás, comedores, respaldos, banquetas y mesas de centro nacen con esta
+          misma estructura y tapicería en Maestri Vodnizza (La Serena). Pasa el cursor para
+          previsualizar o haz clic para rotarlos en{' '}
           <strong style={{ color: 'var(--cream)' }}>3D 360°</strong>, elegir tapiz y comprar con
           Webpay o Mercado Libre.
         </p>
@@ -153,7 +149,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
               className={`dark-filter-pill ${
                 selectedCategory === category ? 'dark-filter-pill--active' : ''
               }`}
-              onClick={() => setSelectedCategory(category)}
+              onClick={() => onSelectCategory(category)}
             >
               {category}
             </button>
@@ -186,7 +182,9 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
                     .replace(' × 78 cm', '')
                     .replace(' × 80 cm', '')
                     .replace(' × 82 cm', '')
-                    .replace(' × 76 cm', '')}{' '}
+                    .replace(' × 76 cm', '')
+                    .replace(' × 10 cm', '')
+                    .replace(' × 11 cm', '')}{' '}
                   · {item.colors[0].fabric}
                 </small>
               </span>

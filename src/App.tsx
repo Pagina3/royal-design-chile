@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CartProvider } from './context/CartContext';
-import { SofaProduct } from './data/products';
+import { ProductCategory, SofaProduct } from './data/products';
 import { BrumaHeader } from './components/BrumaHeader';
 import { BrumaCarousel } from './components/BrumaCarousel';
 import { BrumaCompanionMenu } from './components/BrumaCompanionMenu';
@@ -12,6 +12,7 @@ import { CheckoutModal } from './components/CheckoutModal';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 
 export const App: React.FC = () => {
+  const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProductCategory>('Todos');
   const [activeDrawer, setActiveDrawer] = useState<{
     product: SofaProduct;
     viewMode: 'photo' | '3d';
@@ -83,8 +84,17 @@ export const App: React.FC = () => {
           onSelectProduct={(product, viewMode = 'photo') =>
             setActiveDrawer({ product, viewMode })
           }
+          onSelectCategory={(cat) => {
+            setSelectedCategory(cat);
+            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            document
+              .getElementById('catalogo')
+              ?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' });
+          }}
         />
         <BrumaCompanionMenu
+          selectedCategory={selectedCategory}
+          onSelectCategory={setSelectedCategory}
           onSelectProduct={(product, viewMode = 'photo') =>
             setActiveDrawer({ product, viewMode })
           }

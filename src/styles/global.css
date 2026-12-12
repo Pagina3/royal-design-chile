@@ -224,9 +224,9 @@ img {
   }
 }
 
-/* Technique 1: Scroll-driven circular turntable carousel */
+/* Technique 1: Scroll-driven circular turntable carousel (5 category stops) */
 .scroll-scene {
-  height: calc(100vh + 3 * var(--step));
+  height: calc(100vh + 4 * var(--step));
   position: relative;
 }
 

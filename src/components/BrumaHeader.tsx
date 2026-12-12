@@ -19,7 +19,7 @@ export const BrumaHeader: React.FC<BrumaHeaderProps> = ({ bagRef, bagBumping }) 
       </a>
 
       <nav aria-label="Principal">
-        <a href="#proceso">PROCESO</a>
+        <a href="#proceso">CATEGORÍAS</a>
         <a href="#catalogo">CATÁLOGO</a>
         <a href="#a-la-medida">A LA MEDIDA</a>
         <a href="#visitanos">TIENDA</a>

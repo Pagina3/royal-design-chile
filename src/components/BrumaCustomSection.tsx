@@ -7,6 +7,7 @@ const SOFA_TYPES = [
   'Seccional en L / U',
   'Comedor de Madera + Sillas',
   'Respaldo de Cama',
+  'Banqueta Pie de Cama',
   'Mesa de Centro',
 ];
 

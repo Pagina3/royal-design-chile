@@ -17,6 +17,7 @@ const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Sofás',
   'Comedores',
   'Respaldos',
+  'Banquetas',
   'Mesas de Centro',
 ];
 

@@ -2,6 +2,7 @@ export type ProductCategory =
   | 'Sofás'
   | 'Comedores'
   | 'Respaldos'
+  | 'Banquetas'
   | 'Mesas de Centro';
 
 export interface ProductColorVariant {
@@ -388,6 +389,156 @@ export const PRODUCTS: SofaProduct[] = [
       relleno: 'Espuma HR 35 kg/m³ anatómica + fibra hueca siliconada',
       tapiz: 'Lino bouclé europeo antimanchas + 4 cojines cuadrados + 2 esféricos',
       patas: 'Base oculta con deslizadores de nivelación antideslizantes',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'respaldo-geometrico',
+    sku: 'MV-RGE-012',
+    name: 'Respaldo Geométrico',
+    category: 'Respaldos',
+    tag: '2 Plazas · Diseño Jacquard',
+    basePrice: 170000,
+    shortDesc:
+      'Respaldo de cama para 2 plazas ($170.000) con costuras geométricas en X y tapiz jacquard beige.',
+    fullDesc:
+      'Respaldo moderno para cama de 2 plazas (150 × 135 × 10 cm) confeccionado con panelado geométrico en diagonal y centro vertical sobre lino jacquard texturizado. Listo para apoyar o anclar al muro.',
+    image: './images/respaldo-geometrico.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'beige-jacquard', name: 'Beige Jacquard', fabric: 'Lino Jacquard Europeo', hex: '#D4C8B8' },
+      { id: 'arena', name: 'Arena Lisa', fabric: 'Lino Belga', hex: '#CFC3B2' },
+      { id: 'grafito', name: 'Gris Grafito', fabric: 'Lino Belga', hex: '#4B4E53' },
+    ],
+    sizes: [
+      { id: '2p', label: 'Para 2 Plazas (150 × 135 cm)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
+      { id: 'king', label: 'King (180 × 135 cm)', dimensions: '180 × 135 × 10 cm', priceDelta: 45000 },
+    ],
+    specs: {
+      estructura: 'Tablero estructural en pino radiata seco en cámara',
+      relleno: 'Espuma de alta densidad D30 + napa suavizada en cada paño',
+      tapiz: 'Lino jacquard beige antimanchas con costuras hundidas de precisión',
+      patas: 'Patas traseras en madera lustrada + sistema de anclaje mural incluido',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'respaldo-capitone',
+    sku: 'MV-RCA-013',
+    name: 'Respaldo Capitoné',
+    category: 'Respaldos',
+    tag: '2 Plazas · Tachas',
+    basePrice: 120000,
+    shortDesc:
+      'Respaldo de cama para 2 plazas ($120.000) en ecocuero negro capitoné con marco abultado y tachas.',
+    fullDesc:
+      'Clásico respaldo capitoné para 2 plazas (150 × 135 × 11 cm) con marco perimetral ingleteado y tachas metálicas aplicadas en todo el contorno. Fácil limpieza y presencia elegante.',
+    image: './images/respaldo-capitone.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'negro', name: 'Ecocuero Negro', fabric: 'Cuero Ecológico Premium', hex: '#1F2022' },
+      { id: 'conac', name: 'Café Coñac', fabric: 'Cuero Ecológico Premium', hex: '#6E3A24' },
+      { id: 'marfil', name: 'Terciopelo Marfil', fabric: 'Terciopelo Antimanchas', hex: '#E0D9CD' },
+    ],
+    sizes: [
+      { id: '2p', label: 'Para 2 Plazas (150 × 135 cm)', dimensions: '150 × 135 × 11 cm', priceDelta: 0 },
+      { id: 'king', label: 'King (180 × 135 cm)', dimensions: '180 × 135 × 11 cm', priceDelta: 40000 },
+    ],
+    specs: {
+      estructura: 'Bastidor reforzado en madera seca al 8% de humedad',
+      relleno: 'Espuma D30 de alta resiliencia con capitoné profundo de botones',
+      tapiz: 'Ecocuero negro mate lavable con doble fila perimetral de tachas',
+      patas: 'Patas negras de apoyo firme + herrajes de fijación a pared',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'respaldo-princess',
+    sku: 'MV-RPR-014',
+    name: 'Respaldo Princess',
+    category: 'Respaldos',
+    tag: 'Silueta Corona · 2 Plazas',
+    basePrice: 180000,
+    shortDesc:
+      'Respaldo Princess para 2 plazas ($180.000) con corona curva capitoné y marco en lino marfil.',
+    fullDesc:
+      'Nuestro diseño Princess para 2 plazas (150 × 140 × 11 cm) luce un remate superior en doble arco de corona, marco ribeteado y profundo capitoné artesanal en lino marfil antimanchas.',
+    image: './images/respaldo-princess.jpg',
+    leadTime: '10 a 12 días hábiles',
+    colors: [
+      { id: 'marfil', name: 'Lino Marfil', fabric: 'Lino Natural Easy-Clean', hex: '#DDD4C5' },
+      { id: 'rosa', name: 'Rosa Palo', fabric: 'Terciopelo Antimanchas', hex: '#CBB1B0' },
+      { id: 'perla', name: 'Gris Perla', fabric: 'Terciopelo Antimanchas', hex: '#B9BCBF' },
+    ],
+    sizes: [
+      { id: '2p', label: 'Para 2 Plazas (150 × 140 cm)', dimensions: '150 × 140 × 11 cm', priceDelta: 0 },
+      { id: 'king', label: 'King (180 × 140 cm)', dimensions: '180 × 140 × 11 cm', priceDelta: 45000 },
+    ],
+    specs: {
+      estructura: 'Silueta corona calada en terciado estructural 18 mm',
+      relleno: 'Espuma HR 32 kg/m³ con capitoné manual rombo a rombo',
+      tapiz: 'Lino natural Easy-Clean suave al tacto con ribete perimetral',
+      patas: 'Patas ocultas antideslizantes + anclaje mural',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'respaldo-acanalado',
+    sku: 'MV-RAC-015',
+    name: 'Respaldo Acanalado',
+    category: 'Respaldos',
+    tag: '2 Plazas · Gajos Verticales',
+    basePrice: 170000,
+    shortDesc:
+      'Respaldo moderno para 2 plazas ($170.000) con 10 gajos verticales acolchados en lino arena.',
+    fullDesc:
+      'Líneas limpias y contemporáneas para 2 plazas (150 × 135 × 10 cm). Cada gajo vertical está acolchado de forma independiente para aportar volumen uniforme y fácil mantenimiento.',
+    image: './images/respaldo-acanalado.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'arena', name: 'Lino Arena', fabric: 'Lino Belga', hex: '#CFC3B2' },
+      { id: 'grafito', name: 'Gris Grafito', fabric: 'Felpa Antimanchas', hex: '#43464B' },
+      { id: 'marino', name: 'Azul Marino', fabric: 'Terciopelo Mate', hex: '#1F2F4C' },
+    ],
+    sizes: [
+      { id: '2p', label: 'Para 2 Plazas (150 × 135 cm)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
+      { id: 'king', label: 'King (180 × 135 cm)', dimensions: '180 × 135 × 10 cm', priceDelta: 45000 },
+    ],
+    specs: {
+      estructura: 'Madera nativa seca en cámara con escuadras de montaje',
+      relleno: '10 canales verticales en espuma D30 recubierta en guata siliconada',
+      tapiz: 'Lino belga arena tratado antimanchas (combinable con Banqueta Capitoné)',
+      patas: 'Patas en madera lustrada + soportes de fijación',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'banqueta-baul',
+    sku: 'MV-BAN-016',
+    name: 'Banqueta Capitoné',
+    category: 'Banquetas',
+    tag: 'Pie de Cama · Baúl',
+    basePrice: 249990,
+    shortDesc:
+      'Banqueta pie de cama ($249.990) en terciopelo azul marino con cubierta superior capitoné y patas de madera.',
+    fullDesc:
+      'Complemento ideal de dormitorio o vestidor (140 × 45 × 46 cm). Su cubierta superior acolchada luce capitoné artesanal con botones forrados al tono, montada sobre sólida estructura y patas inclinadas en madera oscura.',
+    image: './images/banqueta-baul.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'marino', name: 'Azul Marino', fabric: 'Terciopelo Mate', hex: '#1F2F4C' },
+      { id: 'arena', name: 'Lino Arena', fabric: 'Lino Belga', hex: '#CFC3B2' },
+      { id: 'esmeralda', name: 'Verde Bosque', fabric: 'Terciopelo Alemán', hex: '#1F4B3B' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Pie de Cama 140 × 45 cm', dimensions: '140 × 45 × 46 cm', priceDelta: 0 },
+      { id: 'king', label: 'Formato King 160 × 45 cm', dimensions: '160 × 45 × 46 cm', priceDelta: 35000 },
+    ],
+    specs: {
+      estructura: 'Pino seco en cámara reforzado con bastidor superior bisagrado',
+      relleno: 'Espuma HR 35 kg/m³ en cubierta capitoné de alta durabilidad',
+      tapiz: 'Terciopelo azul marino hidrófobo antimanchas',
+      patas: 'Patas inclinadas en madera nogal oscuro sellada',
       garantia: '5 años en estructura · 2 años en tapicería',
     },
   },
