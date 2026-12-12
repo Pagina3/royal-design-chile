@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { CartProvider } from './context/CartContext';
 import { ProductCategory, SofaProduct } from './data/products';
 import { BrumaHeader } from './components/BrumaHeader';
+import { IntroVideoHero } from './components/IntroVideoHero';
 import { BrumaCarousel } from './components/BrumaCarousel';
 import { BrumaCompanionMenu } from './components/BrumaCompanionMenu';
 import { BrumaCustomSection } from './components/BrumaCustomSection';
@@ -80,6 +81,7 @@ export const App: React.FC = () => {
       <BrumaHeader bagRef={bagRef} bagBumping={bagBumping} />
 
       <main>
+        <IntroVideoHero />
         <BrumaCarousel
           onSelectProduct={(product, viewMode = 'photo') =>
             setActiveDrawer({ product, viewMode })

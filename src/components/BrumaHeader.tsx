@@ -12,7 +12,7 @@ export const BrumaHeader: React.FC<BrumaHeaderProps> = ({ bagRef, bagBumping }) 
 
   return (
     <header className="header">
-      <a className="brand" href="#proceso" aria-label="Maestri Vodnizza, inicio">
+      <a className="brand" href="#inicio" aria-label="Maestri Vodnizza, inicio">
         <i>maestri</i>
         <span>VODNIZZA</span>
         <small>AV. ARAUCO 53 · LA SERENA</small>
