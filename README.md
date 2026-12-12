@@ -1,6 +1,6 @@
 # Maestri Vodnizza
 
-Tienda online de alta tapicería, sofás, seccionales y poltronas de autor en Chile (**Av. Arauco 53, La Serena** y sucursal en **Coquimbo**), con vista 3D 360°, carrito de compras multi-pasarela (**Transbank Webpay Plus**, **Mercado Pago / Mercado Libre**, **Khipu** y **Transferencia Bancaria con 5% de descuento**) y configurador de **Sillones a la Medida con redirección directa a WhatsApp Ventas (+56 9 6448 7232)**.
+Tienda online de alta tapicería, sofás, seccionales y poltronas de autor en Chile (**Av. Arauco 53, La Serena**), con vista 3D 360°, carrito de compras multi-pasarela (**Transbank Webpay Plus**, **Mercado Pago / Mercado Libre**, **Khipu** y **Transferencia Bancaria con 5% de descuento**) y configurador de **Sillones a la Medida con redirección directa a WhatsApp Ventas (+56 9 6448 7232)**.
 
 ## Requisitos y Ejecución Local
 
@@ -28,9 +28,8 @@ Configurado por defecto en `.env` y `src/config/store.ts`:
 VITE_WHATSAPP_NUMBER=56964487232
 ```
 
-## Sucursales
-- **Tienda Física La Serena** — Av. Arauco 53, La Serena, Región de Coquimbo (`Lunes a Sábado · 10:00 a 19:30 hrs`)
-- **Sucursal Coquimbo** — Región de Coquimbo (`Lunes a Sábado · 10:00 a 19:30 hrs`)
+## Tienda Física
+- **Maestri Vodnizza La Serena** — Av. Arauco 53, 1700000 La Serena, Región de Coquimbo (`Lunes a Sábado · 10:00 a 19:30 hrs`)
 
 ## Pasar Pasarelas a Producción (Chile)
 Configura las credenciales reales en `.env`:

@@ -78,12 +78,12 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
             >
               {remainingForFreeLocal === 0 ? (
                 <span>
-                  <strong>Despacho gratuito desbloqueado</strong> en La Serena y Coquimbo.
+                  <strong>Despacho gratuito desbloqueado</strong> en La Serena y alrededores.
                 </span>
               ) : (
                 <span>
                   Te faltan <strong>{formatCLP(remainingForFreeLocal)}</strong> para despacho sin
-                  costo en La Serena y Coquimbo.
+                  costo en la Región de Coquimbo.
                 </span>
               )}
             </div>

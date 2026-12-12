@@ -423,7 +423,7 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
               <text>
                 <textPath href="#rim-path" startOffset="0%">
                   01 MADERA RAULÍ · 02 ESPUMA HR-35 · 03 TAPIZ EUROPEO · 04 SILLÓN TERMINADO ·
-                  MAESTRI VODNIZZA · LA SERENA &amp; COQUIMBO ·{' '}
+                  MAESTRI VODNIZZA · LA SERENA ·{' '}
                 </textPath>
               </text>
             </svg>

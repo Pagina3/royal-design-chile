@@ -99,8 +99,8 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
         </h2>
         <p>
           Todos nuestros sofás, seccionales, poltronas y chaise longue nacen con esta misma
-          estructura y tapicería en Maestri Vodnizza (La Serena &amp; Coquimbo). Pasa el cursor
-          para previsualizar o haz clic para rotarlos en{' '}
+          estructura y tapicería en Maestri Vodnizza (La Serena). Pasa el cursor para previsualizar
+          o haz clic para rotarlos en{' '}
           <strong style={{ color: 'var(--cream)' }}>3D 360°</strong>, elegir tapiz y comprar con
           Webpay o Mercado Libre.
         </p>

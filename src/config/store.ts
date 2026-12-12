@@ -16,7 +16,7 @@ export const STORE_CONFIG = {
   whatsappSecondaryNumber: '56997902291',
   whatsappSecondaryDisplay: '+56 9 9790 2291',
   email: 'contacto@maestrivodnizza.cl',
-  showroomAddress: 'Av. Arauco 53, La Serena · Sucursal Coquimbo',
+  showroomAddress: 'Av. Arauco 53, La Serena, Región de Coquimbo',
   mapsUrl:
     'https://www.google.com/maps/place/Av.+Arauco+53,+1700000+La+Serena,+Coquimbo/@-29.9245784,-71.1992284,17z/data=!3m1!4b1!4m6!3m5!1s0x9691cbd6ecc8e3e7:0xe83e9e67c7ab5938!8m2!3d-29.9245784!4d-71.1992284!16s%2Fg%2F11r0zz3wjm?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
   mapsEmbedUrl: 'https://www.google.com/maps?q=-29.9245784,-71.1992284&z=16&output=embed',
@@ -26,20 +26,13 @@ export const STORE_CONFIG = {
   branches: [
     {
       id: 'la-serena',
-      name: 'Tienda Física La Serena',
+      name: 'Maestri Vodnizza La Serena',
       city: 'La Serena · Región de Coquimbo',
-      address: 'Av. Arauco 53, 1700000 La Serena, Coquimbo',
+      address: 'Av. Arauco 53, 1700000 La Serena, Región de Coquimbo',
       mapsUrl:
         'https://www.google.com/maps/place/Av.+Arauco+53,+1700000+La+Serena,+Coquimbo/@-29.9245784,-71.1992284,17z/data=!3m1!4b1!4m6!3m5!1s0x9691cbd6ecc8e3e7:0xe83e9e67c7ab5938!8m2!3d-29.9245784!4d-71.1992284!16s%2Fg%2F11r0zz3wjm?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
       hours: 'Lunes a Sábado · 10:00 a 19:30 hrs',
-      note: 'Showroom principal, muestrario de telas europeas y asesoría para proyectos a la medida.',
-    },
-    {
-      id: 'coquimbo',
-      name: 'Sucursal Coquimbo',
-      city: 'Coquimbo · Región de Coquimbo',
-      hours: 'Lunes a Sábado · 10:00 a 19:30 hrs',
-      note: 'Exhibición permanente de sofás, seccionales, poltronas y coordinación de despacho regional.',
+      note: 'Tienda física y taller de tapicería: exhibición de sillones, muestrario de telas europeas y asesoría a la medida.',
     },
   ] as StoreBranch[],
 };

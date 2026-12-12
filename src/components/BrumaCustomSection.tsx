@@ -121,8 +121,8 @@ export const BrumaCustomSection: React.FC = () => {
         }}
       >
         Adaptamos largo, profundidad, firmeza de espuma HR-35 y tapicería europea a tus planos.
-        Completa tu especificación y envíala directo por WhatsApp a nuestras sucursales de La Serena
-        y Coquimbo.
+        Completa tu especificación y envíala directo por WhatsApp a nuestra tienda física en Av.
+        Arauco 53, La Serena.
       </p>
 
       <div className="custom-atelier-grid">
@@ -134,7 +134,7 @@ export const BrumaCustomSection: React.FC = () => {
           <div className="atelier-showcase__body">
             <div>
               <p className="section-kicker" style={{ marginBottom: '8px' }}>
-                PROTOCOLO ATELIER · LA SERENA &amp; COQUIMBO
+                PROTOCOLO ATELIER · AV. ARAUCO 53, LA SERENA
               </p>
               <strong
                 style={{
@@ -337,7 +337,7 @@ export const BrumaCustomSection: React.FC = () => {
                 className="form-input"
                 value={comuna}
                 onChange={(e) => setComuna(e.target.value)}
-                placeholder="Ej: La Serena / Coquimbo"
+                placeholder="Ej: La Serena / Región de Coquimbo"
               />
             </div>
 
