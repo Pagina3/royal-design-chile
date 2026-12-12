@@ -229,17 +229,17 @@ export function createUpholsteryMaterial(
   }
 
   if (kind === 'velvet') {
-    const sheenColor = baseColor.clone().lerp(new THREE.Color('#FFFFFF'), 0.38);
+    const sheenColor = baseColor.clone().lerp(new THREE.Color('#FFFFFF'), 0.16);
     return new THREE.MeshPhysicalMaterial({
       color: baseColor,
       map,
-      roughness: 0.68,
+      roughness: 0.7,
       metalness: 0.0,
-      sheen: 0.92,
-      sheenRoughness: 0.38,
+      sheen: 0.56,
+      sheenRoughness: 0.44,
       sheenColor,
       bumpMap,
-      bumpScale: 0.0028,
+      bumpScale: 0.0032,
     });
   }
 
@@ -295,7 +295,7 @@ export function createPipingMaterial(
   fabricName: string
 ): THREE.MeshPhysicalMaterial {
   const kind = detectFabricKind(fabricName);
-  const seamColor = new THREE.Color(hex).lerp(new THREE.Color('#14110E'), 0.14);
+  const seamColor = new THREE.Color(hex).lerp(new THREE.Color('#120E0B'), 0.22);
   const { bumpMap } = getFabricTextures(kind);
 
   if (kind === 'leather') {

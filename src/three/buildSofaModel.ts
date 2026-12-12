@@ -1427,12 +1427,18 @@ function buildAndesU(
   const cornerX = isXL ? -0.62 : -0.54;
   const cornerZ = -0.32;
 
-  // Subtle recessed dark antislip feet
+  // Subtle recessed dark antislip glides hidden strictly underneath modules
   addMesh(
     group,
-    gt.roundedBox(0.9, plinthH, 0.9, 2, 0.008),
+    gt.roundedBox(1.85, plinthH, 0.72, 2, 0.008),
     accents.darkPlinth,
-    [cornerX + 0.6, plinthH / 2, cornerZ + 0.15]
+    [cornerX + 0.62, plinthH / 2, cornerZ - cornerOuterR + modD / 2]
+  );
+  addMesh(
+    group,
+    gt.roundedBox(0.72, plinthH, 0.85, 2, 0.008),
+    accents.darkPlinth,
+    [cornerX - cornerOuterR + modD / 2, plinthH / 2, cornerZ + 0.25]
   );
 
   // 1. Curved Radial 90° Corner Wedge Module (left wing <-> main right run)

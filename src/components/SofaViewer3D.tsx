@@ -111,18 +111,19 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 0.96;
 
     mount.innerHTML = '';
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color('#EFEAE0');
+    scene.background = new THREE.Color('#DFD8CC');
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
     const envTarget = pmrem.fromScene(roomEnv, 0.04);
     scene.environment = envTarget.texture;
+    scene.environmentIntensity = 0.48;
     roomEnv.dispose();
 
     const camera = new THREE.PerspectiveCamera(
@@ -141,11 +142,11 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
     controls.maxPolarAngle = Math.PI / 2 - 0.025;
     controls.autoRotateSpeed = 1.15;
 
-    // 3-point warm architectural studio lighting
-    const hemi = new THREE.HemisphereLight('#FFFBF4', '#DDD4C5', 0.72);
+    // 3-point balanced architectural studio lighting (true pigment saturation + crisp shadows)
+    const hemi = new THREE.HemisphereLight('#FFF9EE', '#C7BFA9', 0.44);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight('#FFF7EC', 2.15);
+    const keyLight = new THREE.DirectionalLight('#FFF6E8', 1.48);
     keyLight.position.set(3.8, 5.4, 4.2);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 2048;
@@ -161,11 +162,11 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
     keyLight.shadow.normalBias = 0.015;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight('#EEF2F8', 0.85);
+    const fillLight = new THREE.DirectionalLight('#EAF0F8', 0.46);
     fillLight.position.set(-4.2, 2.8, 2.5);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight('#FFEED4', 1.05);
+    const rimLight = new THREE.DirectionalLight('#FFEAD0', 0.78);
     rimLight.position.set(-2.5, 3.6, -4.5);
     scene.add(rimLight);
 
