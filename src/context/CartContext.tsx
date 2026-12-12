@@ -27,6 +27,7 @@ interface CartContextValue {
     colorId: string;
     sizeId: string;
     quantity?: number;
+    openOnAdd?: boolean;
   }) => void;
   updateQuantity: (key: string, quantity: number) => void;
   removeItem: (key: string) => void;
@@ -64,6 +65,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     colorId,
     sizeId,
     quantity = 1,
+    openOnAdd = true,
   }) => {
     const color = product.colors.find((c) => c.id === colorId) || product.colors[0];
     const size = product.sizes.find((s) => s.id === sizeId) || product.sizes[0];
@@ -96,7 +98,9 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
         },
       ];
     });
-    setIsDrawerOpen(true);
+    if (openOnAdd) {
+      setIsDrawerOpen(true);
+    }
   };
 
   const updateQuantity = (key: string, quantity: number) => {
