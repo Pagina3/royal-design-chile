@@ -622,7 +622,7 @@ h1 {
   position: absolute;
   bottom: 24px;
   left: 6%;
-  right: 5%;
+  right: 88px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1820,17 +1820,18 @@ h1 {
   z-index: 25;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 16px;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
   border-radius: 999px;
   background: var(--whatsapp);
   color: #ffffff;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.wa-floating span {
+  display: none;
 }
 
 /* Mobile Responsive Rules (matching Bruma <= 760px) */
@@ -1942,7 +1943,7 @@ h1 {
 
   .hero-bottom {
     left: 6%;
-    right: 6%;
+    right: 76px;
     bottom: 16px;
   }
 
