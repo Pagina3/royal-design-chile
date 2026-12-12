@@ -483,6 +483,28 @@ h1 {
   display: block;
 }
 
+.spec-counter {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.spec-counter strong {
+  font: 500 clamp(24px, 2.2vw, 34px) var(--font-mono);
+  color: var(--cream);
+  letter-spacing: -0.04em;
+}
+
+.spec-counter span {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
 /* Technique 4: Magnetic CTA button */
 .magnet-area {
   padding: 12px;
@@ -620,6 +642,43 @@ h1 {
 .companion-menu {
   display: grid;
   align-self: center;
+}
+
+.catalog-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.dark-filter-pill {
+  padding: 7px 13px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.dark-filter-pill:hover {
+  border-color: var(--gold);
+  color: var(--cream);
+}
+
+.dark-filter-pill--active,
+.dark-filter-pill--active:hover {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--ink);
+}
+
+.companion-thumb-mobile {
+  display: none;
 }
 
 .companion-row {
@@ -1766,8 +1825,32 @@ h1 {
   .companion-row {
     min-height: 82px;
     padding: 14px 8px;
-    grid-template-columns: 24px 1fr auto;
-    gap: 8px;
+    grid-template-columns: 24px 52px 1fr auto;
+    gap: 10px;
+  }
+
+  .companion-thumb-mobile {
+    display: block;
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+
+  .catalog-filter-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .catalog-filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dark-filter-pill {
+    flex-shrink: 0;
   }
 
   .companion-row strong {

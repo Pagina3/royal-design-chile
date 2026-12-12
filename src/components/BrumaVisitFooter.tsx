@@ -36,15 +36,15 @@ export const BrumaVisitFooter: React.FC = () => {
           </span>
         </div>
 
-        <a href="#coleccion" className="outline">
-          VOLVER A LA COLECCIÓN ↑
+        <a href="#proceso" className="outline">
+          VOLVER AL PROCESO ↑
         </a>
       </section>
 
       <footer className="bruma-footer">
         <i>royal design</i>
         <span>ALTA TAPICERÍA CHILE · WEBPAY · MERCADO LIBRE · WHATSAPP</span>
-        <a href="#coleccion">VOLVER ARRIBA ↑</a>
+        <a href="#proceso">VOLVER ARRIBA ↑</a>
       </footer>
     </>
   );

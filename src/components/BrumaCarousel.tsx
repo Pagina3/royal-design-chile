@@ -6,70 +6,86 @@ interface BrumaCarouselProps {
   onSelectProduct: (product: SofaProduct, viewMode?: 'photo' | '3d') => void;
 }
 
-interface FlagshipMeta {
+interface ProcessStage {
   id: string;
+  image: string;
   lines: [string, boolean][];
   breakLine?: boolean;
   subLabel: string;
+  desc: string;
   tastes: string[];
   swatches: [string, string, string];
+  specValue?: string;
+  specUnit?: string;
+  isFinalSofa?: boolean;
+  productId?: string;
 }
 
-const FLAGSHIP_META: FlagshipMeta[] = [
+const PROCESS_STAGES: ProcessStage[] = [
   {
-    id: 'sofa-vitacura-esmeralda',
+    id: 'stage-estructura',
+    image: './images/mat-estructura.jpg',
+    lines: [
+      ['Madera ', false],
+      ['Raulí', true],
+    ],
+    subLabel: 'MATERIAL 01 · ESTRUCTURA INTERNA',
+    desc: 'Armazón macizo en pino radiata y raulí chileno seco en cámara al 8 % de humedad, con ensambles espigados y refuerzos perimetrales que eliminan crujidos de por vida.',
+    tastes: ['MADERA SECA 8%', 'ENSAMBLE ESPIGADO', 'GARANTÍA 5 AÑOS'],
+    swatches: ['#6B472B', '#B68A5C', '#B6935A'],
+    specValue: '05',
+    specUnit: 'AÑOS GARANTÍA',
+  },
+  {
+    id: 'stage-relleno',
+    image: './images/mat-relleno.jpg',
+    lines: [
+      ['Espuma ', false],
+      ['HR-35', true],
+    ],
+    subLabel: 'MATERIAL 02 · CONFORT Y SUSPENSIÓN',
+    desc: 'Bloques de espuma de alta resiliencia HR 35 kg/m³ sobre cinchas elásticas italianas y resortes de acero templado, terminados con fibra siliconada de recuperación inmediata.',
+    tastes: ['HR 35 KG/M³', 'CINCHA ITALIANA', 'FIBRA SILICONADA'],
+    swatches: ['#EDE5D5', '#C9BFA9', '#4A4945'],
+    specValue: '35',
+    specUnit: 'KG/M³ DENSIDAD',
+  },
+  {
+    id: 'stage-tapiz',
+    image: './images/mat-tapiz.jpg',
+    lines: [
+      ['Tapiz ', false],
+      ['Europeo', true],
+    ],
+    subLabel: 'MATERIAL 03 · ALTA TAPICERÍA',
+    desc: 'Vestimos cada módulo a mano con terciopelos alemanes, linos belgas Easy-Clean y cueros plena flor sobre 80.000 ciclos Martindale: tacto noble, antimanchas y pet-friendly.',
+    tastes: ['EASY-CLEAN', 'PET-FRIENDLY', '80.000 CICLOS'],
+    swatches: ['#1F4B3B', '#D6CCBC', '#9A5631'],
+    specValue: '80.000',
+    specUnit: 'CICLOS MARTINDALE',
+  },
+  {
+    id: 'stage-sofa-final',
+    image: './images/sofa-vitacura-emerald.jpg',
     lines: [
       ['Sofá ', false],
       ['Vitacura', true],
     ],
-    subLabel: 'TERCIOPELO ALEMÁN · 3 CUERPOS',
-    tastes: ['ESMERALDA', 'NOGAL AMERICANO', 'GARANTÍA 5 AÑOS'],
+    subLabel: 'RESULTADO FINAL · 01 + 02 + 03 TERMINADO',
+    desc: 'Así cobra vida la unión de madera seca en cámara, espuma HR-35 y terciopelo alemán antimanchas. Rótalo en 3D 360°, elige tu tela o explora los 7 modelos abajo.',
+    tastes: ['LISTO PARA PEDIR', '12 CUOTAS SIN INTERÉS', 'DESPACHO CHILE'],
     swatches: ['#1F4B3B', '#223B49', '#CFC5B4'],
-  },
-  {
-    id: 'seccional-cordillera-arena',
-    lines: [
-      ['Seccional ', false],
-      ['Cordillera', true],
-    ],
-    breakLine: true,
-    subLabel: 'LINO BELGA · FORMATO EN L',
-    tastes: ['ARENA BELGA', 'ROBLE CEPILLADO', 'EASY-CLEAN'],
-    swatches: ['#D6CCBC', '#9E8F7D', '#3D3E40'],
-  },
-  {
-    id: 'sofa-lo-barnechea-grafito',
-    lines: [
-      ['Sofá Lo ', false],
-      ['Barnechea', true],
-    ],
-    breakLine: true,
-    subLabel: 'LANA TÉCNICA · PET-FRIENDLY',
-    tastes: ['GRIS GRAFITO', 'ACERO NEGRO', '80.000 CICLOS'],
-    swatches: ['#3B3D40', '#888A8C', '#A98563'],
-  },
-  {
-    id: 'seccional-andes-modular',
-    lines: [
-      ['Seccional ', false],
-      ['Andes U', true],
-    ],
-    breakLine: true,
-    subLabel: 'GRAN FORMATO · MODULAR EN U',
-    tastes: ['LINO PRELAVADO', '6-7 PERSONAS', 'ANCLAJE ACERO'],
-    swatches: ['#D8CFC0', '#9D9B97', '#4F4238'],
+    isFinalSofa: true,
+    productId: 'sofa-vitacura-esmeralda',
   },
 ];
 
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct }) => {
-  const flagships = useMemo(
+  const finalProduct = useMemo(
     () =>
-      FLAGSHIP_META.map((meta) => ({
-        meta,
-        product: PRODUCTS.find((p) => p.id === meta.id) || PRODUCTS[0],
-      })),
+      PRODUCTS.find((p) => p.id === 'sofa-vitacura-esmeralda') || PRODUCTS[0],
     []
   );
 
@@ -119,7 +135,7 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
 
       renderOrbit();
 
-      const nextActive = clamp(Math.round(progress), 0, flagships.length - 1);
+      const nextActive = clamp(Math.round(progress), 0, PROCESS_STAGES.length - 1);
       if (nextActive !== activeRef.current) {
         activeRef.current = nextActive;
         setHasChanged(true);
@@ -137,9 +153,9 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
       if (!scene || !hero) return;
       const total = Math.max(1, scene.offsetHeight - hero.clientHeight);
       targetRef.current = clamp(
-        ((window.scrollY - scene.offsetTop) / total) * (flagships.length - 1),
+        ((window.scrollY - scene.offsetTop) / total) * (PROCESS_STAGES.length - 1),
         0,
-        flagships.length - 1
+        PROCESS_STAGES.length - 1
       );
       if (!rafRef.current) {
         rafRef.current = requestAnimationFrame(tick);
@@ -193,7 +209,7 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
       window.removeEventListener('resize', computeGeometry);
       reduceQuery.removeEventListener('change', updateTarget);
     };
-  }, [flagships.length]);
+  }, []);
 
   const goToIndex = (i: number) => {
     const scene = sceneRef.current;
@@ -202,13 +218,13 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const top =
       scene.offsetTop +
-      ((scene.offsetHeight - hero.clientHeight) * i) / (flagships.length - 1);
+      ((scene.offsetHeight - hero.clientHeight) * i) / (PROCESS_STAGES.length - 1);
     window.scrollTo({ top, behavior: reduce ? 'instant' : 'smooth' });
   };
 
   const handleNext = () => {
-    if (activeIndex === flagships.length - 1) {
-      const targetEl = document.getElementById('complementos');
+    if (activeIndex === PROCESS_STAGES.length - 1) {
+      const targetEl = document.getElementById('catalogo');
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       targetEl?.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth' });
     } else {
@@ -216,7 +232,6 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
     }
   };
 
-  // Technique 4: Magnetic pointer tracking
   const handleMagnetMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (
       e.pointerType !== 'mouse' ||
@@ -239,17 +254,23 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
     }
   };
 
-  const current = flagships[activeIndex];
-  // 7-digit padded CLP odometer (e.g. "1290000" -> 1.290.000)
-  const priceDigits = String(current.product.basePrice).padStart(7, '0').split('');
+  const current = PROCESS_STAGES[activeIndex];
+  const priceDigits = String(finalProduct.basePrice).padStart(7, '0').split('');
   let letterCounter = 0;
+
+  const scrollLabels = [
+    'DESLIZA · 01 DE 04',
+    'DESLIZA · 02 DE 04',
+    'DESLIZA AL SILLÓN FINAL',
+    'EXPLORAR TODOS LOS SILLONES',
+  ];
 
   return (
     <section
-      id="coleccion"
+      id="proceso"
       ref={sceneRef}
       className="scroll-scene"
-      aria-label="Colección insignia de sillones"
+      aria-label="Materiales y fabricación del sillón"
     >
       <div className="hero" ref={heroRef}>
         <div className="visual" aria-hidden="true">
@@ -263,36 +284,36 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
               </defs>
               <text>
                 <textPath href="#rim-path" startOffset="0%">
-                  SANTIAGO DE CHILE · ROYAL DESIGN · ALTA TAPICERÍA · FABRICACIÓN A LA MEDIDA ·
-                  VITACURA · ROYAL DESIGN CHILE ·{' '}
+                  01 MADERA RAULÍ · 02 ESPUMA HR-35 · 03 TAPIZ EUROPEO · 04 SILLÓN TERMINADO ·
+                  ROYAL DESIGN CHILE ·{' '}
                 </textPath>
               </text>
             </svg>
           </div>
 
           <div id="orbit">
-            {flagships.map((item, i) => (
+            {PROCESS_STAGES.map((stage, i) => (
               <div
-                key={item.product.id}
+                key={stage.id}
                 className="orbit-item"
                 ref={(el) => {
                   itemRefs.current[i] = el;
                 }}
               >
                 <div className="sofa-medallion">
-                  <img src={item.product.image} alt="" />
+                  <img src={stage.image} alt="" />
                 </div>
                 <span
                   className="swatch-orbit sw1"
-                  style={{ backgroundColor: item.meta.swatches[0] }}
+                  style={{ backgroundColor: stage.swatches[0] }}
                 />
                 <span
                   className="swatch-orbit sw2"
-                  style={{ backgroundColor: item.meta.swatches[1] }}
+                  style={{ backgroundColor: stage.swatches[1] }}
                 />
                 <span
                   className="swatch-orbit sw3"
-                  style={{ backgroundColor: item.meta.swatches[2] }}
+                  style={{ backgroundColor: stage.swatches[2] }}
                 />
               </div>
             ))}
@@ -305,13 +326,17 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
           <div className="eyebrow">
             <span id="current-number">{String(activeIndex + 1).padStart(2, '0')}</span>
             <span className="tiny-line" />
-            <span>0{flagships.length}</span>
+            <span>0{PROCESS_STAGES.length}</span>
           </div>
 
-          <h1 key={current.product.id} aria-live="polite" aria-label={current.product.name}>
-            {current.meta.lines.map(([str, isItalic], segIdx) => (
+          <h1
+            key={current.id}
+            aria-live="polite"
+            aria-label={current.lines.map((l) => l[0]).join('')}
+          >
+            {current.lines.map(([str, isItalic], segIdx) => (
               <React.Fragment key={segIdx}>
-                {current.meta.breakLine && segIdx === 1 && <br />}
+                {current.breakLine && segIdx === 1 && <br />}
                 {isItalic ? (
                   <em
                     className={`word ${hasChanged ? 'animate' : ''}`}
@@ -347,44 +372,51 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
             ))}
           </h1>
 
-          <div className="sub-label">✳ {current.meta.subLabel}</div>
-          <p>{current.product.shortDesc}</p>
+          <div className="sub-label">✳ {current.subLabel}</div>
+          <p>{current.desc}</p>
 
           <div className="tastes">
-            {current.meta.tastes.map((taste) => (
+            {current.tastes.map((taste) => (
               <span key={taste}>{taste}</span>
             ))}
           </div>
 
           <div className="buy-row">
-            <div
-              className="price"
-              aria-live="polite"
-              aria-label={`$${current.product.basePrice.toLocaleString('es-CL')}`}
-            >
-              <span>$&#160;</span>
-              {priceDigits.map((digitChar, slotIdx) => {
-                const digitNum = Number(digitChar);
-                const translateIdx = hasChanged ? 10 + digitNum : digitNum;
-                return (
-                  <React.Fragment key={slotIdx}>
-                    {(slotIdx === 1 || slotIdx === 4) && (
-                      <span className="price-dot">.</span>
-                    )}
-                    <span className="digit">
-                      <span
-                        className="digit-strip"
-                        style={{ transform: `translateY(${-translateIdx * 1.15}em)` }}
-                      >
-                        {Array.from({ length: 30 }, (_, n) => (
-                          <span key={n}>{n % 10}</span>
-                        ))}
+            {current.isFinalSofa ? (
+              <div
+                className="price"
+                aria-live="polite"
+                aria-label={`$${finalProduct.basePrice.toLocaleString('es-CL')}`}
+              >
+                <span>$&#160;</span>
+                {priceDigits.map((digitChar, slotIdx) => {
+                  const digitNum = Number(digitChar);
+                  const translateIdx = hasChanged ? 10 + digitNum : digitNum;
+                  return (
+                    <React.Fragment key={slotIdx}>
+                      {(slotIdx === 1 || slotIdx === 4) && (
+                        <span className="price-dot">.</span>
+                      )}
+                      <span className="digit">
+                        <span
+                          className="digit-strip"
+                          style={{ transform: `translateY(${-translateIdx * 1.15}em)` }}
+                        >
+                          {Array.from({ length: 30 }, (_, n) => (
+                            <span key={n}>{n % 10}</span>
+                          ))}
+                        </span>
                       </span>
-                    </span>
-                  </React.Fragment>
-                );
-              })}
-            </div>
+                    </React.Fragment>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="spec-counter" aria-live="polite">
+                <strong>{current.specValue}</strong>
+                <span>{current.specUnit}</span>
+              </div>
+            )}
 
             <div
               ref={magnetAreaRef}
@@ -392,37 +424,59 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
               onPointerMove={handleMagnetMove}
               onPointerLeave={handleMagnetLeave}
             >
-              <button
-                ref={orderBtnRef}
-                id="order"
-                type="button"
-                className="primary magnet"
-                onClick={() => onSelectProduct(current.product, 'photo')}
-              >
-                CONFIGURAR <span>↗</span>
-              </button>
+              {current.isFinalSofa ? (
+                <button
+                  ref={orderBtnRef}
+                  id="order"
+                  type="button"
+                  className="primary magnet"
+                  onClick={() => onSelectProduct(finalProduct, 'photo')}
+                >
+                  CONFIGURAR <span>↗</span>
+                </button>
+              ) : (
+                <button
+                  ref={orderBtnRef}
+                  id="order"
+                  type="button"
+                  className="primary magnet"
+                  onClick={handleNext}
+                >
+                  {activeIndex === 2 ? 'VER SILLÓN FINAL ↓' : 'SIGUIENTE MATERIAL ↓'}
+                </button>
+              )}
             </div>
 
-            <button
-              type="button"
-              className="btn-3d-pill"
-              onClick={() => onSelectProduct(current.product, '3d')}
-              aria-label={`Ver ${current.product.name} en 3D 360°`}
-            >
-              <Rotate3d size={14} />
-              3D 360°
-            </button>
+            {current.isFinalSofa ? (
+              <button
+                type="button"
+                className="btn-3d-pill"
+                onClick={() => onSelectProduct(finalProduct, '3d')}
+                aria-label={`Ver ${finalProduct.name} en 3D 360°`}
+              >
+                <Rotate3d size={14} />
+                3D 360°
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn-3d-pill"
+                onClick={() => goToIndex(3)}
+              >
+                VER SILLÓN (04)
+              </button>
+            )}
           </div>
         </div>
 
         <div className="hero-bottom">
-          <div className="indicators" aria-label="Elegir sillón">
-            {flagships.map((item, i) => (
+          <div className="indicators" aria-label="Elegir etapa del proceso">
+            {PROCESS_STAGES.map((stage, i) => (
               <button
-                key={item.product.id}
+                key={stage.id}
                 type="button"
-                aria-label={item.product.name}
-                title={item.product.name}
+                aria-label={`Etapa 0${i + 1}: ${stage.lines.map((l) => l[0]).join('')}`}
+                title={`0${i + 1} · ${stage.lines.map((l) => l[0]).join('')}`}
                 aria-current={activeIndex === i ? 'true' : 'false'}
                 onClick={() => goToIndex(i)}
               />
@@ -430,18 +484,14 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
           </div>
 
           <div className="scroll-tip">
-            <span>
-              {activeIndex === flagships.length - 1
-                ? 'VER POLTRONAS & MÁS'
-                : 'DESLIZA PARA EXPLORAR'}
-            </span>
+            <span>{scrollLabels[activeIndex]}</span>
             <button
               type="button"
               onClick={handleNext}
               aria-label={
-                activeIndex === flagships.length - 1
-                  ? 'Ir a poltronas y chaise'
-                  : 'Siguiente sillón'
+                activeIndex === PROCESS_STAGES.length - 1
+                  ? 'Explorar catálogo completo de sillones'
+                  : 'Siguiente material'
               }
             >
               ↓

@@ -1,30 +1,33 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { PRODUCTS, SofaProduct } from '../data/products';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { PRODUCTS, ProductCategory, SofaProduct } from '../data/products';
 import { formatCLP } from '../config/store';
 
 interface BrumaCompanionMenuProps {
   onSelectProduct: (product: SofaProduct, viewMode?: 'photo' | '3d') => void;
 }
 
-const COMPANION_IDS = [
-  'poltrona-providencia-cuero',
-  'poltrona-las-condes-boucle',
-  'chaise-costanera-terracota',
-  'sofa-vitacura-esmeralda',
+const CATEGORIES: ('Todos' | ProductCategory)[] = [
+  'Todos',
+  'Sofás 3 Cuerpos',
+  'Seccionales',
+  'Poltronas',
+  'Chaise Longue',
 ];
 
 export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
   onSelectProduct,
 }) => {
-  const companions = COMPANION_IDS.map(
-    (id) => PRODUCTS.find((p) => p.id === id) || PRODUCTS[0]
-  );
-
+  const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProductCategory>('Todos');
   const [hoverSrc, setHoverSrc] = useState<string>('');
   const [isHovering, setIsHovering] = useState(false);
 
   const floatRef = useRef<HTMLDivElement | null>(null);
   const posRef = useRef({ fx: 0, fy: 0, px: 0, py: 0, hovering: false, raf: 0 });
+
+  const visibleProducts = useMemo(() => {
+    if (selectedCategory === 'Todos') return PRODUCTS;
+    return PRODUCTS.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory]);
 
   useEffect(() => {
     return () => {
@@ -86,22 +89,41 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
   };
 
   return (
-    <section className="companion-section" id="complementos">
+    <section className="companion-section" id="catalogo">
       <div className="companion-copy">
-        <p className="section-kicker">— POLTRONAS &amp; PIEZAS DE AUTOR</p>
+        <p className="section-kicker">— CATÁLOGO COMPLETO · 7 MODELOS</p>
         <h2>
-          El acento, <em>hecho</em>
-          <br />a mano.
+          Cada sillón,
+          <br />
+          <em>hecho a mano.</em>
         </h2>
         <p>
-          Poltronas en cuero plena flor, bouclé italiano y chaise longue de lectura fabricados en
-          nuestro taller de Santiago. Pasa el cursor para descubrirlos o haz clic para rotarlos en{' '}
-          <strong style={{ color: 'var(--cream)' }}>3D 360°</strong> y agregarlos al carrito.
+          Todos nuestros sofás, seccionales, poltronas y chaise longue nacen con esta misma
+          estructura y tapicería. Pasa el cursor para previsualizar o haz clic para rotarlos en{' '}
+          <strong style={{ color: 'var(--cream)' }}>3D 360°</strong>, elegir tapiz y comprar con
+          Webpay o Mercado Libre.
         </p>
+
+        <div className="catalog-filter-pills" role="tablist" aria-label="Filtrar sillones">
+          {CATEGORIES.map((category) => (
+            <button
+              key={category}
+              type="button"
+              role="tab"
+              aria-selected={selectedCategory === category}
+              className={`dark-filter-pill ${
+                selectedCategory === category ? 'dark-filter-pill--active' : ''
+              }`}
+              onClick={() => setSelectedCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="companion-menu">
-        {companions.map((item, idx) => (
+        {visibleProducts.map((item, idx) => (
           <button
             key={item.id}
             type="button"
@@ -115,6 +137,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
             }}
           >
             <span className="num">0{idx + 1}</span>
+            <img className="companion-thumb-mobile" src={item.image} alt="" loading="lazy" />
             <span>
               <strong>{item.name}</strong>
               <small>
