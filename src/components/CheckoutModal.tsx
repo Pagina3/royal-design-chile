@@ -414,7 +414,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       className="form-input"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+56 9 9790 2291"
+                      placeholder="+56 9 6448 7232"
                     />
                   </div>
 
@@ -462,7 +462,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                       className="form-input"
                       value={address}
                       onChange={(e) => setAddress(e.target.value)}
-                      placeholder="Ej: Av. del Mar 1450, La Serena"
+                      placeholder="Ej: Av. Arauco 53, La Serena"
                     />
                   </div>
 
