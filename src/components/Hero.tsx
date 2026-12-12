@@ -67,13 +67,13 @@ export const Hero: React.FC = () => {
 
           <div className="hero-media">
             <img
-              src="./images/hero-sofa.jpg"
-              alt="Seccional modular en lino belga de Royal Design Chile en living contemporáneo"
+              src="./images/chester-premium.jpg"
+              alt="Chester Premium en cuero coñac de Maestri Vodnizza"
             />
             <div className="hero-media__caption">
               <div>
                 <strong style={{ display: 'block', color: '#FFFFFF' }}>
-                  Seccional Andes Modular · Lino Belga Arena
+                  Chester Premium · Cuero Coñac 200 × 85 cm
                 </strong>
                 <span style={{ color: '#D3CBC0' }}>
                   Fabricación en taller propio · Despacho a todo Chile

@@ -337,6 +337,104 @@ export function createSaddleLeatherMaterial(hex = '#8D4C29'): THREE.MeshPhysical
   });
 }
 
+let patchworkTextureCache: THREE.CanvasTexture | null = null;
+
+function getPatchworkTexture(): THREE.CanvasTexture {
+  if (patchworkTextureCache) return patchworkTextureCache;
+
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d')!;
+
+  const palette = [
+    '#1F2024', // charcoal black
+    '#C92E28', // crimson red
+    '#DF6227', // burnt orange
+    '#EDE3CC', // warm cream
+    '#52545A', // medium grey
+    '#8B5836', // camel suede
+    '#5C311F', // dark cognac
+    '#1A1A1D', // jet black
+    '#D59D6A', // light tan
+  ];
+
+  const cols = 6;
+  const rows = 4;
+  const cellW = size / cols;
+  const cellH = size / rows;
+  const rand = makePrng(8881);
+
+  ctx.fillStyle = '#1E1B18';
+  ctx.fillRect(0, 0, size, size);
+
+  for (let r = -1; r <= rows + 1; r++) {
+    for (let c = -1; c <= cols + 1; c++) {
+      const cx = (c + (r % 2 === 0 ? 0 : 0.5)) * cellW;
+      const cy = r * cellH;
+      const color = palette[(Math.abs(r * 5 + c * 3) + Math.floor(rand() * 3)) % palette.length];
+
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - cellH * 0.52);
+      ctx.lineTo(cx + cellW * 0.52, cy);
+      ctx.lineTo(cx, cy + cellH * 0.52);
+      ctx.lineTo(cx - cellW * 0.52, cy);
+      ctx.closePath();
+
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(18, 14, 12, 0.72)';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+    }
+  }
+
+  // Subtle stitched seam dash overlay
+  ctx.strokeStyle = 'rgba(255, 245, 232, 0.14)';
+  ctx.setLineDash([4, 4]);
+  ctx.lineWidth = 1;
+  for (let y = 0; y <= size; y += cellH / 2) {
+    ctx.beginPath();
+    ctx.moveTo(0, y);
+    ctx.lineTo(size, y);
+    ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(2, 2);
+  patchworkTextureCache = tex;
+  return tex;
+}
+
+export function createPatchworkLeatherMaterial(): THREE.MeshPhysicalMaterial {
+  const { bumpMap } = getFabricTextures('leather');
+  const map = getPatchworkTexture();
+  return new THREE.MeshPhysicalMaterial({
+    map,
+    roughness: 0.34,
+    metalness: 0.04,
+    clearcoat: 0.28,
+    clearcoatRoughness: 0.34,
+    bumpMap,
+    bumpScale: 0.0045,
+  });
+}
+
+export function createTurquoisePipingMaterial(): THREE.MeshPhysicalMaterial {
+  return new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color('#1F8E9B'),
+    roughness: 0.35,
+    metalness: 0.05,
+    clearcoat: 0.3,
+    clearcoatRoughness: 0.32,
+  });
+}
+
 function createWoodTextures(
   baseHex: string,
   grainHex: string,
@@ -395,6 +493,10 @@ function createWoodTextures(
 export interface AccentMaterials {
   walnut: THREE.MeshStandardMaterial;
   oak: THREE.MeshStandardMaterial;
+  pine: THREE.MeshStandardMaterial;
+  castano: THREE.MeshStandardMaterial;
+  mahogany: THREE.MeshStandardMaterial;
+  espressoWood: THREE.MeshStandardMaterial;
   matteBlackSteel: THREE.MeshStandardMaterial;
   brushedBrass: THREE.MeshStandardMaterial;
   darkPlinth: THREE.MeshStandardMaterial;
@@ -404,6 +506,9 @@ export interface AccentMaterials {
 export function createAccentMaterials(): AccentMaterials {
   const walnutTextures = createWoodTextures('#5A3A25', '#2E1B0F', '#785036');
   const oakTextures = createWoodTextures('#BE9160', '#8F6439', '#D6AD7E');
+  const pineTextures = createWoodTextures('#CE9E68', '#A57542', '#DFB684');
+  const castanoTextures = createWoodTextures('#7A4324', '#4A2410', '#965A35');
+  const mahoganyTextures = createWoodTextures('#541B14', '#2D0A06', '#6D2920');
 
   const walnut = new THREE.MeshStandardMaterial({
     map: walnutTextures.map,
@@ -419,6 +524,36 @@ export function createAccentMaterials(): AccentMaterials {
     bumpScale: 0.0032,
     roughness: 0.54,
     metalness: 0.03,
+  });
+
+  const pine = new THREE.MeshStandardMaterial({
+    map: pineTextures.map,
+    bumpMap: pineTextures.bumpMap,
+    bumpScale: 0.003,
+    roughness: 0.48,
+    metalness: 0.03,
+  });
+
+  const castano = new THREE.MeshStandardMaterial({
+    map: castanoTextures.map,
+    bumpMap: castanoTextures.bumpMap,
+    bumpScale: 0.0032,
+    roughness: 0.36,
+    metalness: 0.05,
+  });
+
+  const mahogany = new THREE.MeshStandardMaterial({
+    map: mahoganyTextures.map,
+    bumpMap: mahoganyTextures.bumpMap,
+    bumpScale: 0.0022,
+    roughness: 0.24,
+    metalness: 0.08,
+  });
+
+  const espressoWood = new THREE.MeshStandardMaterial({
+    color: new THREE.Color('#241710'),
+    roughness: 0.38,
+    metalness: 0.06,
   });
 
   const matteBlackSteel = new THREE.MeshStandardMaterial({
@@ -442,6 +577,10 @@ export function createAccentMaterials(): AccentMaterials {
   return {
     walnut,
     oak,
+    pine,
+    castano,
+    mahogany,
+    espressoWood,
     matteBlackSteel,
     brushedBrass,
     darkPlinth,
@@ -450,8 +589,18 @@ export function createAccentMaterials(): AccentMaterials {
       walnutTextures.bumpMap.dispose();
       oakTextures.map.dispose();
       oakTextures.bumpMap.dispose();
+      pineTextures.map.dispose();
+      pineTextures.bumpMap.dispose();
+      castanoTextures.map.dispose();
+      castanoTextures.bumpMap.dispose();
+      mahoganyTextures.map.dispose();
+      mahoganyTextures.bumpMap.dispose();
       walnut.dispose();
       oak.dispose();
+      pine.dispose();
+      castano.dispose();
+      mahogany.dispose();
+      espressoWood.dispose();
       matteBlackSteel.dispose();
       brushedBrass.dispose();
       darkPlinth.dispose();

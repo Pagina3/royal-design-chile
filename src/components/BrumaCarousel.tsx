@@ -72,17 +72,17 @@ const PROCESS_STAGES: ProcessStage[] = [
   },
   {
     id: 'stage-sofa-final',
-    image: './images/sofa-vitacura-emerald.jpg',
+    image: './images/chester-premium.jpg',
     lines: [
-      ['Sofá ', false],
-      ['Vitacura', true],
+      ['Chester ', false],
+      ['Premium', true],
     ],
     subLabel: 'RESULTADO FINAL · 01 + 02 + 03 TERMINADO',
-    desc: 'Así cobra vida la unión de madera seca en cámara, espuma HR-35 y terciopelo alemán antimanchas. Rótalo en 3D 360°, elige tu tela o explora los 7 modelos abajo.',
-    tastes: ['LISTO PARA PEDIR', '12 CUOTAS SIN INTERÉS', 'DESPACHO CHILE'],
-    swatches: ['#1F4B3B', '#223B49', '#CFC5B4'],
+    desc: 'Así cobra vida la unión de madera seca en cámara, espuma HR-35 y tapicería artesanal. Rótalo en 3D 360°, elige tu tela o explora los 10 modelos reales abajo.',
+    tastes: ['200 × 85 CM', '12 CUOTAS SIN INTERÉS', 'DESPACHO CHILE'],
+    swatches: ['#6E3A24', '#43281C', '#222120'],
     ambientGlow:
-      'radial-gradient(ellipse at 67% 50%, rgba(200, 162, 112, 0.28) 0%, rgba(31, 75, 59, 0.22) 38%, #19160f 70%)',
+      'radial-gradient(ellipse at 67% 50%, rgba(168, 108, 52, 0.34) 0%, rgba(110, 58, 36, 0.24) 40%, #19160f 70%)',
     isFinalSofa: true,
   },
 ];
@@ -91,8 +91,7 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
 export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct }) => {
   const finalProduct = useMemo(
-    () =>
-      PRODUCTS.find((p) => p.id === 'sofa-vitacura-esmeralda') || PRODUCTS[0],
+    () => PRODUCTS.find((p) => p.id === 'chester-premium') || PRODUCTS[0],
     []
   );
 
@@ -382,7 +381,7 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
   };
 
   const current = PROCESS_STAGES[activeIndex];
-  const priceDigits = String(finalProduct.basePrice).padStart(7, '0').split('');
+  const priceChars = finalProduct.basePrice.toLocaleString('es-CL').split('');
   let letterCounter = 0;
 
   const scrollLabels = [
@@ -543,25 +542,27 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({ onSelectProduct })
                 aria-label={`$${finalProduct.basePrice.toLocaleString('es-CL')}`}
               >
                 <span>$&#160;</span>
-                {priceDigits.map((digitChar, slotIdx) => {
-                  const digitNum = Number(digitChar);
+                {priceChars.map((ch, slotIdx) => {
+                  if (ch === '.' || ch === ',') {
+                    return (
+                      <span key={slotIdx} className="price-dot">
+                        .
+                      </span>
+                    );
+                  }
+                  const digitNum = Number(ch);
                   const translateIdx = hasChanged ? 10 + digitNum : digitNum;
                   return (
-                    <React.Fragment key={slotIdx}>
-                      {(slotIdx === 1 || slotIdx === 4) && (
-                        <span className="price-dot">.</span>
-                      )}
-                      <span className="digit">
-                        <span
-                          className="digit-strip"
-                          style={{ transform: `translateY(${-translateIdx * 1.15}em)` }}
-                        >
-                          {Array.from({ length: 30 }, (_, n) => (
-                            <span key={n}>{n % 10}</span>
-                          ))}
-                        </span>
+                    <span key={slotIdx} className="digit">
+                      <span
+                        className="digit-strip"
+                        style={{ transform: `translateY(${-translateIdx * 1.15}em)` }}
+                      >
+                        {Array.from({ length: 30 }, (_, n) => (
+                          <span key={n}>{n % 10}</span>
+                        ))}
                       </span>
-                    </React.Fragment>
+                    </span>
                   );
                 })}
               </div>

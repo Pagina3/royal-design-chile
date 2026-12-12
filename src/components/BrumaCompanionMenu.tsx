@@ -8,10 +8,10 @@ interface BrumaCompanionMenuProps {
 
 const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Todos',
+  'Chesterfield',
   'Sofás 3 Cuerpos',
   'Seccionales',
-  'Poltronas',
-  'Chaise Longue',
+  'Comedores',
 ];
 
 export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
@@ -91,14 +91,14 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
   return (
     <section className="companion-section" id="catalogo" data-reveal>
       <div className="companion-copy">
-        <p className="section-kicker">— CATÁLOGO COMPLETO · 7 MODELOS</p>
+        <p className="section-kicker">— CATÁLOGO COMPLETO · {PRODUCTS.length} MODELOS</p>
         <h2>
           Cada sillón,
           <br />
           <em>hecho a mano.</em>
         </h2>
         <p>
-          Todos nuestros sofás, seccionales, poltronas y chaise longue nacen con esta misma
+          Todos nuestros chesterfield, sofás, seccionales y comedores nacen con esta misma
           estructura y tapicería en Maestri Vodnizza (La Serena). Pasa el cursor para previsualizar
           o haz clic para rotarlos en{' '}
           <strong style={{ color: 'var(--cream)' }}>3D 360°</strong>, elegir tapiz y comprar con
@@ -137,12 +137,12 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
               onSelectProduct(item, 'photo');
             }}
           >
-            <span className="num">0{idx + 1}</span>
+            <span className="num">{String(idx + 1).padStart(2, '0')}</span>
             <img className="companion-thumb-mobile" src={item.image} alt="" loading="lazy" />
             <span>
               <strong>{item.name}</strong>
               <small>
-                {item.category} · {item.colors[0].fabric} · {item.leadTime}
+                {item.category} · {item.sizes[0].dimensions.replace(' × 78 cm', '').replace(' × 80 cm', '').replace(' × 82 cm', '').replace(' × 76 cm', '')} · {item.colors[0].fabric}
               </small>
             </span>
             <span className="companion-row__end">

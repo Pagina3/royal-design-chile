@@ -3,13 +3,15 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import {
   AccentMaterials,
   createAccentMaterials,
+  createPatchworkLeatherMaterial,
   createPipingMaterial,
-  createSaddleLeatherMaterial,
+  createTurquoisePipingMaterial,
   createUpholsteryMaterial,
 } from './materials';
 
 export interface BuildSofaParams {
   productId: string;
+  colorId?: string;
   colorHex: string;
   fabric: string;
   sizeId: string;
@@ -33,8 +35,16 @@ class GeometryTracker {
     return this.track(new RoundedBoxGeometry(w, h, d, segments, radius));
   }
 
-  cylinder(rTop: number, rBot: number, h: number, radialSegs = 24) {
+  cylinder(rTop: number, rBot: number, h: number, radialSegs = 20) {
     return this.track(new THREE.CylinderGeometry(rTop, rBot, h, radialSegs));
+  }
+
+  sphere(r: number, wSegs = 10, hSegs = 8) {
+    return this.track(new THREE.SphereGeometry(r, wSegs, hSegs));
+  }
+
+  lathe(points: THREE.Vector2[], segments = 16) {
+    return this.track(new THREE.LatheGeometry(points, segments));
   }
 
   extrude(shape: THREE.Shape, options: THREE.ExtrudeGeometryOptions) {
@@ -45,7 +55,7 @@ class GeometryTracker {
     curve: THREE.Curve<THREE.Vector3>,
     tubularSegs: number,
     radius: number,
-    radialSegs = 7,
+    radialSegs = 6,
     closed = false
   ) {
     return this.track(
@@ -64,11 +74,15 @@ function addMesh(
   geo: THREE.BufferGeometry,
   mat: THREE.Material,
   pos: [number, number, number] = [0, 0, 0],
-  rot: [number, number, number] = [0, 0, 0]
+  rot: [number, number, number] = [0, 0, 0],
+  scale?: [number, number, number]
 ): THREE.Mesh {
   const mesh = new THREE.Mesh(geo, mat);
   mesh.position.set(pos[0], pos[1], pos[2]);
   mesh.rotation.set(rot[0], rot[1], rot[2]);
+  if (scale) {
+    mesh.scale.set(scale[0], scale[1], scale[2]);
+  }
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   parent.add(mesh);
@@ -77,7 +91,7 @@ function addMesh(
 
 /**
  * Sculpts a subdivided RoundedBox into a plush cushion with natural crown puffing
- * and optional organic upholstery creasing/dimples.
+ * and optional organic upholstery creasing.
  */
 function createSculptedCushion(
   gt: GeometryTracker,
@@ -93,10 +107,10 @@ function createSculptedCushion(
   } = {}
 ): THREE.BufferGeometry {
   const {
-    segments = 5,
+    segments = 4,
     radius = 0.032,
     crownY = 0.02,
-    crownZ = 0.012,
+    crownZ = 0.01,
     creaseAmp = 0,
   } = opts;
 
@@ -141,15 +155,12 @@ function createSculptedCushion(
   return gt.track(geo);
 }
 
-/**
- * Generates perimeter points around a rounded rectangle in the X-Z plane.
- */
 function buildRoundedRectXZPoints(
   w: number,
   d: number,
   y: number,
   cornerR: number,
-  cornerSteps = 4
+  cornerSteps = 3
 ): THREE.Vector3[] {
   const hw = w / 2;
   const hd = d / 2;
@@ -174,9 +185,6 @@ function buildRoundedRectXZPoints(
   return pts;
 }
 
-/**
- * Adds top & bottom tailored French piping cords to a horizontal seat cushion.
- */
 function addHorizontalPiping(
   parent: THREE.Object3D,
   gt: GeometryTracker,
@@ -185,7 +193,7 @@ function addHorizontalPiping(
   h: number,
   d: number,
   cornerR: number,
-  tubeR = 0.0042,
+  tubeR = 0.004,
   pos: [number, number, number] = [0, 0, 0],
   rot: [number, number, number] = [0, 0, 0]
 ) {
@@ -204,68 +212,12 @@ function addHorizontalPiping(
       Math.max(0.014, cornerR - inset * 0.5)
     );
     const curve = new THREE.CatmullRomCurve3(pts, true);
-    const geo = gt.tube(curve, 56, tubeR, 6, true);
-    addMesh(holder, geo, mat);
+    addMesh(holder, gt.tube(curve, 44, tubeR, 5, true), mat);
   }
 
   parent.add(holder);
 }
 
-/**
- * Adds front & rear perimeter French piping cords to an upright/reclined back cushion.
- */
-function addVerticalPiping(
-  parent: THREE.Object3D,
-  gt: GeometryTracker,
-  mat: THREE.Material,
-  w: number,
-  h: number,
-  d: number,
-  cornerR: number,
-  tubeR = 0.004,
-  pos: [number, number, number] = [0, 0, 0],
-  rot: [number, number, number] = [0, 0, 0]
-) {
-  const holder = new THREE.Group();
-  holder.position.set(pos[0], pos[1], pos[2]);
-  holder.rotation.set(rot[0], rot[1], rot[2]);
-
-  const inset = Math.min(0.014, cornerR * 0.35);
-  const hw = (w - inset) / 2;
-  const hh = (h - inset) / 2;
-  const r = Math.min(Math.max(0.014, cornerR - inset * 0.4), hw * 0.45, hh * 0.45);
-  const cx = hw - r;
-  const cy = hh - r;
-  const zOffset = d / 2 - inset * 0.55;
-
-  const corners = [
-    { x: cx, y: cy, start: 0, end: Math.PI / 2 },
-    { x: -cx, y: cy, start: Math.PI / 2, end: Math.PI },
-    { x: -cx, y: -cy, start: Math.PI, end: (Math.PI * 3) / 2 },
-    { x: cx, y: -cy, start: (Math.PI * 3) / 2, end: Math.PI * 2 },
-  ];
-
-  for (const sign of [1, -1]) {
-    const pts: THREE.Vector3[] = [];
-    for (const c of corners) {
-      for (let i = 0; i <= 4; i++) {
-        const a = c.start + ((c.end - c.start) * i) / 4;
-        pts.push(
-          new THREE.Vector3(c.x + Math.cos(a) * r, c.y + Math.sin(a) * r, sign * zOffset)
-        );
-      }
-    }
-    const curve = new THREE.CatmullRomCurve3(pts, true);
-    const geo = gt.tube(curve, 52, tubeR, 6, true);
-    addMesh(holder, geo, mat);
-  }
-
-  parent.add(holder);
-}
-
-/**
- * Creates a soft square throw pillow with plump center, pinched corners, and welt seam.
- */
 function addPinchedThrowPillow(
   parent: THREE.Object3D,
   gt: GeometryTracker,
@@ -277,7 +229,7 @@ function addPinchedThrowPillow(
   pos: [number, number, number],
   rot: [number, number, number]
 ) {
-  const geo = new RoundedBoxGeometry(w, h, thick, 6, 0.026);
+  const geo = new RoundedBoxGeometry(w, h, thick, 5, 0.024);
   const pAttr = geo.attributes.position;
   const hw = w / 2;
   const hh = h / 2;
@@ -292,13 +244,11 @@ function addPinchedThrowPillow(
     const ny = y / hh;
     const nz = z / ht;
 
-    // Gentle waist pinch along sides + flared corners
     const cornerness = Math.pow(Math.abs(nx * ny), 1.4);
-    const waistPull = 1 - 0.045 * (1 - cornerness);
+    const waistPull = 1 - 0.05 * (1 - cornerness);
     x *= waistPull;
     y *= waistPull;
 
-    // Belly puff in center tapering to sharp seam at edges
     const belly = Math.cos((nx * Math.PI) / 2) * Math.cos((ny * Math.PI) / 2);
     z = z * (0.38 + 0.62 * belly) + Math.sign(z) * (thick * 0.28) * belly * Math.abs(nz);
 
@@ -313,7 +263,6 @@ function addPinchedThrowPillow(
   holder.rotation.set(rot[0], rot[1], rot[2]);
   addMesh(holder, geo, mat);
 
-  // Mid-plane welt seam around edges
   const seamPts = [
     new THREE.Vector3(hw * 0.96, 0, 0),
     new THREE.Vector3(hw * 0.99, hh * 0.99, 0),
@@ -325,28 +274,369 @@ function addPinchedThrowPillow(
     new THREE.Vector3(hw * 0.99, -hh * 0.99, 0),
   ];
   const seamCurve = new THREE.CatmullRomCurve3(seamPts, true);
-  addMesh(holder, gt.tube(seamCurve, 44, 0.0038, 6, true), pipingMat);
+  addMesh(holder, gt.tube(seamCurve, 36, 0.0036, 5, true), pipingMat);
 
   parent.add(holder);
 }
 
 /**
- * Sweeps a chamfered rectangular solid wood cross-section along a curve lying in the Y-Z plane.
- * Uses fixed Right=(1,0,0) axis so frame orientation is rock-solid with zero twist or flip.
+ * Classic turned Chesterfield / vintage wooden bun foot via LatheGeometry.
+ */
+function createTurnedBunFoot(gt: GeometryTracker, h = 0.105): THREE.BufferGeometry {
+  const pts = [
+    new THREE.Vector2(0.0, 0.0),
+    new THREE.Vector2(0.018, 0.0),
+    new THREE.Vector2(0.022, h * 0.14),
+    new THREE.Vector2(0.017, h * 0.28),
+    new THREE.Vector2(0.036, h * 0.56),
+    new THREE.Vector2(0.038, h * 0.72),
+    new THREE.Vector2(0.026, h * 0.88),
+    new THREE.Vector2(0.032, h),
+    new THREE.Vector2(0.0, h),
+  ];
+  return gt.lathe(pts, 14);
+}
+
+/**
+ * Adds a staggered diamond capitoné tufted panel with true sculpted button dimples
+ * and covered 3D button meshes at every dimple site.
+ */
+function addTuftedPanel(
+  parent: THREE.Object3D,
+  gt: GeometryTracker,
+  mat: THREE.Material,
+  buttonMat: THREE.Material,
+  w: number,
+  h: number,
+  d: number,
+  cols: number,
+  rows: number,
+  pos: [number, number, number],
+  rot: [number, number, number] = [0, 0, 0],
+  opts: {
+    tuftFront?: boolean;
+    tuftBack?: boolean;
+    tuftTop?: boolean;
+    dimpleDepth?: number;
+    puffHeight?: number;
+    camelback?: number;
+  } = {}
+) {
+  const {
+    tuftFront = true,
+    tuftBack = false,
+    tuftTop = false,
+    dimpleDepth = 0.02,
+    puffHeight = 0.014,
+    camelback = 0,
+  } = opts;
+
+  const segX = Math.max(12, cols * 4);
+  const segY = Math.max(6, rows * 4);
+  const segZ = tuftTop ? Math.max(8, rows * 4) : 4;
+
+  const geo = new THREE.BoxGeometry(w, h, d, segX, segY, segZ);
+  const pAttr = geo.attributes.position;
+  const hw = w / 2;
+  const hh = h / 2;
+  const hd = d / 2;
+
+  // Compute staggered lattice button positions in normalized UV space [-0.5, 0.5]
+  const stepX = 1 / Math.max(1.5, cols);
+  const stepY = 1 / Math.max(1.2, rows);
+  const sites: [number, number][] = [];
+
+  for (let r = 0; r < rows; r++) {
+    const ny = -0.5 + (r + 0.5) * stepY;
+    const stagger = r % 2 === 1 ? 0.5 * stepX : 0;
+    for (let c = 0; c <= cols; c++) {
+      const nx = -0.5 + (c + 0.15) * stepX * 0.92 + stagger;
+      if (nx > -0.45 && nx < 0.45 && ny > -0.43 && ny < 0.43) {
+        sites.push([nx, ny]);
+      }
+    }
+  }
+
+  const computeTuftDisp = (u: number, v: number) => {
+    let minD = 999;
+    for (let k = 0; k < sites.length; k++) {
+      const dx = (u - sites[k][0]) / stepX;
+      const dy = (v - sites[k][1]) / stepY;
+      const dist = Math.hypot(dx, dy);
+      if (dist < minD) minD = dist;
+    }
+    const dimple = Math.exp(-minD * minD * 14.0);
+    const mound = Math.sin(Math.min(1, minD * 1.45) * Math.PI * 0.5);
+    const edgeFade =
+      Math.cos(Math.min(1, Math.abs(u) * 1.98) * Math.PI * 0.45) *
+      Math.cos(Math.min(1, Math.abs(v) * 1.98) * Math.PI * 0.45);
+    return (puffHeight * mound - dimpleDepth * dimple) * edgeFade;
+  };
+
+  for (let i = 0; i < pAttr.count; i++) {
+    let x = pAttr.getX(i);
+    let y = pAttr.getY(i);
+    let z = pAttr.getZ(i);
+
+    const nx = x / hw; // [-1, 1]
+    const ny = y / hh;
+    const nz = z / hd;
+
+    // Gentle edge rounding on corners
+    const cornerPull =
+      0.018 * Math.pow(Math.max(Math.abs(nx), Math.abs(ny)), 4);
+    if (Math.abs(ny) > 0.72) {
+      y *= 1 - cornerPull * 0.35;
+    }
+
+    // Optional camelback arch along top edge
+    if (camelback > 0 && ny > -0.2) {
+      const topMix = Math.max(0, (ny + 0.2) / 1.2);
+      const arch = Math.cos(nx * Math.PI * 1.5) * 0.5 + 0.5;
+      y += camelback * arch * topMix;
+    }
+
+    const uX = x / w;
+    const vY = y / h;
+
+    if (tuftFront && nz > 0.55) {
+      const factor = (nz - 0.55) / 0.45;
+      z += computeTuftDisp(uX, vY) * factor;
+    }
+    if (tuftBack && nz < -0.55) {
+      const factor = (-nz - 0.55) / 0.45;
+      z -= computeTuftDisp(uX, vY) * factor;
+    }
+    if (tuftTop && ny > 0.55) {
+      const factor = (ny - 0.55) / 0.45;
+      y += computeTuftDisp(uX, z / d) * factor;
+    }
+
+    pAttr.setXYZ(i, x, y, z);
+  }
+
+  pAttr.needsUpdate = true;
+  geo.computeVertexNormals();
+  gt.track(geo);
+
+  const holder = new THREE.Group();
+  holder.position.set(pos[0], pos[1], pos[2]);
+  holder.rotation.set(rot[0], rot[1], rot[2]);
+  addMesh(holder, geo, mat);
+
+  // Place covered buttons inside dimples
+  const btnGeo = gt.sphere(0.0095, 8, 6);
+  const addButtonsForFace = (axis: 'zFront' | 'zBack' | 'yTop') => {
+    for (const [su, sv] of sites) {
+      const bx = su * w;
+      if (axis === 'zFront') {
+        let by = sv * h;
+        if (camelback > 0 && sv > -0.1) {
+          by += camelback * (Math.cos((su * 2) * Math.PI * 1.5) * 0.5 + 0.5) * 0.4;
+        }
+        const bz = hd - dimpleDepth * 0.72;
+        addMesh(holder, btnGeo, buttonMat, [bx, by, bz], [0, 0, 0], [1, 1, 0.45]);
+      } else if (axis === 'zBack') {
+        addMesh(
+          holder,
+          btnGeo,
+          buttonMat,
+          [bx, sv * h, -hd + dimpleDepth * 0.72],
+          [0, 0, 0],
+          [1, 1, 0.45]
+        );
+      } else {
+        addMesh(
+          holder,
+          btnGeo,
+          buttonMat,
+          [bx, hh - dimpleDepth * 0.72, sv * d],
+          [0, 0, 0],
+          [1, 0.45, 1]
+        );
+      }
+    }
+  };
+
+  if (tuftFront) addButtonsForFace('zFront');
+  if (tuftBack) addButtonsForFace('zBack');
+  if (tuftTop) addButtonsForFace('yTop');
+
+  parent.add(holder);
+}
+
+/**
+ * Creates a classic English Chesterfield rolled scroll arm in X-Y extruded along Z.
+ * side = -1 (left arm facing +X inward), +1 (right arm facing -X inward).
+ */
+function addScrolledChesterArm(
+  parent: THREE.Object3D,
+  gt: GeometryTracker,
+  mat: THREE.Material,
+  trimMat: THREE.Material,
+  buttonMat: THREE.Material,
+  side: -1 | 1,
+  height: number,
+  depth: number,
+  armW: number,
+  opts: {
+    posX: number;
+    baseY: number;
+    centerZ?: number;
+    frontTrimMode?: 'none' | 'piping' | 'nailheads' | 'buttoned';
+    innerTufted?: boolean;
+    outerTufted?: boolean;
+  }
+) {
+  const {
+    posX,
+    baseY,
+    centerZ = 0,
+    frontTrimMode = 'none',
+    innerTufted = true,
+    outerTufted = false,
+  } = opts;
+
+  const holder = new THREE.Group();
+  holder.position.set(posX, baseY, centerZ);
+
+  // Draw canonical RIGHT arm profile (inner side at x=0 -> scrolls outward to +armW -> down straight outer wall to y=0)
+  // For side = -1 (left arm), mirror X cleanly via holder.scale.x = -1? No, negative scale flips winding!
+  // Instead mirror polygon X coords cleanly for side = -1.
+  const scrollR = armW * 0.46;
+  const pts2D: THREE.Vector2[] = [];
+  const dir = side; // +1 right arm (inner at -dir*hw? Let's keep x=0 outer face or inner face cleanly):
+  // Let local x=0 be the INNER lower corner of the arm, extending OUTWARD toward x = dir * armW!
+  // Wait: if we draw a CCW polygon in (x, y), we push points in right-hand order when dir=+1, and reverse array when dir=-1!
+  const rawPts: [number, number][] = [
+    [0, 0],
+    [armW * 0.78, 0],
+    [armW * 0.78, height * 0.68],
+  ];
+  // Outer scroll arc curling over the crest
+  const cx = armW * 0.66;
+  const cy = height - scrollR;
+  for (let i = 0; i <= 14; i++) {
+    const a = -Math.PI * 0.12 + (Math.PI * 1.18 * i) / 14;
+    rawPts.push([cx + Math.cos(a) * scrollR * 1.15, cy + Math.sin(a) * scrollR]);
+  }
+  // Curved inner wall sweeping back down to inner base
+  rawPts.push([0.03, height * 0.52]);
+  rawPts.push([0, height * 0.25]);
+
+  const ordered = dir === 1 ? rawPts : [...rawPts].reverse();
+  for (const [px, py] of ordered) {
+    pts2D.push(new THREE.Vector2(dir * px, py));
+  }
+
+  const shape = new THREE.Shape();
+  shape.moveTo(pts2D[0].x, pts2D[0].y);
+  for (let i = 1; i < pts2D.length; i++) {
+    shape.lineTo(pts2D[i].x, pts2D[i].y);
+  }
+  shape.closePath();
+
+  const extrudeLen = depth - 0.05;
+  const armGeo = gt.extrude(shape, {
+    depth: extrudeLen,
+    bevelEnabled: true,
+    bevelThickness: 0.025,
+    bevelSize: 0.018,
+    bevelSegments: 4,
+    curveSegments: 24,
+  });
+  armGeo.translate(0, 0, -extrudeLen / 2);
+  addMesh(holder, armGeo, mat);
+
+  // Inner angled diamond-tufted cushion pad against inner arm wall
+  if (innerTufted) {
+    const innerPad = new THREE.Group();
+    innerPad.position.set(dir * 0.03, height * 0.56, 0.02);
+    innerPad.rotation.set(0, -dir * Math.PI * 0.5, 0);
+    addTuftedPanel(
+      innerPad,
+      gt,
+      mat,
+      buttonMat,
+      depth - 0.18,
+      height * 0.44,
+      0.06,
+      4,
+      2,
+      [0, 0, 0],
+      [-0.16, 0, 0],
+      { dimpleDepth: 0.015, puffHeight: 0.01 }
+    );
+    holder.add(innerPad);
+  }
+
+  // Exterior capitoné wall on arms (for Sofá Alonso & Sofá Anís!)
+  if (outerTufted) {
+    const outerPad = new THREE.Group();
+    outerPad.position.set(dir * (armW * 0.78), height * 0.45, 0);
+    outerPad.rotation.set(0, dir * Math.PI * 0.5, 0);
+    addTuftedPanel(
+      outerPad,
+      gt,
+      mat,
+      buttonMat,
+      depth - 0.16,
+      height * 0.62,
+      0.05,
+      4,
+      3,
+      [0, 0, 0],
+      [0, 0, 0],
+      { dimpleDepth: 0.016, puffHeight: 0.012 }
+    );
+    holder.add(outerPad);
+  }
+
+  // Front scroll perimeter curve (x, y at z = +depth/2 - 0.008)
+  const frontZ = extrudeLen / 2 + 0.022;
+  const trimCurvePts: THREE.Vector3[] = [];
+  for (let i = 1; i < rawPts.length - 1; i++) {
+    trimCurvePts.push(new THREE.Vector3(dir * rawPts[i][0], rawPts[i][1], frontZ));
+  }
+
+  if (frontTrimMode === 'piping') {
+    const curve = new THREE.CatmullRomCurve3(trimCurvePts, false);
+    addMesh(holder, gt.tube(curve, 32, 0.0048, 5, false), trimMat);
+  } else if (frontTrimMode === 'nailheads') {
+    const curve = new THREE.CatmullRomCurve3(trimCurvePts, false);
+    const studGeo = gt.sphere(0.0068, 8, 6);
+    const count = 24;
+    for (let i = 0; i <= count; i++) {
+      const pt = curve.getPointAt(i / count);
+      addMesh(holder, studGeo, trimMat, [pt.x, pt.y, pt.z], [0, 0, 0], [1, 1, 0.48]);
+    }
+  } else if (frontTrimMode === 'buttoned') {
+    const curve = new THREE.CatmullRomCurve3(trimCurvePts, false);
+    const btnGeo = gt.sphere(0.0085, 8, 6);
+    for (let i = 1; i < 6; i++) {
+      const pt = curve.getPointAt((i / 6) * 0.65);
+      addMesh(holder, btnGeo, buttonMat, [pt.x, pt.y, pt.z], [0, 0, 0], [1, 1, 0.5]);
+    }
+  }
+
+  parent.add(holder);
+}
+
+/**
+ * Shared Y-Z swept solid timber beam helper (for dining chair rear legs and X pedestal struts).
  */
 function createSweptTimberYZ(
   gt: GeometryTracker,
   points: THREE.Vector3[],
   widthX: number,
   heightY: number,
-  tubularSegs = 28
+  tubularSegs = 20
 ): THREE.BufferGeometry {
   const curve = new THREE.CatmullRomCurve3(points);
   const hx = widthX / 2;
   const hy = heightY / 2;
-  const ch = Math.min(hx, hy) * 0.34;
+  const ch = Math.min(hx, hy) * 0.3;
 
-  // Counter-clockwise 8-point chamfered rectangle in (Right=X, Up=B) plane
   const profile: [number, number][] = [
     [hx, -hy + ch],
     [hx, hy - ch],
@@ -372,10 +662,7 @@ function createSweptTimberYZ(
 
     for (let j = 0; j < pCount; j++) {
       const [px, py] = profile[j];
-      const v = pt
-        .clone()
-        .addScaledVector(right, px)
-        .addScaledVector(up, py);
+      const v = pt.clone().addScaledVector(right, px).addScaledVector(up, py);
       positions.push(v.x, v.y, v.z);
       uvs.push(t * 2, j / pCount);
     }
@@ -388,20 +675,16 @@ function createSweptTimberYZ(
       const b = i * pCount + nextJ;
       const c = (i + 1) * pCount + j;
       const d = (i + 1) * pCount + nextJ;
-      // Outward CCW winding: (+Up) x (+T) = +Right
-      indices.push(a, b, d);
-      indices.push(a, d, c);
+      indices.push(a, b, d, a, d, c);
     }
   }
 
-  // Start & end caps
   const startCenterIdx = positions.length / 3;
   const p0 = curve.getPointAt(0);
   positions.push(p0.x, p0.y, p0.z);
   uvs.push(0.5, 0.5);
   for (let j = 0; j < pCount; j++) {
-    const nextJ = (j + 1) % pCount;
-    indices.push(startCenterIdx, nextJ, j);
+    indices.push(startCenterIdx, (j + 1) % pCount, j);
   }
 
   const endCenterIdx = positions.length / 3;
@@ -410,8 +693,7 @@ function createSweptTimberYZ(
   uvs.push(0.5, 0.5);
   const baseEnd = tubularSegs * pCount;
   for (let j = 0; j < pCount; j++) {
-    const nextJ = (j + 1) % pCount;
-    indices.push(endCenterIdx, baseEnd + j, baseEnd + nextJ);
+    indices.push(endCenterIdx, baseEnd + j, baseEnd + ((j + 1) % pCount));
   }
 
   const geo = new THREE.BufferGeometry();
@@ -422,64 +704,8 @@ function createSweptTimberYZ(
   return gt.track(geo);
 }
 
-/**
- * Tapered square/rectangular wooden leg with softly beveled edges.
- */
-function createTaperedSquareLeg(
-  gt: GeometryTracker,
-  topW: number,
-  botW: number,
-  h: number
-): THREE.BufferGeometry {
-  const geo = new RoundedBoxGeometry(topW, h, topW, 2, topW * 0.14);
-  const pos = geo.attributes.position;
-  const scale = botW / topW;
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i);
-    const t = 1 - (y + h / 2) / h; // 0 at top, 1 at bottom
-    const factor = 1 + (scale - 1) * t;
-    pos.setX(i, pos.getX(i) * factor);
-    pos.setZ(i, pos.getZ(i) * factor);
-  }
-  pos.needsUpdate = true;
-  geo.computeVertexNormals();
-  return gt.track(geo);
-}
-
-/**
- * Helper to create a curved modular quarter-arc extrusion in X-Z plane.
- */
-function createArcWedgeXZ(
-  gt: GeometryTracker,
-  innerR: number,
-  outerR: number,
-  height: number,
-  startAng: number,
-  endAng: number,
-  bevelSize = 0.025,
-  bevelThick = 0.025
-): THREE.BufferGeometry {
-  const shape = new THREE.Shape();
-  shape.absarc(0, 0, outerR, startAng, endAng, false);
-  shape.absarc(0, 0, innerR, endAng, startAng, true);
-  shape.closePath();
-
-  const geo = new THREE.ExtrudeGeometry(shape, {
-    depth: Math.max(0.02, height - bevelThick * 2),
-    bevelEnabled: true,
-    bevelThickness: bevelThick,
-    bevelSize,
-    bevelSegments: 4,
-    curveSegments: 32,
-  });
-  geo.rotateX(-Math.PI / 2);
-  geo.translate(0, bevelThick, 0);
-  geo.computeVertexNormals();
-  return gt.track(geo);
-}
-
-/** 1. Sofá Vitacura Velvet — Continuous walnut perimeter apron rail, 4 splayed walnut legs, piped cushions */
-function buildVitacura(
+/** 1. Chester Premium (200×85 cm · Cognac Chesterfield + Double-Row Tufted Apron + 3 Pillows) */
+function buildChesterPremium(
   group: THREE.Group,
   gt: GeometryTracker,
   upholstery: THREE.Material,
@@ -487,926 +713,1293 @@ function buildVitacura(
   accents: AccentMaterials,
   sizeId: string
 ) {
-  const width = sizeId === '2c' ? 1.8 : sizeId === '4c' ? 2.6 : 2.2;
-  const cushionCount = sizeId === '2c' ? 2 : 3;
-  const depth = 0.94;
-  const legH = 0.155;
-  const railH = 0.036;
-  const armW = 0.135;
+  const width = sizeId === 'xl' ? 2.3 : 2.0;
+  const depth = sizeId === 'xl' ? 0.88 : 0.85;
+  const legH = 0.095;
+  const apronH = 0.22;
+  const armW = 0.21;
   const innerW = width - armW * 2;
-  const deckY = legH + railH;
+  const deckY = legH + apronH;
 
-  // 4 splayed tapered square walnut legs (no brass ferrules, no center legs)
-  const legGeo = createTaperedSquareLeg(gt, 0.044, 0.024, legH + 0.01);
-  const legInsetX = width / 2 - 0.055;
-  const legInsetZ = depth / 2 - 0.055;
-  const legs: { pos: [number, number, number]; rot: [number, number, number] }[] = [
-    { pos: [-legInsetX, legH / 2, legInsetZ], rot: [0.06, 0, -0.08] },
-    { pos: [legInsetX, legH / 2, legInsetZ], rot: [0.06, 0, 0.08] },
-    { pos: [-legInsetX, legH / 2, -legInsetZ], rot: [-0.06, 0, -0.08] },
-    { pos: [legInsetX, legH / 2, -legInsetZ], rot: [-0.06, 0, 0.08] },
-  ];
-  for (const l of legs) {
-    addMesh(group, legGeo, accents.walnut, l.pos, l.rot);
+  // 4 dark espresso turned wooden bun feet
+  const footGeo = createTurnedBunFoot(gt, legH);
+  for (const [fx, fz] of [
+    [-width / 2 + 0.1, depth / 2 - 0.1],
+    [width / 2 - 0.1, depth / 2 - 0.1],
+    [-width / 2 + 0.1, -depth / 2 + 0.1],
+    [width / 2 - 0.1, -depth / 2 + 0.1],
+  ] as [number, number][]) {
+    addMesh(group, footGeo, accents.espressoWood, [fx, 0, fz]);
   }
 
-  // Continuous solid walnut perimeter apron rail under entire base
+  // Structural base box + double-row diamond button-tufted front apron
   addMesh(
     group,
-    gt.roundedBox(width - 0.015, railH, depth - 0.015, 2, 0.008),
-    accents.walnut,
-    [0, legH + railH / 2, 0]
-  );
-
-  // Crisp upholstered base deck
-  addMesh(
-    group,
-    gt.roundedBox(width, 0.105, depth, 3, 0.022),
+    gt.roundedBox(innerW + 0.14, apronH, depth - 0.04, 3, 0.02),
     upholstery,
-    [0, deckY + 0.052, 0]
+    [0, legH + apronH / 2, 0]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW + 0.06,
+    apronH - 0.02,
+    0.05,
+    10,
+    2,
+    [0, legH + apronH / 2, depth / 2 - 0.032],
+    [0, 0, 0],
+    { dimpleDepth: 0.015, puffHeight: 0.01 }
   );
 
-  // Architectural flush track arms
-  const armGeo = gt.roundedBox(armW, 0.45, depth, 4, 0.028);
-  addMesh(group, armGeo, upholstery, [-width / 2 + armW / 2, deckY + 0.225, 0]);
-  addMesh(group, armGeo, upholstery, [width / 2 - armW / 2, deckY + 0.225, 0]);
+  // Scrolled rolled Chesterfield arms flush with backrest
+  const armH = 0.455;
+  addScrolledChesterArm(group, gt, upholstery, pipingMat, pipingMat, -1, armH, depth, armW, {
+    posX: -innerW / 2 - 0.01,
+    baseY: legH,
+    frontTrimMode: 'piping',
+  });
+  addScrolledChesterArm(group, gt, upholstery, pipingMat, pipingMat, 1, armH, depth, armW, {
+    posX: innerW / 2 + 0.01,
+    baseY: legH,
+    frontTrimMode: 'piping',
+  });
 
-  // Finished architectural back frame (slightly shorter than tall back cushions)
+  // Rolled-top diamond capitoné backrest
+  const backH = 0.44;
   addMesh(
     group,
-    gt.roundedBox(width - 0.02, 0.51, 0.15, 4, 0.026),
+    gt.roundedBox(innerW + 0.1, backH - 0.06, 0.15, 3, 0.03),
     upholstery,
-    [0, deckY + 0.255, -depth / 2 + 0.075]
+    [0, deckY + 0.08, -depth / 2 + 0.08]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW + 0.04,
+    backH * 0.78,
+    0.09,
+    9,
+    3,
+    [0, deckY + 0.21, -depth / 2 + 0.14],
+    [-0.12, 0, 0],
+    { dimpleDepth: 0.022, puffHeight: 0.015 }
+  );
+  addMesh(
+    group,
+    gt.cylinder(0.08, 0.08, innerW + 0.08, 16),
+    upholstery,
+    [0, legH + armH - 0.05, -depth / 2 + 0.105],
+    [0, 0, Math.PI / 2]
   );
 
-  // 3 (or 2) sculpted domed seat cushions with French piping around top & bottom
-  const seatGap = 0.012;
-  const seatW = (innerW - 0.02 - seatGap * (cushionCount - 1)) / cushionCount;
-  const seatD = depth - 0.14;
-  const seatH = 0.155;
+  // 2 plump smooth piped seat cushions
+  const seatW = (innerW - 0.025) / 2;
+  const seatD = depth - 0.18;
+  const seatH = 0.145;
   const seatGeo = createSculptedCushion(gt, seatW, seatH, seatD, {
-    crownY: 0.024,
-    crownZ: 0.012,
-    radius: 0.032,
-  });
-
-  for (let i = 0; i < cushionCount; i++) {
-    const cx = -(innerW - 0.02) / 2 + seatW / 2 + i * (seatW + seatGap);
-    const pos: [number, number, number] = [cx, deckY + 0.165, 0.06];
-    addMesh(group, seatGeo, upholstery, pos);
-    addHorizontalPiping(group, gt, pipingMat, seatW, seatH, seatD, 0.032, 0.0044, pos);
-  }
-
-  // 3 (or 2) tall plush slightly reclined back cushions with front & rear perimeter piping
-  const backW = (innerW - 0.025 - seatGap * (cushionCount - 1)) / cushionCount;
-  const backH = 0.39;
-  const backD = 0.165;
-  const backGeo = createSculptedCushion(gt, backW, backH, backD, {
-    crownY: 0.01,
-    crownZ: 0.026,
-    creaseAmp: 0.004,
-    radius: 0.034,
-  });
-
-  for (let i = 0; i < cushionCount; i++) {
-    const cx = -(innerW - 0.025) / 2 + backW / 2 + i * (backW + seatGap);
-    const pos: [number, number, number] = [cx, deckY + 0.425, -depth / 2 + 0.22];
-    const rot: [number, number, number] = [-0.14, 0, 0];
-    addMesh(group, backGeo, upholstery, pos, rot);
-    addVerticalPiping(group, gt, pipingMat, backW, backH, backD, 0.034, 0.0042, pos, rot);
-  }
-}
-
-/** 2. Seccional Cordillera Lino — Recessed dark walnut block feet, French piping, 5 wraparound back cushions & 3 scatter pillows */
-function buildCordillera(
-  group: THREE.Group,
-  gt: GeometryTracker,
-  upholstery: THREE.Material,
-  pipingMat: THREE.Material,
-  accents: AccentMaterials,
-  sizeId: string
-) {
-  const width = sizeId === '300' ? 3.0 : sizeId === '340' ? 3.4 : 2.6;
-  const chaiseDepth = sizeId === '300' ? 1.8 : sizeId === '340' ? 1.9 : 1.65;
-  const mainDepth = 0.96;
-  const footH = 0.046;
-  const armW = 0.145;
-  const chaiseW = width * 0.39;
-  const zBackCenter = -(chaiseDepth - mainDepth) / 2;
-
-  // Low recessed dark walnut square block feet at structural corners
-  const footGeo = gt.roundedBox(0.068, footH, 0.068, 2, 0.008);
-  const footCoords: [number, number][] = [
-    [-width / 2 + 0.065, zBackCenter + mainDepth / 2 - 0.065],
-    [width / 2 - chaiseW - 0.04, zBackCenter + mainDepth / 2 - 0.065],
-    [-width / 2 + 0.065, zBackCenter - mainDepth / 2 + 0.065],
-    [width / 2 - 0.065, zBackCenter - mainDepth / 2 + 0.065],
-    [width / 2 - chaiseW + 0.065, chaiseDepth / 2 - 0.065],
-    [width / 2 - 0.065, chaiseDepth / 2 - 0.065],
-  ];
-  for (const [fx, fz] of footCoords) {
-    addMesh(group, footGeo, accents.walnut, [fx, footH / 2, fz]);
-  }
-
-  // Main sofa deck + chaise wing deck
-  const deckH = 0.165;
-  addMesh(
-    group,
-    gt.roundedBox(width - chaiseW + 0.02, deckH, mainDepth, 4, 0.022),
-    upholstery,
-    [-chaiseW / 2, footH + deckH / 2, zBackCenter]
-  );
-  addMesh(
-    group,
-    gt.roundedBox(chaiseW, deckH, chaiseDepth, 4, 0.022),
-    upholstery,
-    [width / 2 - chaiseW / 2, footH + deckH / 2, 0]
-  );
-
-  // Left slim architectural track arm + right wraparound backrest/arm along chaise corner
-  addMesh(
-    group,
-    gt.roundedBox(armW, 0.44, mainDepth, 4, 0.026),
-    upholstery,
-    [-width / 2 + armW / 2, footH + 0.27, zBackCenter]
-  );
-  addMesh(
-    group,
-    gt.roundedBox(armW, 0.52, mainDepth + 0.24, 4, 0.026),
-    upholstery,
-    [width / 2 - armW / 2, footH + 0.31, zBackCenter + 0.12]
-  );
-
-  // Full finished back frame
-  addMesh(
-    group,
-    gt.roundedBox(width - 0.02, 0.53, 0.16, 4, 0.026),
-    upholstery,
-    [0, footH + 0.32, zBackCenter - mainDepth / 2 + 0.08]
-  );
-
-  // Seat cushions: 2 wide main cushions + 1 deep chaise/corner cushion with French piping
-  const mainInnerW = width - chaiseW - armW - 0.025;
-  const mainSeatW = (mainInnerW - 0.014) / 2;
-  const mainSeatD = mainDepth - 0.14;
-  const seatH = 0.165;
-
-  const mainSeatGeo = createSculptedCushion(gt, mainSeatW, seatH, mainSeatD, {
-    crownY: 0.024,
-    crownZ: 0.014,
-    creaseAmp: 0.004,
-    radius: 0.036,
-  });
-  for (let i = 0; i < 2; i++) {
-    const cx = -width / 2 + armW + 0.012 + mainSeatW / 2 + i * (mainSeatW + 0.014);
-    const pos: [number, number, number] = [cx, footH + 0.245, zBackCenter + 0.06];
-    addMesh(group, mainSeatGeo, upholstery, pos);
-    addHorizontalPiping(
-      group,
-      gt,
-      pipingMat,
-      mainSeatW,
-      seatH,
-      mainSeatD,
-      0.036,
-      0.0046,
-      pos
-    );
-  }
-
-  const chaiseSeatW = chaiseW - armW - 0.02;
-  const chaiseSeatD = chaiseDepth - 0.14;
-  const chaiseSeatGeo = createSculptedCushion(gt, chaiseSeatW, seatH, chaiseSeatD, {
-    crownY: 0.026,
+    crownY: 0.022,
     crownZ: 0.014,
     creaseAmp: 0.005,
-    radius: 0.038,
+    radius: 0.032,
   });
-  const chaisePos: [number, number, number] = [
-    width / 2 - armW - chaiseSeatW / 2 - 0.01,
-    footH + 0.245,
-    0.055,
-  ];
-  addMesh(group, chaiseSeatGeo, upholstery, chaisePos);
-  addHorizontalPiping(
+  for (let i = 0; i < 2; i++) {
+    const cx = -(innerW - 0.01) / 2 + seatW / 2 + i * (seatW + 0.015);
+    const pos: [number, number, number] = [cx, deckY + 0.072, 0.045];
+    addMesh(group, seatGeo, upholstery, pos);
+    addHorizontalPiping(group, gt, pipingMat, seatW, seatH, seatD, 0.032, 0.0042, pos);
+  }
+
+  // 3 throw pillows: 2 dark espresso corner cushions + 1 cognac center pillow
+  const darkPillowMat = createUpholsteryMaterial('#352118', 'Cuero Ecológico');
+  addPinchedThrowPillow(
     group,
+    gt,
+    darkPillowMat,
+    pipingMat,
+    0.34,
+    0.32,
+    0.11,
+    [-innerW / 2 + 0.18, deckY + 0.27, -0.05],
+    [-0.24, 0.35, 0.08]
+  );
+  addPinchedThrowPillow(
+    group,
+    gt,
+    darkPillowMat,
+    pipingMat,
+    0.34,
+    0.32,
+    0.11,
+    [innerW / 2 - 0.18, deckY + 0.27, -0.05],
+    [-0.24, -0.35, -0.08]
+  );
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.32,
+    0.26,
+    0.1,
+    [0, deckY + 0.2, 0.02],
+    [-1.18, 0, 0.04]
+  );
+
+  group.userData.extraMaterials = [darkPillowMat];
+}
+
+/** 2. Chester Colores (200×85 cm · Patchwork Harlequin Leather + Turquoise Scroll Piping + Buttoned Apron) */
+function buildChesterColores(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  solidUpholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials,
+  colorId?: string
+) {
+  const isPatch = colorId === 'patchwork' || !colorId;
+  const mainMat = isPatch ? createPatchworkLeatherMaterial() : solidUpholstery;
+  const turqPiping = isPatch ? createTurquoisePipingMaterial() : pipingMat;
+  const darkBtnMat = accents.espressoWood;
+
+  const width = 2.0;
+  const depth = 0.85;
+  const legH = 0.095;
+  const apronH = 0.22;
+  const armW = 0.21;
+  const innerW = width - armW * 2;
+  const deckY = legH + apronH;
+
+  const footGeo = createTurnedBunFoot(gt, legH);
+  for (const [fx, fz] of [
+    [-width / 2 + 0.1, depth / 2 - 0.1],
+    [width / 2 - 0.1, depth / 2 - 0.1],
+    [-width / 2 + 0.1, -depth / 2 + 0.1],
+    [width / 2 - 0.1, -depth / 2 + 0.1],
+  ] as [number, number][]) {
+    addMesh(group, footGeo, accents.matteBlackSteel, [fx, 0, fz]);
+  }
+
+  // Color-blocked buttoned apron
+  addMesh(
+    group,
+    gt.roundedBox(innerW + 0.14, apronH, depth - 0.04, 3, 0.02),
+    mainMat,
+    [0, legH + apronH / 2, 0]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    mainMat,
+    darkBtnMat,
+    innerW + 0.06,
+    apronH - 0.03,
+    0.05,
+    8,
+    1,
+    [0, legH + apronH / 2, depth / 2 - 0.032],
+    [0, 0, 0],
+    { dimpleDepth: 0.015, puffHeight: 0.01 }
+  );
+
+  // Horizontal turquoise seam piping line separating seat deck & lower apron
+  const railPipingCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-innerW / 2 - 0.03, deckY - 0.005, depth / 2 - 0.01),
+    new THREE.Vector3(0, deckY - 0.005, depth / 2 - 0.01),
+    new THREE.Vector3(innerW / 2 + 0.03, deckY - 0.005, depth / 2 - 0.01),
+  ]);
+  addMesh(group, gt.tube(railPipingCurve, 20, 0.005, 5, false), turqPiping);
+
+  // Scrolled arms highlighted with turquoise piping around the entire volute front outline!
+  const armH = 0.455;
+  addScrolledChesterArm(group, gt, mainMat, turqPiping, darkBtnMat, -1, armH, depth, armW, {
+    posX: -innerW / 2 - 0.01,
+    baseY: legH,
+    frontTrimMode: 'piping',
+  });
+  addScrolledChesterArm(group, gt, mainMat, turqPiping, darkBtnMat, 1, armH, depth, armW, {
+    posX: innerW / 2 + 0.01,
+    baseY: legH,
+    frontTrimMode: 'piping',
+  });
+
+  // Deep diamond capitoné backrest
+  const backH = 0.44;
+  addMesh(
+    group,
+    gt.roundedBox(innerW + 0.1, backH - 0.06, 0.15, 3, 0.03),
+    mainMat,
+    [0, deckY + 0.08, -depth / 2 + 0.08]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    mainMat,
+    darkBtnMat,
+    innerW + 0.04,
+    backH * 0.78,
+    0.09,
+    9,
+    3,
+    [0, deckY + 0.21, -depth / 2 + 0.14],
+    [-0.12, 0, 0],
+    { dimpleDepth: 0.024, puffHeight: 0.016 }
+  );
+  addMesh(
+    group,
+    gt.cylinder(0.08, 0.08, innerW + 0.08, 16),
+    mainMat,
+    [0, legH + armH - 0.05, -depth / 2 + 0.105],
+    [0, 0, Math.PI / 2]
+  );
+
+  // Segmented plush tufted patchwork seat deck
+  const seatGeo = createSculptedCushion(gt, innerW + 0.01, 0.13, depth - 0.18, {
+    crownY: 0.02,
+    crownZ: 0.012,
+    radius: 0.03,
+  });
+  addMesh(group, seatGeo, mainMat, [0, deckY + 0.065, 0.045]);
+
+  if (isPatch) {
+    group.userData.extraMaterials = [mainMat, turqPiping];
+  }
+}
+
+/** 3. Chester Seccional (250×200 cm · L-Shape Wraparound Chesterfield) */
+function buildChesterSeccional(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials,
+  sizeId: string
+) {
+  const mirror = sizeId === 'izq' ? -1 : 1; // Default matches photo: left chaise wing extending forward!
+  const width = 2.5;
+  const wingDepth = 2.0;
+  const mainDepth = 0.88;
+  const legH = 0.09;
+  const apronH = 0.21;
+  const armW = 0.2;
+  const deckY = legH + apronH;
+  const chaiseW = 0.88;
+  const zBack = -(wingDepth - mainDepth) / 2;
+
+  const holder = new THREE.Group();
+
+  // Turned dark espresso bun feet
+  const footGeo = createTurnedBunFoot(gt, legH);
+  for (const [fx, fz] of [
+    [-width / 2 + 0.1, wingDepth / 2 - 0.1],
+    [-width / 2 + chaiseW - 0.08, wingDepth / 2 - 0.1],
+    [width / 2 - 0.1, zBack + mainDepth / 2 - 0.1],
+    [-width / 2 + 0.1, zBack - mainDepth / 2 + 0.1],
+    [width / 2 - 0.1, zBack - mainDepth / 2 + 0.1],
+  ] as [number, number][]) {
+    addMesh(holder, footGeo, accents.espressoWood, [mirror * fx, 0, fz]);
+  }
+
+  // Main sofa apron + wing chaise apron
+  addMesh(
+    holder,
+    gt.roundedBox(width - 0.04, apronH, mainDepth - 0.04, 3, 0.02),
+    upholstery,
+    [0, legH + apronH / 2, zBack]
+  );
+  addMesh(
+    holder,
+    gt.roundedBox(chaiseW - 0.04, apronH, wingDepth - 0.04, 3, 0.02),
+    upholstery,
+    [mirror * (-width / 2 + chaiseW / 2), legH + apronH / 2, 0]
+  );
+
+  // Tufted front aprons on both the main run and chaise front/side
+  addTuftedPanel(
+    holder,
+    gt,
+    upholstery,
+    pipingMat,
+    width - chaiseW - armW,
+    apronH - 0.02,
+    0.05,
+    7,
+    2,
+    [mirror * (chaiseW / 2 - armW / 2), legH + apronH / 2, zBack + mainDepth / 2 - 0.03],
+    [0, 0, 0],
+    { dimpleDepth: 0.015, puffHeight: 0.01 }
+  );
+  addTuftedPanel(
+    holder,
+    gt,
+    upholstery,
+    pipingMat,
+    chaiseW - armW - 0.04,
+    apronH - 0.02,
+    0.05,
+    4,
+    2,
+    [mirror * (-width / 2 + armW + (chaiseW - armW) / 2 - 0.02), legH + apronH / 2, wingDepth / 2 - 0.03],
+    [0, 0, 0],
+    { dimpleDepth: 0.015, puffHeight: 0.01 }
+  );
+
+  // Scrolled rolled arms on outer ends (left end along wing, right end along main sofa)
+  const armH = 0.45;
+  addScrolledChesterArm(holder, gt, upholstery, pipingMat, pipingMat, -1, armH, wingDepth, armW, {
+    posX: mirror * (-width / 2 + armW * 0.9),
+    baseY: legH,
+    centerZ: 0,
+    frontTrimMode: 'piping',
+  });
+  addScrolledChesterArm(holder, gt, upholstery, pipingMat, pipingMat, 1, armH, mainDepth, armW, {
+    posX: mirror * (width / 2 - armW * 0.9),
+    baseY: legH,
+    centerZ: zBack,
+    frontTrimMode: 'piping',
+  });
+
+  // Backrest frame + wraparound deep diamond capitoné backrest along main back
+  const innerBackW = width - armW * 2;
+  addMesh(
+    holder,
+    gt.roundedBox(width - 0.04, 0.42, 0.16, 3, 0.03),
+    upholstery,
+    [0, deckY + 0.11, zBack - mainDepth / 2 + 0.08]
+  );
+  addTuftedPanel(
+    holder,
+    gt,
+    upholstery,
+    pipingMat,
+    innerBackW,
+    0.34,
+    0.09,
+    10,
+    3,
+    [0, deckY + 0.2, zBack - mainDepth / 2 + 0.14],
+    [-0.12, 0, 0],
+    { dimpleDepth: 0.022, puffHeight: 0.014 }
+  );
+  addMesh(
+    holder,
+    gt.cylinder(0.08, 0.08, width - armW * 1.4, 16),
+    upholstery,
+    [0, legH + armH - 0.05, zBack - mainDepth / 2 + 0.105],
+    [0, 0, Math.PI / 2]
+  );
+
+  // Chaise seat cushion + 2 main piped cushions
+  const seatH = 0.145;
+  const chaiseSeatW = chaiseW - armW - 0.01;
+  const chaiseSeatD = wingDepth - 0.18;
+  const chaisePos: [number, number, number] = [
+    mirror * (-width / 2 + armW + chaiseSeatW / 2 - 0.02),
+    deckY + 0.072,
+    0.045,
+  ];
+  addMesh(
+    holder,
+    createSculptedCushion(gt, chaiseSeatW, seatH, chaiseSeatD, {
+      crownY: 0.02,
+      crownZ: 0.014,
+      radius: 0.032,
+    }),
+    upholstery,
+    chaisePos
+  );
+  addHorizontalPiping(
+    holder,
     gt,
     pipingMat,
     chaiseSeatW,
     seatH,
     chaiseSeatD,
-    0.038,
-    0.0046,
+    0.032,
+    0.004,
     chaisePos
   );
 
-  // 4 plush piped back cushions across main back + 1 wrapping along right chaise corner
-  const backTotalW = width - armW * 2 - 0.06;
-  const backEachW = (backTotalW - 0.036) / 3;
-  const backH = 0.39;
-  const backD = 0.17;
-  const backGeo = createSculptedCushion(gt, backEachW, backH, backD, {
-    crownY: 0.01,
-    crownZ: 0.028,
-    creaseAmp: 0.006,
-    radius: 0.036,
+  const mainInnerW = width - chaiseW - armW - 0.02;
+  const eachSeatW = (mainInnerW - 0.014) / 2;
+  const eachSeatD = mainDepth - 0.18;
+  const seatGeo = createSculptedCushion(gt, eachSeatW, seatH, eachSeatD, {
+    crownY: 0.02,
+    crownZ: 0.012,
+    radius: 0.03,
   });
-  for (let i = 0; i < 3; i++) {
-    const cx = -width / 2 + armW + 0.03 + backEachW / 2 + i * (backEachW + 0.018);
-    const pos: [number, number, number] = [
-      cx,
-      footH + 0.48,
-      zBackCenter - mainDepth / 2 + 0.23,
-    ];
-    const rot: [number, number, number] = [-0.15, 0, 0];
-    addMesh(group, backGeo, upholstery, pos, rot);
-    addVerticalPiping(group, gt, pipingMat, backEachW, backH, backD, 0.036, 0.0042, pos, rot);
+  for (let i = 0; i < 2; i++) {
+    const cx = mirror * (-width / 2 + chaiseW + eachSeatW / 2 + i * (eachSeatW + 0.014));
+    const pos: [number, number, number] = [cx, deckY + 0.072, zBack + 0.045];
+    addMesh(holder, seatGeo, upholstery, pos);
+    addHorizontalPiping(holder, gt, pipingMat, eachSeatW, seatH, eachSeatD, 0.03, 0.004, pos);
   }
 
-  // Corner/side return back cushion on right wing (chaise)
-  const sideBackW = 0.56;
-  const sideBackGeo = createSculptedCushion(gt, sideBackW, backH, backD, {
-    crownY: 0.01,
-    crownZ: 0.026,
-    creaseAmp: 0.006,
-    radius: 0.036,
-  });
-  const sideBackPos: [number, number, number] = [
-    width / 2 - armW - 0.095,
-    footH + 0.48,
-    zBackCenter + 0.19,
-  ];
-  const sideBackRot: [number, number, number] = [-0.04, -Math.PI / 2, -0.14];
-  addMesh(group, sideBackGeo, upholstery, sideBackPos, [0, -Math.PI / 2, 0]);
-  // Orient via nested group for clean local tilt along side arm
-  group.children.pop();
-  const sideHolder = new THREE.Group();
-  sideHolder.position.set(sideBackPos[0], sideBackPos[1], sideBackPos[2]);
-  sideHolder.rotation.set(0, -Math.PI / 2, 0);
-  addMesh(sideHolder, sideBackGeo, upholstery, [0, 0, 0], [-0.15, 0, 0]);
-  addVerticalPiping(
-    sideHolder,
-    gt,
-    pipingMat,
-    sideBackW,
-    backH,
-    backD,
-    0.036,
-    0.0042,
-    [0, 0, 0],
-    [-0.15, 0, 0]
-  );
-  void sideBackRot;
-  group.add(sideHolder);
-
-  // 3 pinched linen throw pillows (2 on left arm, 1 nestled in corner)
-  const pillowMat = createUpholsteryMaterial('#D1C6B4', 'Lino Belga');
+  // Two corner accent throw pillows
   addPinchedThrowPillow(
-    group,
+    holder,
     gt,
-    pillowMat,
-    pipingMat,
-    0.37,
-    0.35,
-    0.13,
-    [-width / 2 + armW + 0.13, footH + 0.46, zBackCenter + 0.02],
-    [-0.18, 0.62, 0.12]
-  );
-  addPinchedThrowPillow(
-    group,
-    gt,
-    pillowMat,
+    upholstery,
     pipingMat,
     0.34,
     0.32,
-    0.12,
-    [-width / 2 + armW + 0.29, footH + 0.45, zBackCenter + 0.14],
-    [-0.22, 0.38, 0.06]
+    0.11,
+    [mirror * (-width / 2 + armW + 0.16), deckY + 0.27, zBack - 0.04],
+    [-0.24, mirror * 0.55, mirror * 0.08]
   );
   addPinchedThrowPillow(
-    group,
+    holder,
     gt,
-    pillowMat,
+    upholstery,
     pipingMat,
-    0.36,
     0.34,
-    0.125,
-    [width / 2 - chaiseW + 0.12, footH + 0.46, zBackCenter + 0.03],
-    [-0.2, -0.45, -0.08]
+    0.32,
+    0.11,
+    [mirror * (-width / 2 + armW + 0.36), deckY + 0.27, zBack - 0.1],
+    [-0.24, mirror * 0.2, 0]
   );
 
-  group.userData.extraMaterials = [pillowMat];
+  group.add(holder);
 }
 
-/** 3. Poltrona Providencia Cuero — Sculpted Danish oak curved joinery, leather sling, slatted back & creased leather cushions */
-function buildProvidencia(
+/** 4. Chester Tradicional (200×85 cm · Light Pine Bun Feet + Linen + 4 Pillows) */
+function buildChesterTradicional(
   group: THREE.Group,
   gt: GeometryTracker,
   upholstery: THREE.Material,
   pipingMat: THREE.Material,
-  accents: AccentMaterials,
-  sizeId: string
+  accents: AccentMaterials
 ) {
-  const width = sizeId === 'xl' ? 0.9 : 0.78;
-  const depth = sizeId === 'xl' ? 0.88 : 0.84;
-  const innerW = width - 0.11;
-  const railX = width / 2 - 0.028;
-
-  const slingMat = createSaddleLeatherMaterial('#864726');
-
-  // Swept curved oak side frames on both left & right sides
-  const frontZ = depth / 2 - 0.1;
-  const backZ = -depth / 2 + 0.13;
-
-  // Front leg curving up into vertical front post
-  const frontLegGeo = createSweptTimberYZ(
-    gt,
-    [
-      new THREE.Vector3(0, 0.0, frontZ + 0.025),
-      new THREE.Vector3(0, 0.25, frontZ + 0.01),
-      new THREE.Vector3(0, 0.54, frontZ - 0.01),
-    ],
-    0.046,
-    0.046,
-    18
-  );
-
-  // Rear leg sweeping up with organic rake into tall back post
-  const rearLegGeo = createSweptTimberYZ(
-    gt,
-    [
-      new THREE.Vector3(0, 0.0, backZ - 0.075),
-      new THREE.Vector3(0, 0.25, backZ - 0.025),
-      new THREE.Vector3(0, 0.53, backZ + 0.005),
-      new THREE.Vector3(0, 0.74, backZ - 0.045),
-    ],
-    0.046,
-    0.048,
-    24
-  );
-
-  // Sculpted gracefully dipping curved oak armrest spanning front post -> rear post
-  const armCurveGeo = createSweptTimberYZ(
-    gt,
-    [
-      new THREE.Vector3(0, 0.54, frontZ - 0.025),
-      new THREE.Vector3(0, 0.525, 0.11),
-      new THREE.Vector3(0, 0.515, -0.06),
-      new THREE.Vector3(0, 0.545, backZ - 0.005),
-    ],
-    0.064,
-    0.036,
-    24
-  );
-
-  // Lower arched side seat rail
-  const lowerRailGeo = createSweptTimberYZ(
-    gt,
-    [
-      new THREE.Vector3(0, 0.255, frontZ + 0.02),
-      new THREE.Vector3(0, 0.22, 0.02),
-      new THREE.Vector3(0, 0.195, backZ - 0.02),
-    ],
-    0.042,
-    0.048,
-    18
-  );
-
-  for (const side of [-1, 1]) {
-    const x = side * railX;
-    addMesh(group, frontLegGeo, accents.oak, [x, 0, 0]);
-    addMesh(group, rearLegGeo, accents.oak, [x, 0, 0]);
-    addMesh(group, armCurveGeo, accents.oak, [x, 0, 0]);
-    addMesh(group, lowerRailGeo, accents.oak, [x, 0, 0]);
-  }
-
-  // Front & rear turned solid oak stretchers
-  const dowelGeo = gt.cylinder(0.021, 0.021, innerW + 0.04, 18);
-  addMesh(group, dowelGeo, accents.oak, [0, 0.255, frontZ + 0.005], [0, 0, Math.PI / 2]);
-  addMesh(group, dowelGeo, accents.oak, [0, 0.195, backZ - 0.005], [0, 0, Math.PI / 2]);
-
-  // Curved leather hammock sling cradle spanning between front & rear oak dowels
-  const slingShape = new THREE.Shape();
-  const sPts: THREE.Vector2[] = [
-    new THREE.Vector2(frontZ + 0.005, 0.255),
-    new THREE.Vector2(0.14, 0.218),
-    new THREE.Vector2(-0.04, 0.195),
-    new THREE.Vector2(backZ - 0.005, 0.195),
-  ];
-  slingShape.moveTo(sPts[0].x, sPts[0].y + 0.012);
-  for (let i = 1; i < sPts.length; i++) {
-    slingShape.lineTo(sPts[i].x, sPts[i].y + 0.012);
-  }
-  for (let i = sPts.length - 1; i >= 0; i--) {
-    slingShape.lineTo(sPts[i].x, sPts[i].y);
-  }
-  slingShape.closePath();
-  const slingGeo = gt.extrude(slingShape, {
-    depth: innerW - 0.01,
-    bevelEnabled: false,
-    curveSegments: 18,
-  });
-  slingGeo.rotateY(-Math.PI / 2);
-  slingGeo.translate((innerW - 0.01) / 2, 0, 0);
-  addMesh(group, slingGeo, slingMat);
-
-  // 4 exposed horizontal solid oak backrest slats visible from 3/4 and Trasera
-  const slatGeo = gt.roundedBox(innerW + 0.02, 0.046, 0.022, 2, 0.006);
-  const slatLevels: [number, number][] = [
-    [0.69, backZ - 0.036],
-    [0.58, backZ - 0.01],
-    [0.47, backZ + 0.002],
-    [0.36, backZ - 0.008],
-  ];
-  for (const [sy, sz] of slatLevels) {
-    addMesh(group, slatGeo, accents.oak, [0, sy, sz], [-0.22, 0, 0]);
-  }
-
-  // Deep plump leather seat cushion with natural creasing + perimeter leather piping
-  const seatW = innerW - 0.015;
-  const seatH = 0.145;
-  const seatD = depth - 0.2;
-  const seatGeo = createSculptedCushion(gt, seatW, seatH, seatD, {
-    crownY: 0.028,
-    crownZ: 0.018,
-    creaseAmp: 0.007,
-    radius: 0.044,
-  });
-  const seatPos: [number, number, number] = [0, 0.315, 0.025];
-  const seatRot: [number, number, number] = [-0.09, 0, 0];
-  addMesh(group, seatGeo, upholstery, seatPos, seatRot);
-  addHorizontalPiping(
-    group,
-    gt,
-    pipingMat,
-    seatW,
-    seatH,
-    seatD,
-    0.044,
-    0.0046,
-    seatPos,
-    seatRot
-  );
-
-  // Tall reclined full-grain leather back cushion with soft natural creasing + piping
-  const backW = innerW - 0.025;
-  const backH = 0.46;
-  const backD = 0.145;
-  const backGeo = createSculptedCushion(gt, backW, backH, backD, {
-    crownY: 0.012,
-    crownZ: 0.03,
-    creaseAmp: 0.009,
-    radius: 0.046,
-  });
-  const backPos: [number, number, number] = [0, 0.555, backZ + 0.095];
-  const backRot: [number, number, number] = [-0.23, 0, 0];
-  addMesh(group, backGeo, upholstery, backPos, backRot);
-  addVerticalPiping(
-    group,
-    gt,
-    pipingMat,
-    backW,
-    backH,
-    backD,
-    0.046,
-    0.0045,
-    backPos,
-    backRot
-  );
-
-  group.userData.extraMaterials = [slingMat];
-}
-
-/**
- * Builds the seamless monolithic organic tub backrest + rolled armrests shell
- * matching Poltrona Las Condes Bouclé's continuous undulating silhouette.
- */
-function createOrganicTubShell(gt: GeometryTracker): THREE.BufferGeometry {
-  const uSegs = 56;
-  const vSegs = 28;
-  const maxAng = Math.PI * 0.67;
-
-  const positions: number[] = [];
-  const uvs: number[] = [];
-  const indices: number[] = [];
-
-  const getSpine = (s: number) => {
-    const theta = s * maxAng;
-    const rx = 0.35;
-    const rz = 0.335;
-    const czBase = 0.04;
-    return {
-      x: Math.sin(theta) * rx,
-      z: czBase - Math.cos(theta) * rz,
-    };
-  };
-
-  const stride = vSegs + 1;
-
-  for (let iu = 0; iu <= uSegs; iu++) {
-    const uNorm = iu / uSegs;
-    const s = -1 + 2 * uNorm; // -1 (left front arm) -> 0 (back) -> +1 (right front arm)
-    const spine = getSpine(s);
-
-    // Finite-difference tangent along U
-    const eps = 0.002;
-    const pA = getSpine(Math.max(-1, s - eps));
-    const pB = getSpine(Math.min(1, s + eps));
-    let tx = pB.x - pA.x;
-    let tz = pB.z - pA.z;
-    const tLen = Math.hypot(tx, tz) || 1;
-    tx /= tLen;
-    tz /= tLen;
-    // Outward XZ normal perpendicular to tangent
-    const ox = tz;
-    const oz = -tx;
-
-    // Height profile: tall dome back (~0.75m), undulating gracefully into rolled arms (~0.55m), rounding at arm ends
-    const absS = Math.abs(s);
-    const backCurve = 0.5 * (1 + Math.cos(Math.min(1, absS / 0.72) * Math.PI));
-    const baseTopY = 0.545 + 0.215 * backCurve;
-    // Smoothly taper both arm height and thickness over the final 14% at the front arm tips
-    const endDist = 1 - absS;
-    const tipFactor = endDist < 0.14 ? Math.sin((endDist / 0.14) * (Math.PI / 2)) : 1;
-
-    const botY = 0.085 + (1 - tipFactor) * 0.16;
-    const topY = Math.max(botY + 0.05, baseTopY - (1 - tipFactor) * 0.11);
-    const midY = (botY + topY) / 2;
-    const halfH = (topY - botY) / 2;
-    const halfThick = 0.088 * (0.38 + 0.62 * tipFactor);
-
-    for (let iv = 0; iv <= vSegs; iv++) {
-      const vNorm = iv / vSegs;
-      // v angle around capsule cross-section:
-      // 0 = bottom outer, PI/2 = top crest, PI = bottom inner, 3PI/2 = bottom belly
-      const phi = vNorm * Math.PI * 2;
-      const radialSign = Math.cos(phi); // +1 outer, -1 inner
-      const vertSign = Math.sin(phi); // +1 top, -1 bottom
-
-      // Squircle / pillowy capsule shape (expands softly near middle height, rounds cleanly at top/bottom)
-      const rOff =
-        Math.sign(radialSign) * Math.pow(Math.abs(radialSign), 0.75) * halfThick;
-      const yOff =
-        Math.sign(vertSign) * Math.pow(Math.abs(vertSign), 0.78) * halfH;
-
-      // Slight ergonomic recline near the back crest
-      const topSway = (1 + vertSign) * 0.5;
-      const leanOut = (0.045 * (1 - absS * 0.45)) * topSway;
-
-      const x = spine.x + ox * (rOff + leanOut);
-      const y = midY + yOff;
-      const z = spine.z + oz * (rOff + leanOut);
-
-      positions.push(x, y, z);
-      uvs.push(uNorm * 2.4, vNorm);
-    }
-  }
-
-  for (let iu = 0; iu < uSegs; iu++) {
-    for (let iv = 0; iv < vSegs; iv++) {
-      const a = iu * stride + iv;
-      const b = iu * stride + iv + 1;
-      const c = (iu + 1) * stride + iv;
-      const d = (iu + 1) * stride + iv + 1;
-      // Verified outward CCW: (+dP/dv) x (+T) = (+Y) x (+T) = +outXZ
-      indices.push(a, b, d);
-      indices.push(a, d, c);
-    }
-  }
-
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-  geo.setIndex(indices);
-  geo.computeVertexNormals();
-  return gt.track(geo);
-}
-
-/** 4. Poltrona Las Condes Bouclé — Monolithic organic curved tub silhouette, waterfall bullnose seat & brass plinth */
-function buildLasCondes(
-  group: THREE.Group,
-  gt: GeometryTracker,
-  upholstery: THREE.Material,
-  pipingMat: THREE.Material,
-  accents: AccentMaterials,
-  sizeId: string
-) {
-  const plinthH = 0.068;
-
-  // Recessed brushed antique brass capsule plinth base
-  const plinthGeo = gt.cylinder(0.325, 0.335, plinthH, 44);
-  const plinth = addMesh(group, plinthGeo, accents.brushedBrass, [0, plinthH / 2, 0.02]);
-  plinth.scale.set(1.06, 1, 0.96);
-
-  if (sizeId === 'giratoria') {
-    const swivelGeo = gt.cylinder(0.28, 0.28, 0.02, 36);
-    const sw = addMesh(group, swivelGeo, accents.matteBlackSteel, [0, plinthH + 0.01, 0.02]);
-    sw.scale.set(1.04, 1, 0.94);
-  }
-
-  const bodyOffsetY = sizeId === 'giratoria' ? 0.018 : 0;
-
-  const bodyGroup = new THREE.Group();
-  bodyGroup.position.set(0, bodyOffsetY, 0);
-
-  // Seamless undulating organic bouclé tub shell
-  const shellGeo = createOrganicTubShell(gt);
-  addMesh(bodyGroup, shellGeo, upholstery);
-
-  // Deep full-width waterfall bullnose bouclé seat drum + upper cushion crown
-  const seatDrumGeo = gt.cylinder(0.355, 0.34, 0.22, 44);
-  const drum = addMesh(bodyGroup, seatDrumGeo, upholstery, [0, 0.195, 0.065]);
-  drum.scale.set(0.95, 1, 1.06);
-
-  // Waterfall rounded top seat cushion overhanging smoothly at front (+Z)
-  const seatTopGeo = createSculptedCushion(gt, 0.62, 0.14, 0.62, {
-    crownY: 0.024,
-    crownZ: 0.02,
-    radius: 0.062,
-  });
-  addMesh(bodyGroup, seatTopGeo, upholstery, [0, 0.34, 0.105]);
-
-  // Subtle horizontal front seam welt across the waterfall cushion skirt (seen in photo)
-  const seamPts: THREE.Vector3[] = [];
-  for (let i = 0; i <= 12; i++) {
-    const x = -0.275 + (0.55 * i) / 12;
-    const zArc = 0.415 - 0.032 * Math.pow(x / 0.275, 2);
-    seamPts.push(new THREE.Vector3(x, 0.295, zArc));
-  }
-  const seamCurve = new THREE.CatmullRomCurve3(seamPts, false);
-  addMesh(bodyGroup, gt.tube(seamCurve, 28, 0.0026, 5, false), pipingMat);
-
-  group.add(bodyGroup);
-}
-
-/** 5. Sofá Lo Barnechea Grafito — Slim crisp track arms, inset matte black cylindrical steel legs & tall tailored back cushions */
-function buildLoBarnechea(
-  group: THREE.Group,
-  gt: GeometryTracker,
-  upholstery: THREE.Material,
-  pipingMat: THREE.Material,
-  accents: AccentMaterials,
-  sizeId: string
-) {
-  const width = sizeId === '2c' ? 1.85 : sizeId === '4c' ? 2.65 : 2.25;
-  const cushionCount = sizeId === '2c' ? 2 : 3;
-  const depth = 0.92;
-  const legH = 0.155;
-  const armW = 0.105; // Slim refined track arms matching reference photo
+  const width = 2.0;
+  const depth = 0.85;
+  const legH = 0.1;
+  const apronH = 0.22;
+  const armW = 0.21;
   const innerW = width - armW * 2;
+  const deckY = legH + apronH;
 
-  // 4 slender inset matte black cylindrical steel legs
-  const legGeo = gt.cylinder(0.015, 0.013, legH, 16);
-  const legPositions: [number, number][] = [
-    [-width / 2 + 0.095, depth / 2 - 0.095],
-    [width / 2 - 0.095, depth / 2 - 0.095],
-    [-width / 2 + 0.095, -depth / 2 + 0.095],
-    [width / 2 - 0.095, -depth / 2 + 0.095],
-  ];
-  for (const [lx, lz] of legPositions) {
-    addMesh(group, legGeo, accents.matteBlackSteel, [lx, legH / 2, lz]);
+  // Natural light pine turned wooden bun feet
+  const footGeo = createTurnedBunFoot(gt, legH);
+  for (const [fx, fz] of [
+    [-width / 2 + 0.11, depth / 2 - 0.11],
+    [width / 2 - 0.11, depth / 2 - 0.11],
+    [-width / 2 + 0.11, -depth / 2 + 0.11],
+    [width / 2 - 0.11, -depth / 2 + 0.11],
+  ] as [number, number][]) {
+    addMesh(group, footGeo, accents.pine, [fx, 0, fz]);
   }
 
-  // Sleek slim lower deck rail
+  // Base + single-row buttoned lower apron
   addMesh(
     group,
-    gt.roundedBox(width, 0.105, depth, 3, 0.014),
+    gt.roundedBox(innerW + 0.14, apronH, depth - 0.04, 3, 0.02),
     upholstery,
-    [0, legH + 0.052, 0]
+    [0, legH + apronH / 2, 0]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW + 0.06,
+    apronH - 0.02,
+    0.05,
+    9,
+    1,
+    [0, legH + apronH / 2, depth / 2 - 0.032],
+    [0, 0, 0],
+    { dimpleDepth: 0.016, puffHeight: 0.012 }
   );
 
-  // Slim crisp architectural track arms (10.5cm thin!)
-  const armGeo = gt.roundedBox(armW, 0.45, depth, 3, 0.018);
-  addMesh(group, armGeo, upholstery, [-width / 2 + armW / 2, legH + 0.255, 0]);
-  addMesh(group, armGeo, upholstery, [width / 2 - armW / 2, legH + 0.255, 0]);
+  const armH = 0.46;
+  addScrolledChesterArm(group, gt, upholstery, pipingMat, pipingMat, -1, armH, depth, armW, {
+    posX: -innerW / 2 - 0.01,
+    baseY: legH,
+    frontTrimMode: 'piping',
+  });
+  addScrolledChesterArm(group, gt, upholstery, pipingMat, pipingMat, 1, armH, depth, armW, {
+    posX: innerW / 2 + 0.01,
+    baseY: legH,
+    frontTrimMode: 'piping',
+  });
 
-  // Low-profile architectural rear rail so tall cushions rise cleanly above it
+  // Backrest capitoné
+  const backH = 0.44;
   addMesh(
     group,
-    gt.roundedBox(width - 0.02, 0.50, 0.135, 3, 0.018),
+    gt.roundedBox(innerW + 0.1, backH - 0.06, 0.15, 3, 0.03),
     upholstery,
-    [0, legH + 0.28, -depth / 2 + 0.068]
+    [0, deckY + 0.08, -depth / 2 + 0.08]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW + 0.04,
+    backH * 0.78,
+    0.09,
+    9,
+    3,
+    [0, deckY + 0.21, -depth / 2 + 0.14],
+    [-0.12, 0, 0],
+    { dimpleDepth: 0.022, puffHeight: 0.015 }
+  );
+  addMesh(
+    group,
+    gt.cylinder(0.08, 0.08, innerW + 0.08, 16),
+    upholstery,
+    [0, legH + armH - 0.05, -depth / 2 + 0.105],
+    [0, 0, Math.PI / 2]
   );
 
-  // 3 tailored domed seat cushions with crisp perimeter French piping
-  const gap = 0.012;
-  const seatW = (innerW - 0.016 - gap * (cushionCount - 1)) / cushionCount;
-  const seatD = depth - 0.14;
+  // 2 crisp thick smooth piped seat cushions
+  const seatW = (innerW - 0.025) / 2;
+  const seatD = depth - 0.18;
   const seatH = 0.15;
   const seatGeo = createSculptedCushion(gt, seatW, seatH, seatD, {
     crownY: 0.02,
     crownZ: 0.012,
-    radius: 0.026,
-  });
-  for (let i = 0; i < cushionCount; i++) {
-    const cx = -(innerW - 0.016) / 2 + seatW / 2 + i * (seatW + gap);
-    const pos: [number, number, number] = [cx, legH + 0.175, 0.06];
-    addMesh(group, seatGeo, upholstery, pos);
-    addHorizontalPiping(group, gt, pipingMat, seatW, seatH, seatD, 0.026, 0.004, pos);
-  }
-
-  // 3 tall tailored reclined back cushions rising above the rear rail
-  const backW = (innerW - 0.02 - gap * (cushionCount - 1)) / cushionCount;
-  const backH = 0.40;
-  const backD = 0.155;
-  const backGeo = createSculptedCushion(gt, backW, backH, backD, {
-    crownY: 0.01,
-    crownZ: 0.022,
     radius: 0.028,
   });
-  for (let i = 0; i < cushionCount; i++) {
-    const cx = -(innerW - 0.02) / 2 + backW / 2 + i * (backW + gap);
-    const pos: [number, number, number] = [cx, legH + 0.435, -depth / 2 + 0.21];
-    const rot: [number, number, number] = [-0.14, 0, 0];
-    addMesh(group, backGeo, upholstery, pos, rot);
-    addVerticalPiping(group, gt, pipingMat, backW, backH, backD, 0.028, 0.0038, pos, rot);
+  for (let i = 0; i < 2; i++) {
+    const cx = -(innerW - 0.01) / 2 + seatW / 2 + i * (seatW + 0.015);
+    const pos: [number, number, number] = [cx, deckY + 0.075, 0.045];
+    addMesh(group, seatGeo, upholstery, pos);
+    addHorizontalPiping(group, gt, pipingMat, seatW, seatH, seatD, 0.028, 0.004, pos);
+  }
+
+  // 4 matching linen throw pillows (2 per side)
+  const pillowPositions: { pos: [number, number, number]; rot: [number, number, number] }[] = [
+    { pos: [-innerW / 2 + 0.16, deckY + 0.28, -0.05], rot: [-0.22, 0.5, 0.1] },
+    { pos: [-innerW / 2 + 0.34, deckY + 0.27, 0.01], rot: [-0.22, 0.22, 0.04] },
+    { pos: [innerW / 2 - 0.16, deckY + 0.28, -0.05], rot: [-0.22, -0.5, -0.1] },
+    { pos: [innerW / 2 - 0.34, deckY + 0.27, 0.01], rot: [-0.22, -0.22, -0.04] },
+  ];
+  for (const p of pillowPositions) {
+    addPinchedThrowPillow(group, gt, upholstery, pipingMat, 0.33, 0.32, 0.11, p.pos, p.rot);
   }
 }
 
-/** 6. Chaise Longue Costanera — Continuous sinuous S-curve sculpted cushion, double piping, strapped bolster & walnut frame */
-function buildChaiseCostanera(
+/** 5. Sofá Chesterfit Estilo (200×85 cm · Brass Nailheads + Full Capitoné Seat + Undulating Camelback) */
+function buildChesterfit(
   group: THREE.Group,
   gt: GeometryTracker,
   upholstery: THREE.Material,
   pipingMat: THREE.Material,
-  accents: AccentMaterials,
-  sizeId: string
+  accents: AccentMaterials
 ) {
-  const scaleL = sizeId === '190' ? 1.1 : 1.0;
-  const width = sizeId === '190' ? 0.86 : 0.78;
-  const segs = 48;
-  const halfThick = 0.062;
+  const width = 2.0;
+  const depth = 0.85;
+  const legH = 0.095;
+  const apronH = 0.2;
+  const armW = 0.22;
+  const innerW = width - armW * 2;
+  const deckY = legH + apronH;
 
-  // Smooth S-curve centerline spine in (0, y, z) plane from front foot -> knee -> lumbar -> reclined headrest
-  const spinePoints = [
-    new THREE.Vector3(0, 0.255, 0.78 * scaleL),
-    new THREE.Vector3(0, 0.295, 0.50 * scaleL),
-    new THREE.Vector3(0, 0.33, 0.18 * scaleL),
-    new THREE.Vector3(0, 0.29, -0.18 * scaleL),
-    new THREE.Vector3(0, 0.34, -0.44 * scaleL),
-    new THREE.Vector3(0, 0.54, -0.64 * scaleL),
-    new THREE.Vector3(0, 0.735, -0.82 * scaleL),
-  ];
-  const spineCurve = new THREE.CatmullRomCurve3(spinePoints);
-
-  const topEdge: THREE.Vector2[] = [];
-  const botEdge: THREE.Vector2[] = [];
-  const topPts3D: THREE.Vector3[] = [];
-  const botPts3D: THREE.Vector3[] = [];
-
-  for (let i = 0; i <= segs; i++) {
-    const t = i / segs;
-    const p = spineCurve.getPointAt(t);
-    const tang = spineCurve.getTangentAt(t);
-    // In 2D (z, y) plane: tang = (0, ty, tz). Up-normal perpendicular to tang is (ny = tz, nz = -ty)
-    const len = Math.hypot(tang.y, tang.z) || 1;
-    const ny = tang.z / len;
-    const nz = -tang.y / len;
-
-    // Taper smoothly very slightly at front foot and top headrest tips
-    const tipTaper =
-      t < 0.06 ? 0.8 + (t / 0.06) * 0.2 : t > 0.94 ? 0.82 + ((1 - t) / 0.06) * 0.18 : 1;
-    const ht = halfThick * tipTaper;
-
-    topEdge.push(new THREE.Vector2(p.z + nz * ht, p.y + ny * ht));
-    botEdge.push(new THREE.Vector2(p.z - nz * ht, p.y - ny * ht));
-
-    topPts3D.push(new THREE.Vector3(0, p.y + ny * ht, p.z + nz * ht));
-    botPts3D.push(new THREE.Vector3(0, p.y - ny * ht, p.z - nz * ht));
+  // Walnut bun feet
+  const footGeo = createTurnedBunFoot(gt, legH);
+  for (const [fx, fz] of [
+    [-width / 2 + 0.11, depth / 2 - 0.11],
+    [width / 2 - 0.11, depth / 2 - 0.11],
+    [-width / 2 + 0.11, -depth / 2 + 0.11],
+    [width / 2 - 0.11, -depth / 2 + 0.11],
+  ] as [number, number][]) {
+    addMesh(group, footGeo, accents.walnut, [fx, 0, fz]);
   }
 
-  // Extrude continuous S-curve cushion shape along X
-  const mattressShape = new THREE.Shape();
-  mattressShape.moveTo(topEdge[0].x, topEdge[0].y);
-  for (let i = 1; i < topEdge.length; i++) {
-    mattressShape.lineTo(topEdge[i].x, topEdge[i].y);
-  }
-  for (let i = botEdge.length - 1; i >= 0; i--) {
-    mattressShape.lineTo(botEdge[i].x, botEdge[i].y);
-  }
-  mattressShape.closePath();
-
-  const extrudeDepth = width - 0.06;
-  const mattressGeo = gt.extrude(mattressShape, {
-    depth: extrudeDepth,
-    bevelEnabled: true,
-    bevelThickness: 0.028,
-    bevelSize: 0.022,
-    bevelSegments: 5,
-    curveSegments: 36,
-  });
-  // Extrude creates shape along Z with shape(x=Z, y=Y). Rotating -PI/2 around Y maps shape X -> +Z? Wait:
-  // rotateY(-PI/2): (X, Y, Z) -> (-Z, Y, X). So shape.x (= world Z) becomes +Z? Wait:
-  // (sx, sy, sz) -> rotateY(+PI/2): (sz, sy, -sx). rotateY(-PI/2): (-sz, sy, sx).
-  // YES! rotateY(-PI/2) maps shape.x -> +Z, shape.y -> +Y, extrusion sz -> -X!
-  mattressGeo.rotateY(-Math.PI / 2);
-  mattressGeo.translate(extrudeDepth / 2, 0, 0);
-  addMesh(group, mattressGeo, upholstery);
-
-  // Double French piping tracing BOTH sides of the S-curve silhouette!
-  const halfSideX = extrudeDepth / 2 + 0.008;
-  for (const side of [-1, 1]) {
-    const xPos = side * halfSideX;
-    const tCurve = new THREE.CatmullRomCurve3(
-      topPts3D.map((p) => new THREE.Vector3(xPos, p.y - 0.002, p.z))
-    );
-    const bCurve = new THREE.CatmullRomCurve3(
-      botPts3D.map((p) => new THREE.Vector3(xPos, p.y + 0.002, p.z))
-    );
-    addMesh(group, gt.tube(tCurve, 44, 0.0044, 6, false), pipingMat);
-    addMesh(group, gt.tube(bCurve, 44, 0.0044, 6, false), pipingMat);
-  }
-
-  // Cylindrical headrest bolster pillow + 2 vertical straps looping cleanly over the backrest crest
-  const bolsterR = 0.072;
-  const bolsterY = 0.655;
-  const bolsterZ = -0.655 * scaleL;
+  // Base + buttoned front apron
   addMesh(
     group,
-    gt.cylinder(bolsterR, bolsterR, width - 0.08, 24),
+    gt.roundedBox(innerW + 0.14, apronH, depth - 0.04, 3, 0.02),
     upholstery,
-    [0, bolsterY, bolsterZ],
-    [0, 0, Math.PI / 2]
+    [0, legH + apronH / 2, 0]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW + 0.06,
+    apronH - 0.02,
+    0.05,
+    9,
+    1,
+    [0, legH + apronH / 2, depth / 2 - 0.032],
+    [0, 0, 0],
+    { dimpleDepth: 0.016, puffHeight: 0.011 }
   );
 
-  // Two bolster retention straps wrapping over the headrest crest
-  for (const sx of [-0.15, 0.15]) {
-    const strapCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(sx, bolsterY - 0.06, bolsterZ + 0.055),
-      new THREE.Vector3(sx, bolsterY + 0.06, bolsterZ + 0.048),
-      new THREE.Vector3(sx, 0.785, -0.76 * scaleL),
-      new THREE.Vector3(sx, 0.785, -0.84 * scaleL),
-      new THREE.Vector3(sx, 0.65, -0.79 * scaleL),
-    ]);
-    addMesh(group, gt.tube(strapCurve, 28, 0.011, 6, false), pipingMat);
+  // Signature scrolled arms with 3D BRASS NAILHEADS tracing the entire front scroll outlines!
+  const armH = 0.47;
+  addScrolledChesterArm(
+    group,
+    gt,
+    upholstery,
+    accents.brushedBrass,
+    pipingMat,
+    -1,
+    armH,
+    depth,
+    armW,
+    {
+      posX: -innerW / 2 - 0.01,
+      baseY: legH,
+      frontTrimMode: 'nailheads',
+    }
+  );
+  addScrolledChesterArm(
+    group,
+    gt,
+    upholstery,
+    accents.brushedBrass,
+    pipingMat,
+    1,
+    armH,
+    depth,
+    armW,
+    {
+      posX: innerW / 2 + 0.01,
+      baseY: legH,
+      frontTrimMode: 'nailheads',
+    }
+  );
+
+  // Undulating camelback diamond-tufted backrest
+  const backH = 0.45;
+  addMesh(
+    group,
+    gt.roundedBox(innerW + 0.1, backH - 0.06, 0.15, 3, 0.03),
+    upholstery,
+    [0, deckY + 0.08, -depth / 2 + 0.08]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW + 0.06,
+    backH * 0.82,
+    0.1,
+    9,
+    3,
+    [0, deckY + 0.22, -depth / 2 + 0.14],
+    [-0.12, 0, 0],
+    { dimpleDepth: 0.024, puffHeight: 0.016, camelback: 0.042 }
+  );
+
+  // Fully diamond-tufted capitoné continuous bench seat!
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW + 0.02,
+    0.135,
+    depth - 0.18,
+    9,
+    2,
+    [0, deckY + 0.068, 0.045],
+    [0, 0, 0],
+    { tuftFront: true, tuftTop: true, dimpleDepth: 0.02, puffHeight: 0.014 }
+  );
+}
+
+/** 6. Sofá Alonso (200×85 cm · Exterior Arm Capitoné + 3 Tailored Piped Seat Cushions) */
+function buildSofaAlonso(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials
+) {
+  const width = 2.0;
+  const depth = 0.85;
+  const legH = 0.105;
+  const apronH = 0.18;
+  const armW = 0.21;
+  const innerW = width - armW * 2;
+  const deckY = legH + apronH;
+
+  const footGeo = createTurnedBunFoot(gt, legH);
+  for (const [fx, fz] of [
+    [-width / 2 + 0.11, depth / 2 - 0.11],
+    [width / 2 - 0.11, depth / 2 - 0.11],
+    [-width / 2 + 0.11, -depth / 2 + 0.11],
+    [width / 2 - 0.11, -depth / 2 + 0.11],
+  ] as [number, number][]) {
+    addMesh(group, footGeo, accents.walnut, [fx, 0, fz]);
   }
 
-  // Architectural sculpted solid walnut undercarriage (side rails, 4 splayed legs, rear backrest struts)
-  const railX = width / 2 - 0.045;
-  const sideRailGeo = createSweptTimberYZ(
-    gt,
-    [
-      new THREE.Vector3(0, 0.17, 0.56 * scaleL),
-      new THREE.Vector3(0, 0.215, 0.22 * scaleL),
-      new THREE.Vector3(0, 0.205, -0.22 * scaleL),
-      new THREE.Vector3(0, 0.245, -0.58 * scaleL),
-    ],
-    0.042,
-    0.048,
-    24
+  // Smooth tailored lower apron deck (no buttons on apron in Alonso photo!)
+  addMesh(
+    group,
+    gt.roundedBox(width - 0.08, apronH, depth - 0.04, 3, 0.02),
+    upholstery,
+    [0, legH + apronH / 2, 0]
   );
 
+  // Gently scrolled arms with FULL EXTERIOR CAPITONÉ on outer walls & inner backrest!
+  const armH = 0.48;
+  addScrolledChesterArm(group, gt, upholstery, pipingMat, pipingMat, -1, armH, depth, armW, {
+    posX: -innerW / 2 - 0.01,
+    baseY: legH,
+    frontTrimMode: 'piping',
+    outerTufted: true,
+  });
+  addScrolledChesterArm(group, gt, upholstery, pipingMat, pipingMat, 1, armH, depth, armW, {
+    posX: innerW / 2 + 0.01,
+    baseY: legH,
+    frontTrimMode: 'piping',
+    outerTufted: true,
+  });
+
+  // Inner backrest capitoné
+  addMesh(
+    group,
+    gt.roundedBox(innerW + 0.1, 0.44, 0.16, 3, 0.03),
+    upholstery,
+    [0, deckY + 0.13, -depth / 2 + 0.08]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW + 0.04,
+    0.36,
+    0.09,
+    8,
+    3,
+    [0, deckY + 0.22, -depth / 2 + 0.14],
+    [-0.12, 0, 0],
+    { dimpleDepth: 0.022, puffHeight: 0.015 }
+  );
+
+  // 3 crisply segmented piped seat cushions (exact match to sofa-alonso.jpg)
+  const gap = 0.012;
+  const seatW = (innerW - 0.02 - gap * 2) / 3;
+  const seatD = depth - 0.18;
+  const seatH = 0.145;
+  const seatGeo = createSculptedCushion(gt, seatW, seatH, seatD, {
+    crownY: 0.018,
+    crownZ: 0.012,
+    radius: 0.024,
+  });
+  for (let i = 0; i < 3; i++) {
+    const cx = -(innerW - 0.02) / 2 + seatW / 2 + i * (seatW + gap);
+    const pos: [number, number, number] = [cx, deckY + 0.072, 0.045];
+    addMesh(group, seatGeo, upholstery, pos);
+    addHorizontalPiping(group, gt, pipingMat, seatW, seatH, seatD, 0.024, 0.0038, pos);
+  }
+
+  // Accent pillow
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.34,
+    0.32,
+    0.11,
+    [innerW / 2 - 0.22, deckY + 0.27, -0.05],
+    [-0.24, -0.3, -0.06]
+  );
+}
+
+/** 7. Sofá Anís (200×85 cm · Tuxedo 3 Cuerpos + Exterior Arm Capitoné + Single Bench Cushion) */
+function buildSofaAnis(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials
+) {
+  const width = 2.0;
+  const depth = 0.85;
+  const legH = 0.115;
+  const deckH = 0.18;
+  const armW = 0.18;
+  const bodyH = 0.58; // Equal-height Tuxedo silhouette!
+  const innerW = width - armW * 2;
+  const deckY = legH + deckH;
+
+  // Tapered espresso legs
+  const legGeo = gt.cylinder(0.026, 0.016, legH, 16);
+  for (const [lx, lz] of [
+    [-width / 2 + 0.1, depth / 2 - 0.1],
+    [width / 2 - 0.1, depth / 2 - 0.1],
+    [-width / 2 + 0.1, -depth / 2 + 0.1],
+    [width / 2 - 0.1, -depth / 2 + 0.1],
+  ] as [number, number][]) {
+    addMesh(group, legGeo, accents.espressoWood, [lx, legH / 2, lz]);
+  }
+
+  // Smooth tailored lower base deck
+  addMesh(
+    group,
+    gt.roundedBox(width - 0.02, deckH, depth - 0.02, 3, 0.02),
+    upholstery,
+    [0, legH + deckH / 2, 0]
+  );
+
+  // Squared high Tuxedo arms with interior & exterior diamond capitoné
+  const armGeo = gt.roundedBox(armW, bodyH, depth, 3, 0.024);
+  for (const side of [-1, 1] as const) {
+    const ax = side * (width / 2 - armW / 2);
+    addMesh(group, armGeo, upholstery, [ax, legH + bodyH / 2, 0]);
+
+    // Exterior capitoné grid on outside wall
+    const extPad = new THREE.Group();
+    extPad.position.set(side * (width / 2 - 0.018), legH + bodyH * 0.56, 0);
+    extPad.rotation.set(0, side * Math.PI * 0.5, 0);
+    addTuftedPanel(
+      extPad,
+      gt,
+      upholstery,
+      pipingMat,
+      depth - 0.12,
+      bodyH * 0.72,
+      0.04,
+      4,
+      3,
+      [0, 0, 0],
+      [0, 0, 0],
+      { dimpleDepth: 0.016, puffHeight: 0.012 }
+    );
+    group.add(extPad);
+
+    // Interior capitoné grid inside arm
+    const intPad = new THREE.Group();
+    intPad.position.set(side * (innerW / 2 + 0.018), deckY + (bodyH - deckH) * 0.55, 0.03);
+    intPad.rotation.set(0, -side * Math.PI * 0.5, 0);
+    addTuftedPanel(
+      intPad,
+      gt,
+      upholstery,
+      pipingMat,
+      depth - 0.18,
+      bodyH - deckH - 0.06,
+      0.04,
+      3,
+      2,
+      [0, 0, 0],
+      [0, 0, 0],
+      { dimpleDepth: 0.014, puffHeight: 0.01 }
+    );
+    group.add(intPad);
+  }
+
+  // Equal-height Tuxedo backrest + deep diamond capitoné
+  addMesh(
+    group,
+    gt.roundedBox(innerW + 0.06, bodyH, 0.17, 3, 0.024),
+    upholstery,
+    [0, legH + bodyH / 2, -depth / 2 + 0.085]
+  );
+  addTuftedPanel(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    innerW - 0.01,
+    bodyH - deckH - 0.04,
+    0.08,
+    8,
+    3,
+    [0, deckY + (bodyH - deckH) / 2, -depth / 2 + 0.16],
+    [-0.08, 0, 0],
+    { dimpleDepth: 0.02, puffHeight: 0.014 }
+  );
+
+  // Single continuous thick smooth bench seat cushion
+  const seatH = 0.145;
+  const seatD = depth - 0.16;
+  const seatPos: [number, number, number] = [0, deckY + seatH / 2, 0.055];
+  addMesh(
+    group,
+    createSculptedCushion(gt, innerW - 0.015, seatH, seatD, {
+      crownY: 0.016,
+      crownZ: 0.01,
+      radius: 0.024,
+    }),
+    upholstery,
+    seatPos
+  );
+  addHorizontalPiping(
+    group,
+    gt,
+    pipingMat,
+    innerW - 0.015,
+    seatH,
+    seatD,
+    0.024,
+    0.004,
+    seatPos
+  );
+
+  // 2 matching throw pillows
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.34,
+    0.33,
+    0.11,
+    [-0.18, deckY + 0.28, -0.05],
+    [-0.2, 0.3, 0.08]
+  );
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.34,
+    0.33,
+    0.11,
+    [0.24, deckY + 0.28, -0.04],
+    [-0.22, -0.22, -0.06]
+  );
+}
+
+/** 8. Sofá Adonay (200×85 cm · Bulbous Wraparound Bouclé Arms + Glossy Mahogany Corner Fins) */
+function buildSofaAdonay(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials
+) {
+  const width = 2.0;
+  const depth = 0.85;
+  const armW = 0.27;
+  const armH = 0.64;
+  const innerW = width - armW * 2;
+  const baseH = 0.22;
+
+  // Hidden low glides
+  addMesh(
+    group,
+    gt.roundedBox(width - 0.14, 0.022, depth - 0.12, 2, 0.008),
+    accents.darkPlinth,
+    [0, 0.011, 0]
+  );
+
+  // Grounded plush base deck
+  addMesh(
+    group,
+    gt.roundedBox(innerW + 0.12, baseH, depth - 0.03, 4, 0.035),
+    upholstery,
+    [0, 0.02 + baseH / 2, 0]
+  );
+
+  // Bulbous softly-rounded barrel arms wrapping down to the floor + curved mahogany corner fins!
+  const armGeo = createSculptedCushion(gt, armW, armH, depth, {
+    crownY: 0.028,
+    crownZ: 0.022,
+    radius: 0.11,
+  });
+
+  // Sculpted curved vertical corner mahogany wood fin shape (hugging lower outer corner of arm)
+  const finShape = new THREE.Shape();
+  finShape.moveTo(0, 0);
+  finShape.lineTo(0.068, 0);
+  finShape.lineTo(0.068, 0.055);
+  finShape.quadraticCurveTo(0.045, 0.28, 0.02, 0.34);
+  finShape.quadraticCurveTo(0.0, 0.34, 0, 0.22);
+  finShape.closePath();
+
+  const finGeo = gt.extrude(finShape, {
+    depth: 0.05,
+    bevelEnabled: true,
+    bevelThickness: 0.012,
+    bevelSize: 0.01,
+    bevelSegments: 3,
+  });
+  finGeo.translate(-0.02, 0, -0.025);
+
+  for (const side of [-1, 1] as const) {
+    const ax = side * (width / 2 - armW / 2);
+    addMesh(group, armGeo, upholstery, [ax, 0.02 + armH / 2, 0]);
+
+    // Front and rear mahogany decorative corner wood fins
+    for (const zSide of [-1, 1] as const) {
+      const fin = addMesh(
+        group,
+        finGeo,
+        accents.mahogany,
+        [side * (width / 2 - 0.055), 0.012, zSide * (depth / 2 - 0.07)],
+        [0, side === 1 ? Math.PI : 0, 0]
+      );
+      void fin;
+    }
+  }
+
+  // Smooth rounded low backrest
+  addMesh(
+    group,
+    createSculptedCushion(gt, innerW + 0.08, 0.56, 0.2, {
+      crownY: 0.022,
+      crownZ: 0.02,
+      radius: 0.075,
+    }),
+    upholstery,
+    [0, 0.02 + 0.32, -depth / 2 + 0.11]
+  );
+
+  // Wide thick continuous plump seat cushion overhanging smoothly
+  const seatH = 0.175;
+  addMesh(
+    group,
+    createSculptedCushion(gt, innerW + 0.01, seatH, depth - 0.15, {
+      crownY: 0.026,
+      crownZ: 0.024,
+      radius: 0.062,
+    }),
+    upholstery,
+    [0, 0.02 + baseH + seatH / 2 - 0.02, 0.05]
+  );
+
+  // Throw pillows: 1 matching bouclé + 1 warm mustard-yellow accent pillow (#D9A726)
+  const mustardMat = createUpholsteryMaterial('#D9A726', 'Bouclé Europeo');
+  addPinchedThrowPillow(
+    group,
+    gt,
+    upholstery,
+    pipingMat,
+    0.35,
+    0.34,
+    0.12,
+    [-innerW / 2 + 0.18, 0.02 + baseH + seatH + 0.13, -0.1],
+    [-0.18, 0.35, 0.06]
+  );
+  addPinchedThrowPillow(
+    group,
+    gt,
+    mustardMat,
+    pipingMat,
+    0.34,
+    0.33,
+    0.12,
+    [-innerW / 2 + 0.38, 0.02 + baseH + seatH + 0.12, -0.02],
+    [-0.15, 0.16, -0.05]
+  );
+
+  group.userData.extraMaterials = [mustardMat];
+}
+
+/** 9. Sofá Inglaterra (200×85 cm · Modern Vertical Channel-Tufted Continuous Ribs + Walnut Block Feet) */
+function buildSofaInglaterra(
+  group: THREE.Group,
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  accents: AccentMaterials
+) {
+  const width = 2.0;
+  const depth = 0.85;
+  const footH = 0.052;
+  const armW = 0.22;
+  const armH = 0.63;
+  const innerW = width - armW * 2;
+
+  // Low dark walnut rectangular corner block feet
+  const footGeo = gt.roundedBox(0.12, footH, 0.08, 2, 0.01);
+  for (const [fx, fz] of [
+    [-width / 2 + 0.09, depth / 2 - 0.09],
+    [width / 2 - 0.09, depth / 2 - 0.09],
+    [-width / 2 + 0.09, -depth / 2 + 0.09],
+    [width / 2 - 0.09, -depth / 2 + 0.09],
+  ] as [number, number][]) {
+    addMesh(group, footGeo, accents.walnut, [fx, footH / 2, fz]);
+  }
+
+  // Thick softly-rounded vertical arms flush with back height
+  const armGeo = createSculptedCushion(gt, armW, armH, depth, {
+    crownY: 0.022,
+    crownZ: 0.018,
+    radius: 0.08,
+  });
+  addMesh(group, armGeo, upholstery, [-width / 2 + armW / 2, footH + armH / 2, 0]);
+  addMesh(group, armGeo, upholstery, [width / 2 - armW / 2, footH + armH / 2, 0]);
+
+  // Clean structural rear frame + base core
+  addMesh(
+    group,
+    gt.roundedBox(innerW + 0.08, armH - 0.03, 0.16, 3, 0.03),
+    upholstery,
+    [0, footH + (armH - 0.03) / 2, -depth / 2 + 0.08]
+  );
+  addMesh(
+    group,
+    gt.roundedBox(innerW + 0.08, 0.26, depth - 0.08, 3, 0.03),
+    upholstery,
+    [0, footH + 0.13, 0.02]
+  );
+
+  // 8 continuous plump vertical channel-tufted ribs (backrest -> seat -> front waterfall skirt)
+  const ribCount = 8;
+  const ribW = (innerW - 0.01) / ribCount;
+  const backRibGeo = createSculptedCushion(gt, ribW - 0.008, 0.39, 0.14, {
+    crownY: 0.008,
+    crownZ: 0.024,
+    radius: 0.032,
+  });
+  const seatRibGeo = createSculptedCushion(gt, ribW - 0.008, 0.32, depth - 0.14, {
+    crownY: 0.02,
+    crownZ: 0.026,
+    radius: 0.038,
+  });
+
+  for (let i = 0; i < ribCount; i++) {
+    const rx = -(innerW - 0.01) / 2 + ribW / 2 + i * ribW;
+    // Upright backrest rib
+    addMesh(group, backRibGeo, upholstery, [rx, footH + 0.44, -depth / 2 + 0.2], [-0.1, 0, 0]);
+    // Deep seat + front skirt rib flush down to base
+    addMesh(group, seatRibGeo, upholstery, [rx, footH + 0.175, 0.06]);
+  }
+
+  // 2 textured cream pillows on left side matching sofa-inglaterra.jpg
+  const creamPillowMat = createUpholsteryMaterial('#E3DACB', 'Bouclé Europeo');
+  addPinchedThrowPillow(
+    group,
+    gt,
+    creamPillowMat,
+    pipingMat,
+    0.34,
+    0.33,
+    0.11,
+    [-innerW / 2 + 0.19, footH + 0.46, -0.1],
+    [-0.18, 0.28, 0.06]
+  );
+  addPinchedThrowPillow(
+    group,
+    gt,
+    creamPillowMat,
+    pipingMat,
+    0.34,
+    0.33,
+    0.11,
+    [-innerW / 2 + 0.43, footH + 0.45, -0.14],
+    [-0.16, 0.08, -0.04]
+  );
+
+  group.userData.extraMaterials = [creamPillowMat];
+}
+
+/**
+ * Detailed capitoné velvet dining chair (with scrolled top back + turned wood legs + optional armrests w/ studs).
+ */
+function buildGaviotaDiningChair(
+  gt: GeometryTracker,
+  upholstery: THREE.Material,
+  pipingMat: THREE.Material,
+  woodMat: THREE.Material,
+  brassMat: THREE.Material,
+  isArmchair: boolean
+): THREE.Group {
+  const chair = new THREE.Group();
+  const seatH = 0.45;
+  const seatW = isArmchair ? 0.52 : 0.47;
+  const seatD = 0.46;
+
+  // Tapered wooden legs (straight front legs, gracefully swept back legs)
   const frontLegGeo = createSweptTimberYZ(
     gt,
-    [
-      new THREE.Vector3(0, 0.0, 0.63 * scaleL),
-      new THREE.Vector3(0, 0.185, 0.54 * scaleL),
-    ],
-    0.04,
-    0.044,
-    10
-  );
-
-  const rearLegGeo = createSweptTimberYZ(
-    gt,
-    [
-      new THREE.Vector3(0, 0.0, -0.68 * scaleL),
-      new THREE.Vector3(0, 0.24, -0.57 * scaleL),
-    ],
-    0.04,
-    0.044,
-    10
-  );
-
-  // Diagonal rear walnut backrest support strut rising from rear leg junction to backrest underside
-  const rearStrutGeo = createSweptTimberYZ(
-    gt,
-    [
-      new THREE.Vector3(0, 0.21, -0.56 * scaleL),
-      new THREE.Vector3(0, 0.36, -0.595 * scaleL),
-      new THREE.Vector3(0, 0.495, -0.665 * scaleL),
-    ],
+    [new THREE.Vector3(0, 0, seatD / 2 - 0.04), new THREE.Vector3(0, seatH - 0.05, seatD / 2 - 0.045)],
     0.036,
-    0.04,
+    0.036,
+    8
+  );
+  const backLegGeo = createSweptTimberYZ(
+    gt,
+    [
+      new THREE.Vector3(0, 0, -seatD / 2 - 0.025),
+      new THREE.Vector3(0, seatH * 0.55, -seatD / 2 + 0.025),
+      new THREE.Vector3(0, seatH, -seatD / 2 + 0.04),
+    ],
+    0.038,
+    0.038,
     12
   );
 
   for (const side of [-1, 1]) {
-    const x = side * railX;
-    addMesh(group, sideRailGeo, accents.walnut, [x, 0, 0]);
-    addMesh(group, frontLegGeo, accents.walnut, [x, 0, 0]);
-    addMesh(group, rearLegGeo, accents.walnut, [x, 0, 0]);
-    addMesh(group, rearStrutGeo, accents.walnut, [x, 0, 0]);
+    addMesh(chair, frontLegGeo, woodMat, [side * (seatW / 2 - 0.035), 0, 0]);
+    addMesh(chair, backLegGeo, woodMat, [side * (seatW / 2 - 0.035), 0, 0]);
   }
 
-  // Front & rear walnut cross stretchers
-  const crossGeo = gt.roundedBox(railX * 2, 0.036, 0.04, 2, 0.008);
-  addMesh(group, crossGeo, accents.walnut, [0, 0.175, 0.54 * scaleL]);
-  addMesh(group, crossGeo, accents.walnut, [0, 0.225, -0.57 * scaleL]);
+  // Seat apron & upholstered seat cushion
+  addMesh(
+    chair,
+    gt.roundedBox(seatW, 0.095, seatD, 3, 0.022),
+    upholstery,
+    [0, seatH - 0.015, 0]
+  );
+  addHorizontalPiping(chair, gt, pipingMat, seatW, 0.095, seatD, 0.022, 0.0032, [
+    0,
+    seatH - 0.015,
+    0,
+  ]);
+
+  // High rolled-top capitoné backrest
+  const backH = 0.52;
+  addMesh(
+    chair,
+    gt.roundedBox(seatW - 0.02, backH, 0.08, 3, 0.024),
+    upholstery,
+    [0, seatH + backH / 2 - 0.02, -seatD / 2 + 0.045],
+    [-0.1, 0, 0]
+  );
+  addMesh(
+    chair,
+    gt.cylinder(0.046, 0.046, seatW - 0.02, 12),
+    upholstery,
+    [0, seatH + backH - 0.03, -seatD / 2 + 0.01],
+    [0, 0, Math.PI / 2]
+  );
+  addTuftedPanel(
+    chair,
+    gt,
+    upholstery,
+    pipingMat,
+    seatW - 0.05,
+    backH - 0.08,
+    0.05,
+    3,
+    3,
+    [0, seatH + backH / 2 - 0.02, -seatD / 2 + 0.075],
+    [-0.1, 0, 0],
+    { dimpleDepth: 0.014, puffHeight: 0.01 }
+  );
+
+  // Sloped upholstered armrests + bronze stud row for the 2 head armchairs
+  if (isArmchair) {
+    const armGeo = gt.roundedBox(0.055, 0.16, seatD - 0.08, 3, 0.02);
+    const studGeo = gt.sphere(0.0048, 6, 5);
+    for (const side of [-1, 1]) {
+      const ax = side * (seatW / 2 - 0.025);
+      addMesh(chair, armGeo, upholstery, [ax, seatH + 0.11, -0.02], [-0.14, 0, 0]);
+      for (let s = 0; s < 5; s++) {
+        addMesh(chair, studGeo, brassMat, [
+          ax + side * 0.026,
+          seatH + 0.06 + s * 0.026,
+          seatD / 2 - 0.05,
+        ]);
+      }
+    }
+  }
+
+  return chair;
 }
 
-/** 7. Seccional Andes Modular U — Low grounded modular curved-corner sectional matching hero-sofa.jpg */
-function buildAndesU(
+/** 10. Comedor Gaviota (200×100 cm Pino/Castaño Double-X Pedestal Table + 8 Capitoné Chairs) */
+function buildComedorGaviota(
   group: THREE.Group,
   gt: GeometryTracker,
   upholstery: THREE.Material,
@@ -1414,225 +2007,91 @@ function buildAndesU(
   accents: AccentMaterials,
   sizeId: string
 ) {
-  const isXL = sizeId === 'u360';
-  const plinthH = 0.028;
-  const seatBaseH = 0.37; // Low grounded lounge seat height
-  const backH = 0.72;
-  const armW = 0.22;
-  const modD = isXL ? 1.02 : 0.96;
-  const cornerInnerR = 0.14;
-  const cornerOuterR = cornerInnerR + modD; // ~1.10m
+  const tableWood = sizeId === 'castano' ? accents.castano : accents.pine;
+  const tableL = 2.0;
+  const tableW = 1.0;
+  const tableH = 0.77;
+  const topThick = 0.048;
 
-  // Pivot for curved corner wedge sits at left-back inner corner
-  const cornerX = isXL ? -0.62 : -0.54;
-  const cornerZ = -0.32;
-
-  // Subtle recessed dark antislip glides hidden strictly underneath modules
+  // Solid rectangular tabletop (200 × 100 cm)
   addMesh(
     group,
-    gt.roundedBox(1.85, plinthH, 0.72, 2, 0.008),
-    accents.darkPlinth,
-    [cornerX + 0.62, plinthH / 2, cornerZ - cornerOuterR + modD / 2]
+    gt.roundedBox(tableL, topThick, tableW, 3, 0.014),
+    tableWood,
+    [0, tableH - topThick / 2, 0]
   );
+  // Subtle underside apron frame
   addMesh(
     group,
-    gt.roundedBox(0.72, plinthH, 0.85, 2, 0.008),
-    accents.darkPlinth,
-    [cornerX - cornerOuterR + modD / 2, plinthH / 2, cornerZ + 0.25]
+    gt.roundedBox(tableL - 0.14, 0.04, tableW - 0.14, 2, 0.008),
+    tableWood,
+    [0, tableH - topThick - 0.02, 0]
   );
 
-  // 1. Curved Radial 90° Corner Wedge Module (left wing <-> main right run)
-  // Angle in XZ: shape.rotateX(-PI/2) maps +X -> +X and +Y -> -Z.
-  // So shape angle PI/2 = -Z (back), angle PI = -X (left)!
-  const wedgeSeat = createArcWedgeXZ(
+  // Two floor runner stretchers & sculptural crisscrossed double-X pedestal legs!
+  addMesh(group, gt.roundedBox(0.11, 0.055, 0.76, 2, 0.01), tableWood, [-0.52, 0.028, 0]);
+  addMesh(group, gt.roundedBox(0.11, 0.055, 0.76, 2, 0.01), tableWood, [0.52, 0.028, 0]);
+  addMesh(group, gt.roundedBox(1.1, 0.055, 0.11, 2, 0.01), tableWood, [0, 0.028, 0]);
+
+  const xLegA = createSweptTimberYZ(
     gt,
-    cornerInnerR,
-    cornerOuterR - 0.04,
-    seatBaseH - plinthH,
-    Math.PI * 0.5,
-    Math.PI,
-    0.03,
-    0.03
+    [new THREE.Vector3(0, 0.04, -0.32), new THREE.Vector3(0, tableH - topThick - 0.01, 0.32)],
+    0.095,
+    0.075,
+    8
   );
-  addMesh(group, wedgeSeat, upholstery, [cornerX, plinthH, cornerZ]);
-
-  const wedgeBack = createArcWedgeXZ(
+  const xLegB = createSweptTimberYZ(
     gt,
-    cornerOuterR - 0.27,
-    cornerOuterR,
-    backH - plinthH,
-    Math.PI * 0.5,
-    Math.PI,
-    0.03,
-    0.03
+    [new THREE.Vector3(0, 0.04, 0.32), new THREE.Vector3(0, tableH - topThick - 0.01, -0.32)],
+    0.095,
+    0.075,
+    8
   );
-  addMesh(group, wedgeBack, upholstery, [cornerX, plinthH, cornerZ]);
+  for (const px of [-0.52, 0.52]) {
+    addMesh(group, xLegA, tableWood, [px, 0, 0]);
+    addMesh(group, xLegB, tableWood, [px, 0, 0]);
+  }
+  // Upper central diagonal X-bridge connecting the two X frames longitudinally
+  const bridgeA = gt.roundedBox(1.04, 0.065, 0.08, 2, 0.01);
+  addMesh(group, bridgeA, tableWood, [0, 0.38, 0], [0, 0, 0.58]);
+  addMesh(group, bridgeA, tableWood, [0, 0.38, 0], [0, 0, -0.58]);
 
-  // 2. Left Deep Lounge Wing (extending forward from the curved corner to left front arm)
-  const leftWingLen = isXL ? 0.95 : 0.82;
-  const leftSeatW = modD - 0.24;
-  const leftWingCenterZ = cornerZ + leftWingLen / 2 + 0.01;
-  const leftWingX = cornerX - cornerOuterR + modD / 2;
+  // 6 side chairs (3 along front +Z, 3 along back -Z)
+  for (const zSide of [-1, 1]) {
+    for (const cx of [-0.62, 0, 0.62]) {
+      const chair = buildGaviotaDiningChair(
+        gt,
+        upholstery,
+        pipingMat,
+        tableWood,
+        accents.brushedBrass,
+        false
+      );
+      chair.position.set(cx, 0, zSide * 0.62);
+      chair.rotation.y = zSide === 1 ? Math.PI : 0;
+      group.add(chair);
+    }
+  }
 
-  // Left modular seat cushion + left thick outer backrest/arm wrap
-  addMesh(
-    group,
-    createSculptedCushion(gt, leftSeatW, seatBaseH - plinthH, leftWingLen, {
-      crownY: 0.022,
-      crownZ: 0.012,
-      radius: 0.04,
-    }),
-    upholstery,
-    [cornerX - cornerInnerR - leftSeatW / 2, plinthH + (seatBaseH - plinthH) / 2, leftWingCenterZ]
-  );
-  addMesh(
-    group,
-    gt.roundedBox(armW + 0.03, backH - plinthH, leftWingLen, 4, 0.036),
-    upholstery,
-    [cornerX - cornerOuterR + (armW + 0.03) / 2, plinthH + (backH - plinthH) / 2, leftWingCenterZ]
-  );
-  // Thick low rounded front left block arm (matching hero-sofa left foreground!)
-  addMesh(
-    group,
-    gt.roundedBox(armW + 0.02, 0.48, leftWingLen + 0.14, 4, 0.045),
-    upholstery,
-    [
-      leftWingX - modD / 2 + (armW + 0.02) / 2 - 0.03,
-      plinthH + 0.24,
-      leftWingCenterZ + 0.06,
-    ]
-  );
-
-  // 3. Right Main Modular Lounge Units (2 wide plush seats + right return arm or U-return if XL)
-  const modW = isXL ? 1.02 : 0.94;
-  const rightCount = 2;
-  for (let i = 0; i < rightCount; i++) {
-    const mx = cornerX + modW / 2 + i * (modW + 0.014);
-    const baseZ = cornerZ - cornerOuterR + modD / 2;
-
-    // Full-depth low grounded seat block
-    const modSeatGeo = createSculptedCushion(gt, modW, seatBaseH - plinthH, modD - 0.24, {
-      crownY: 0.024,
-      crownZ: 0.016,
-      creaseAmp: 0.005,
-      radius: 0.042,
-    });
-    const seatPos: [number, number, number] = [
-      mx,
-      plinthH + (seatBaseH - plinthH) / 2,
-      baseZ + 0.13,
-    ];
-    addMesh(group, modSeatGeo, upholstery, seatPos);
-    addHorizontalPiping(
-      group,
+  // 2 head armchairs at ends (+X and -X)
+  for (const xSide of [-1, 1]) {
+    const armchair = buildGaviotaDiningChair(
       gt,
+      upholstery,
       pipingMat,
-      modW,
-      seatBaseH - plinthH,
-      modD - 0.24,
-      0.042,
-      0.0036,
-      seatPos
+      tableWood,
+      accents.brushedBrass,
+      true
     );
-
-    // Matching modular backrest block
-    const backPos: [number, number, number] = [
-      mx,
-      plinthH + (backH - plinthH) / 2,
-      cornerZ - cornerOuterR + 0.135,
-    ];
-    addMesh(
-      group,
-      createSculptedCushion(gt, modW, backH - plinthH, 0.26, {
-        crownY: 0.014,
-        crownZ: 0.022,
-        radius: 0.04,
-      }),
-      upholstery,
-      backPos
-    );
+    armchair.position.set(xSide * 1.15, 0, 0);
+    armchair.rotation.y = xSide === 1 ? -Math.PI / 2 : Math.PI / 2;
+    group.add(armchair);
   }
-
-  const rightEdgeX = cornerX + rightCount * (modW + 0.014);
-
-  if (isXL) {
-    // Extra forward lounge return on the right for U-shape XL option
-    const rightChaiseLen = 1.65;
-    addMesh(
-      group,
-      createSculptedCushion(gt, 0.92, seatBaseH - plinthH, rightChaiseLen, {
-        crownY: 0.024,
-        crownZ: 0.016,
-        radius: 0.042,
-      }),
-      upholstery,
-      [
-        rightEdgeX + 0.46,
-        plinthH + (seatBaseH - plinthH) / 2,
-        cornerZ - cornerOuterR + rightChaiseLen / 2,
-      ]
-    );
-    addMesh(
-      group,
-      gt.roundedBox(armW + 0.02, 0.48, rightChaiseLen - 0.12, 4, 0.045),
-      upholstery,
-      [
-        rightEdgeX + 0.92 + armW / 2 - 0.02,
-        plinthH + 0.24,
-        cornerZ - cornerOuterR + rightChaiseLen / 2 - 0.05,
-      ]
-    );
-  } else {
-    // Clean low thick rounded right block arm (matching hero-sofa.jpg)
-    addMesh(
-      group,
-      gt.roundedBox(armW + 0.02, 0.48, modD, 4, 0.045),
-      upholstery,
-      [rightEdgeX + armW / 2 - 0.01, plinthH + 0.24, cornerZ - cornerOuterR + modD / 2]
-    );
-  }
-
-  // 4. Three relaxed Belgian linen throw pillows matching hero-sofa.jpg
-  const accentPillowMat = createUpholsteryMaterial('#CDC2B0', 'Lino Belga');
-  addPinchedThrowPillow(
-    group,
-    gt,
-    accentPillowMat,
-    pipingMat,
-    0.4,
-    0.37,
-    0.135,
-    [cornerX - cornerOuterR + 0.34, plinthH + 0.46, leftWingCenterZ - 0.12],
-    [-0.18, 0.95, 0.1]
-  );
-  addPinchedThrowPillow(
-    group,
-    gt,
-    accentPillowMat,
-    pipingMat,
-    0.4,
-    0.37,
-    0.135,
-    [cornerX - 0.26, plinthH + 0.47, cornerZ - cornerOuterR + 0.46],
-    [-0.22, 0.45, -0.06]
-  );
-  addPinchedThrowPillow(
-    group,
-    gt,
-    accentPillowMat,
-    pipingMat,
-    0.4,
-    0.37,
-    0.135,
-    [rightEdgeX - 0.28, plinthH + 0.47, cornerZ - cornerOuterR + 0.36],
-    [-0.22, -0.45, 0.08]
-  );
-
-  group.userData.extraMaterials = [accentPillowMat];
 }
 
 export function buildSofaModel({
   productId,
+  colorId,
   colorHex,
   fabric,
   sizeId,
@@ -1644,33 +2103,42 @@ export function buildSofaModel({
   const accents = createAccentMaterials();
 
   switch (productId) {
-    case 'sofa-vitacura-esmeralda':
-      buildVitacura(group, gt, upholstery, pipingMat, accents, sizeId);
+    case 'chester-premium':
+      buildChesterPremium(group, gt, upholstery, pipingMat, accents, sizeId);
       break;
-    case 'seccional-cordillera-arena':
-      buildCordillera(group, gt, upholstery, pipingMat, accents, sizeId);
+    case 'chester-colores':
+      buildChesterColores(group, gt, upholstery, pipingMat, accents, colorId);
       break;
-    case 'poltrona-providencia-cuero':
-      buildProvidencia(group, gt, upholstery, pipingMat, accents, sizeId);
+    case 'chester-seccional':
+      buildChesterSeccional(group, gt, upholstery, pipingMat, accents, sizeId);
       break;
-    case 'poltrona-las-condes-boucle':
-      buildLasCondes(group, gt, upholstery, pipingMat, accents, sizeId);
+    case 'chester-tradicional':
+      buildChesterTradicional(group, gt, upholstery, pipingMat, accents);
       break;
-    case 'sofa-lo-barnechea-grafito':
-      buildLoBarnechea(group, gt, upholstery, pipingMat, accents, sizeId);
+    case 'chesterfit-estilo':
+      buildChesterfit(group, gt, upholstery, pipingMat, accents);
       break;
-    case 'chaise-costanera-terracota':
-      buildChaiseCostanera(group, gt, upholstery, pipingMat, accents, sizeId);
+    case 'sofa-alonso':
+      buildSofaAlonso(group, gt, upholstery, pipingMat, accents);
       break;
-    case 'seccional-andes-modular':
-      buildAndesU(group, gt, upholstery, pipingMat, accents, sizeId);
+    case 'sofa-anis':
+      buildSofaAnis(group, gt, upholstery, pipingMat, accents);
+      break;
+    case 'sofa-adonay':
+      buildSofaAdonay(group, gt, upholstery, pipingMat, accents);
+      break;
+    case 'sofa-inglaterra':
+      buildSofaInglaterra(group, gt, upholstery, pipingMat, accents);
+      break;
+    case 'comedor-gaviota':
+      buildComedorGaviota(group, gt, upholstery, pipingMat, accents, sizeId);
       break;
     default:
-      buildVitacura(group, gt, upholstery, pipingMat, accents, sizeId);
+      buildChesterPremium(group, gt, upholstery, pipingMat, accents, sizeId);
       break;
   }
 
-  // Center horizontally and ground on y = 0
+  // Center horizontally and ground cleanly on y = 0
   const initialBounds = new THREE.Box3().setFromObject(group);
   const center = new THREE.Vector3();
   initialBounds.getCenter(center);

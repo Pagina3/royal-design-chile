@@ -36,7 +36,7 @@ interface CartContextValue {
   subtotal: number;
 }
 
-const STORAGE_KEY = 'rdc_cart_v1';
+const STORAGE_KEY = 'mv_cart_v2';
 const CartContext = createContext<CartContextValue | null>(null);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -86,7 +86,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
           productId: product.id,
           sku: product.sku,
           name: product.name,
-          image: product.image,
+          image: color.image || product.image,
           colorId: color.id,
           colorName: color.name,
           fabric: color.fabric,

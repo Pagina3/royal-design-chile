@@ -17,6 +17,7 @@ import { buildSofaModel, BuiltSofaModel } from '../three/buildSofaModel';
 export interface SofaViewer3DProps {
   productId: string;
   productName: string;
+  colorId?: string;
   colorHex: string;
   colorName: string;
   fabric: string;
@@ -37,6 +38,7 @@ const PRESET_LIST: { id: CameraPresetId; label: string }[] = [
 export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
   productId,
   productName,
+  colorId,
   colorHex,
   colorName,
   fabric,
@@ -288,6 +290,7 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
 
     const built = buildSofaModel({
       productId,
+      colorId,
       colorHex,
       fabric,
       sizeId,
@@ -314,7 +317,7 @@ export const SofaViewer3D: React.FC<SofaViewer3DProps> = ({
       setActivePreset('studio');
       prevProductRef.current = productId;
     }
-  }, [productId, colorHex, fabric, sizeId]);
+  }, [productId, colorId, colorHex, fabric, sizeId]);
 
   const handleSelectPreset = (preset: CameraPresetId) => {
     const state = sceneRefs.current;

@@ -53,6 +53,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
     product.colors.find((c) => c.id === selectedColorId) || product.colors[0];
   const activeSize =
     product.sizes.find((s) => s.id === selectedSizeId) || product.sizes[0];
+  const activeImage = activeColor.image || product.image;
   const unitPrice = product.basePrice + activeSize.priceDelta;
 
   const waUrl = buildWhatsAppUrl(
@@ -72,7 +73,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
 
     if (sourceRect) {
       flyToCart({
-        imageSrc: product.image,
+        imageSrc: activeImage,
         sourceRect,
         targetEl: bagRef.current,
         onArrive: () => onFlyArrive(`${product.name} agregado a tu bolsa`),
@@ -94,7 +95,8 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
         <div className="drawer-inner">
           <div className="drawer-head">
             <p className="drawer-kicker">
-              0{Math.max(1, productIndex + 1)} / 0{PRODUCTS.length} · {product.category}
+              {String(Math.max(1, productIndex + 1)).padStart(2, '0')} /{' '}
+              {String(PRODUCTS.length).padStart(2, '0')} · {product.category}
             </p>
             <button
               type="button"
@@ -133,8 +135,8 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
             {viewMode === 'photo' ? (
               <img
                 className="drawer-product"
-                src={product.image}
-                alt={product.name}
+                src={activeImage}
+                alt={`${product.name} — ${activeColor.name}`}
               />
             ) : (
               <Suspense
@@ -148,6 +150,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
                 <SofaViewer3D
                   productId={product.id}
                   productName={product.name}
+                  colorId={activeColor.id}
                   colorHex={activeColor.hex}
                   colorName={activeColor.name}
                   fabric={activeColor.fabric}
