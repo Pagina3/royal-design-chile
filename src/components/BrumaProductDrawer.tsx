@@ -1,7 +1,8 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { Camera, MessageCircle, Rotate3d } from 'lucide-react';
+import { Camera, CreditCard, MessageCircle, Rotate3d } from 'lucide-react';
 import { PRODUCTS, SofaProduct } from '../data/products';
 import { buildWhatsAppUrl, formatCLP } from '../config/store';
+import { getMercadoPagoDirectLink } from '../config/mercadoPagoLinks';
 import { useCart } from '../context/CartContext';
 import { flyToCart } from '../utils/flyToCart';
 
@@ -55,6 +56,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
     product.sizes.find((s) => s.id === selectedSizeId) || product.sizes[0];
   const activeImage = activeColor.image || product.image;
   const unitPrice = product.basePrice + activeSize.priceDelta;
+  const mpDirectLink = getMercadoPagoDirectLink(product.id, activeSize.id);
 
   const waUrl = buildWhatsAppUrl(
     `Hola *Maestri Vodnizza*, me interesa el modelo *${product.name}* (SKU ${product.sku}) en tapiz *${activeColor.name} (${activeColor.fabric})*, pero necesito cotizarlo *a la medida*.`
@@ -231,6 +233,18 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
           >
             AGREGAR · {formatCLP(unitPrice)}
           </button>
+
+          {mpDirectLink && (
+            <a
+              href={mpDirectLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-mp-direct"
+            >
+              <CreditCard size={15} />
+              PAGAR DIRECTO CON MERCADO PAGO · {formatCLP(unitPrice)}
+            </a>
+          )}
 
           <a
             href={waUrl}

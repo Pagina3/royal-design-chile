@@ -26,7 +26,9 @@ import {
   createPaymentSession,
   fetchOrderById,
   GatewayId,
+  verifyMercadoPagoReturn,
 } from '../services/paymentService';
+import { getMercadoPagoCheckoutLink } from '../config/mercadoPagoLinks';
 
 type CheckoutStep = 'form' | 'gateway_sim' | 'receipt';
 
@@ -134,11 +136,25 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     if (!isOpen) return;
     if (externalOrderId) {
       setLoading(true);
-      fetchOrderById(externalOrderId)
+      const params = new URLSearchParams(window.location.search);
+      const mpStatus = params.get('mp_status');
+      const mpPaymentId = params.get('payment_id') || params.get('collection_id');
+
+      const resolveOrder = mpStatus
+        ? verifyMercadoPagoReturn(externalOrderId, mpPaymentId, mpStatus)
+        : fetchOrderById(externalOrderId);
+
+      resolveOrder
         .then((order) => {
           if (order) {
             setOrderReceipt(order as OrderResponse);
+            if (order.status === 'PAGADO') {
+              clearCart();
+            }
             setStep('receipt');
+            if (mpStatus) {
+              window.history.replaceState({}, '', window.location.pathname);
+            }
           }
         })
         .catch(() => {})
@@ -182,6 +198,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     if (items.length === 0) {
       setErrorMsg('Tu carrito está vacío.');
       return;
+    }
+
+    if (gateway === 'mercadopago') {
+      const directMpUrl = getMercadoPagoCheckoutLink(items);
+      if (directMpUrl) {
+        window.location.href = directMpUrl;
+        return;
+      }
     }
 
     setLoading(true);

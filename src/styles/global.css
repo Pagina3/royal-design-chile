@@ -1257,6 +1257,30 @@ h1 {
   background: rgba(25, 22, 15, 0.08);
 }
 
+.btn-mp-direct {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 99px;
+  border: 1px solid #009ee3;
+  background: #009ee3;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-mp-direct:hover {
+  background: #0082bc;
+  border-color: #0082bc;
+}
+
 /* Visit & Payment Guarantees Finale */
 .visit {
   min-height: 68vh;

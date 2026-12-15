@@ -46,6 +46,13 @@ export interface OrderRecord {
 }
 
 const LOCAL_ORDERS_KEY = 'rdc_orders_v1';
+const DEFAULT_API_BASE_URL = 'https://maestri-vodnizza-api.vercel.app';
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')
+    ? DEFAULT_API_BASE_URL
+    : '')
+).replace(/\/+$/, '');
 
 const LOCAL_BANK_ACCOUNT = {
   bankName: 'Banco Santander Chile',
@@ -124,6 +131,17 @@ function buildLocalOrder(
   return order;
 }
 
+function saveLocalOrder(order: OrderRecord) {
+  const orders = readLocalOrders();
+  const idx = orders.findIndex((o) => o.orderId === order.orderId);
+  if (idx === -1) {
+    orders.unshift(order);
+  } else {
+    orders[idx] = order;
+  }
+  writeLocalOrders(orders);
+}
+
 function updateLocalOrder(orderId: string, patchFn: (o: OrderRecord) => Partial<OrderRecord>) {
   const orders = readLocalOrders();
   const idx = orders.findIndex((o) => o.orderId === orderId);
@@ -139,15 +157,13 @@ function updateLocalOrder(orderId: string, patchFn: (o: OrderRecord) => Partial<
 }
 
 async function tryApiPost<T>(endpoint: string, body: unknown): Promise<T | null> {
-  if (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
-    return null;
-  }
   try {
-    const res = await fetch(endpoint, {
+    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     });
+    if (res.status === 404) return null;
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('application/json')) return null;
     const data = await res.json();
@@ -179,7 +195,12 @@ export async function createPaymentSession(
   };
 
   const apiData = await tryApiPost<any>(endpointMap[gateway], payload);
-  if (apiData) return apiData;
+  if (apiData) {
+    if (apiData.order) {
+      saveLocalOrder(apiData.order);
+    }
+    return apiData;
+  }
 
   // Static hosting fallback (GitHub Pages / offline demo)
   if (gateway === 'transfer') {
@@ -312,9 +333,58 @@ export async function confirmPaymentSimulation(
   return { ok: approved, order: updated };
 }
 
+export async function verifyMercadoPagoReturn(
+  orderId: string,
+  paymentId?: string | null,
+  mpStatus?: string | null
+): Promise<OrderRecord | null> {
+  try {
+    const query = new URLSearchParams({ orderId });
+    if (paymentId) query.set('payment_id', paymentId);
+    const res = await fetch(`${API_BASE_URL}/api/payments/mercadopago/verify?${query.toString()}`);
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      const data = await res.json();
+      if (data?.verified && data?.status) {
+        const updated = updateLocalOrder(orderId, (current) => ({
+          status: data.status,
+          paymentDetails: {
+            ...current.paymentDetails,
+            ...data.paymentDetails,
+          },
+        }));
+        if (updated) return updated;
+      }
+    }
+  } catch {
+    // fallback to local order + query status
+  }
+
+  if (mpStatus) {
+    const fallbackStatus =
+      mpStatus === 'approved'
+        ? 'PAGADO'
+        : mpStatus === 'pending' || mpStatus === 'in_process'
+        ? 'PENDIENTE'
+        : 'RECHAZADO';
+    const updated = updateLocalOrder(orderId, (current) => ({
+      status: fallbackStatus,
+      paymentDetails: {
+        ...current.paymentDetails,
+        mpPaymentId: paymentId || current.paymentDetails?.mpPaymentId || null,
+        mpStatus,
+        transactionDate: new Date().toISOString(),
+      },
+    }));
+    if (updated) return updated;
+  }
+
+  return fetchOrderById(orderId);
+}
+
 export async function fetchOrderById(orderId: string): Promise<OrderRecord | null> {
   try {
-    const res = await fetch(`/api/orders/${encodeURIComponent(orderId)}`);
+    const res = await fetch(`${API_BASE_URL}/api/orders/${encodeURIComponent(orderId)}`);
     const contentType = res.headers.get('content-type') || '';
     if (res.ok && contentType.includes('application/json')) {
       const data = await res.json();
