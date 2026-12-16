@@ -2733,6 +2733,45 @@ export function buildSofaModel({
     case 'mesa-centro-redonda':
       buildMesaRedonda(group, gt, accents, colorId);
       break;
+    case 'sofa-lucas':
+    case 'sofa-emilio':
+    case 'sofa-nizza':
+    case 'sofa-cama':
+      buildSofaInglaterra(group, gt, upholstery, pipingMat, accents);
+      break;
+    case 'sofa-nube':
+      buildSofaVelora(group, gt, upholstery, pipingMat, accents);
+      break;
+    case 'sofa-milan':
+      buildChesterTradicional(group, gt, upholstery, pipingMat, accents);
+      break;
+    case 'sofa-cama-l':
+      buildChesterSeccional(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'chesterfield-cheslon':
+      buildChesterfit(group, gt, upholstery, pipingMat, accents);
+      break;
+    case 'poltronas-capitone':
+      buildSofaAlonso(group, gt, upholstery, pipingMat, accents);
+      group.scale.set(0.58, 1, 1);
+      break;
+    case 'comedor-pata-torneada':
+      buildComedorGaviota(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'respaldo-royal':
+    case 'respaldo-florencia':
+      buildRespaldoCapitone(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'respaldo-sofia':
+    case 'respaldo-antonia':
+      buildRespaldoGeometrico(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'respaldo-mia':
+      buildRespaldoPrincess(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
+    case 'respaldo-paula':
+      buildRespaldoAcanalado(group, gt, upholstery, pipingMat, accents, sizeId);
+      break;
     default:
       buildChesterPremium(group, gt, upholstery, pipingMat, accents, sizeId);
       break;

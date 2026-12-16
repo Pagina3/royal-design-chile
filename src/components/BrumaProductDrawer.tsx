@@ -34,7 +34,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
     setSelectedColorId(product.colors[0].id);
     const defaultSize = product.sizes.find((s) => s.priceDelta === 0) || product.sizes[0];
     setSelectedSizeId(defaultSize.id);
-    setViewMode(initialViewMode);
+    setViewMode(product.photoPending ? '3d' : initialViewMode);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();

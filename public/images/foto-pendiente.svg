@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#ffffff" />
+  <rect x="72" y="72" width="1056" height="756" rx="28" fill="#fcfaf5" stroke="#c8a270" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 10" />
+  <circle cx="600" cy="350" r="96" fill="none" stroke="#c8a270" stroke-width="2.5" stroke-opacity="0.55" />
+  <text x="600" y="370" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="68" fill="#9c794a" letter-spacing="-3">MV</text>
+  <text x="600" y="510" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="44" fill="#19160f" letter-spacing="2">MAESTRI VODNIZZA</text>
+  <text x="600" y="566" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" fill="#6f6556" letter-spacing="5">FOTO DE ESTUDIO PROXIMAMENTE</text>
+  <rect x="378" y="618" width="444" height="54" rx="27" fill="#19160f" />
+  <text x="600" y="652" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#c8a270" letter-spacing="3">DISPONIBLE EN VISTA 3D 360°</text>
+</svg>
