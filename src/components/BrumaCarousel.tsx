@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, MessageCircle, Rotate3d } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, MessageCircle } from 'lucide-react';
 import { PRODUCTS, ProductCategory, SofaProduct } from '../data/products';
 import { buildWhatsAppUrl } from '../config/store';
 
 interface BrumaCarouselProps {
-  onSelectProduct: (product: SofaProduct, viewMode?: 'photo' | '3d') => void;
+  onSelectProduct: (product: SofaProduct) => void;
   onSelectCategory: (category: ProductCategory) => void;
 }
 
@@ -483,7 +483,7 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({
                       }`}
                       onClick={() =>
                         stageProduct
-                          ? onSelectProduct(stageProduct, '3d')
+                          ? onSelectProduct(stageProduct)
                           : onSelectCategory(stage.category)
                       }
                       style={{ cursor: 'pointer' }}
@@ -634,11 +634,11 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({
               <button
                 type="button"
                 className="btn-3d-pill"
-                onClick={() => onSelectProduct(featuredProduct, '3d')}
-                aria-label={`Ver ${featuredProduct.name} en 3D 360°`}
+                onClick={() => onSelectProduct(featuredProduct)}
+                aria-label={`Ver ficha de ${featuredProduct.name}`}
               >
-                <Rotate3d size={14} />
-                3D 360°
+                <Eye size={14} />
+                VER FICHA
               </button>
             ) : (
               <a

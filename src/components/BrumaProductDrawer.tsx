@@ -1,16 +1,13 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { Camera, CreditCard, MessageCircle, Rotate3d } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { CreditCard, MessageCircle } from 'lucide-react';
 import { PRODUCTS, SofaProduct } from '../data/products';
 import { buildWhatsAppUrl, formatCLP } from '../config/store';
 import { getMercadoPagoDirectLink } from '../config/mercadoPagoLinks';
 import { useCart } from '../context/CartContext';
 import { flyToCart } from '../utils/flyToCart';
 
-const SofaViewer3D = lazy(() => import('./SofaViewer3D'));
-
 interface BrumaProductDrawerProps {
   product: SofaProduct | null;
-  initialViewMode?: 'photo' | '3d';
   onClose: () => void;
   bagRef: React.RefObject<HTMLButtonElement | null>;
   onFlyArrive: (message: string) => void;
@@ -18,7 +15,6 @@ interface BrumaProductDrawerProps {
 
 export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
   product,
-  initialViewMode = 'photo',
   onClose,
   bagRef,
   onFlyArrive,
@@ -26,7 +22,6 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
   const { addItem } = useCart();
   const [selectedColorId, setSelectedColorId] = useState('');
   const [selectedSizeId, setSelectedSizeId] = useState('');
-  const [viewMode, setViewMode] = useState<'photo' | '3d'>(initialViewMode);
   const visualWrapRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -34,7 +29,6 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
     setSelectedColorId(product.colors[0].id);
     const defaultSize = product.sizes.find((s) => s.priceDelta === 0) || product.sizes[0];
     setSelectedSizeId(defaultSize.id);
-    setViewMode(product.photoPending ? '3d' : initialViewMode);
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -45,7 +39,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
       document.body.style.overflow = '';
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [product, initialViewMode, onClose]);
+  }, [product, onClose]);
 
   if (!product) return null;
 
@@ -110,57 +104,12 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
             </button>
           </div>
 
-          <div className="view-mode-switch" role="tablist" aria-label="Modo de visualización">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'photo'}
-              className={`view-mode-btn ${viewMode === 'photo' ? 'view-mode-btn--active' : ''}`}
-              onClick={() => setViewMode('photo')}
-            >
-              <Camera size={14} />
-              Foto Estudio
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === '3d'}
-              className={`view-mode-btn ${viewMode === '3d' ? 'view-mode-btn--active' : ''}`}
-              onClick={() => setViewMode('3d')}
-            >
-              <Rotate3d size={14} />
-              Vista 3D 360°
-            </button>
-          </div>
-
           <div ref={visualWrapRef} className="drawer-product-wrap">
-            {viewMode === 'photo' ? (
-              <img
-                className="drawer-product"
-                src={activeImage}
-                alt={`${product.name} — ${activeColor.name}`}
-              />
-            ) : (
-              <Suspense
-                fallback={
-                  <div className="viewer-3d-loading">
-                    <Rotate3d size={26} />
-                    <span>Cargando estudio 3D interactivo...</span>
-                  </div>
-                }
-              >
-                <SofaViewer3D
-                  productId={product.id}
-                  productName={product.name}
-                  colorId={activeColor.id}
-                  colorHex={activeColor.hex}
-                  colorName={activeColor.name}
-                  fabric={activeColor.fabric}
-                  sizeId={activeSize.id}
-                  dimensionsLabel={activeSize.dimensions}
-                />
-              </Suspense>
-            )}
+            <img
+              className="drawer-product"
+              src={activeImage}
+              alt={`${product.name} — ${activeColor.name}`}
+            />
           </div>
 
           <h2 id="bruma-drawer-title">{product.name}</h2>

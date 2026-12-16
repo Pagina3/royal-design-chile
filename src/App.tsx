@@ -14,10 +14,7 @@ import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 
 export const App: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProductCategory>('Todos');
-  const [activeDrawer, setActiveDrawer] = useState<{
-    product: SofaProduct;
-    viewMode: 'photo' | '3d';
-  } | null>(null);
+  const [activeProduct, setActiveProduct] = useState<SofaProduct | null>(null);
 
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [externalOrderId, setExternalOrderId] = useState<string | null>(null);
@@ -83,9 +80,7 @@ export const App: React.FC = () => {
       <main>
         <IntroVideoHero />
         <BrumaCarousel
-          onSelectProduct={(product, viewMode = 'photo') =>
-            setActiveDrawer({ product, viewMode })
-          }
+          onSelectProduct={(product) => setActiveProduct(product)}
           onSelectCategory={(cat) => {
             setSelectedCategory(cat);
             const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -97,9 +92,7 @@ export const App: React.FC = () => {
         <BrumaCompanionMenu
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
-          onSelectProduct={(product, viewMode = 'photo') =>
-            setActiveDrawer({ product, viewMode })
-          }
+          onSelectProduct={(product) => setActiveProduct(product)}
         />
         <BrumaCustomSection />
         <BrumaVisitFooter />
@@ -108,9 +101,8 @@ export const App: React.FC = () => {
       <WhatsAppFloatingButton />
 
       <BrumaProductDrawer
-        product={activeDrawer?.product || null}
-        initialViewMode={activeDrawer?.viewMode || 'photo'}
-        onClose={() => setActiveDrawer(null)}
+        product={activeProduct}
+        onClose={() => setActiveProduct(null)}
         bagRef={bagRef}
         onFlyArrive={handleFlyArrive}
       />

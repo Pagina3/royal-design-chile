@@ -6,7 +6,7 @@ import { buildWhatsAppUrl, formatCLP } from '../config/store';
 interface BrumaCompanionMenuProps {
   selectedCategory: 'Todos' | ProductCategory;
   onSelectCategory: (category: 'Todos' | ProductCategory) => void;
-  onSelectProduct: (product: SofaProduct, viewMode?: 'photo' | '3d') => void;
+  onSelectProduct: (product: SofaProduct) => void;
 }
 
 const CATEGORIES: ('Todos' | ProductCategory)[] = [
@@ -134,9 +134,8 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
         <p>
           Todos nuestros sofás, comedores, respaldos, banquetas y mesas de centro nacen con esta
           misma estructura y tapicería en Maestri Vodnizza (La Serena). Pasa el cursor para
-          previsualizar o haz clic para rotarlos en{' '}
-          <strong style={{ color: 'var(--cream)' }}>3D 360°</strong>, elegir tapiz y comprar con
-          Mercado Pago.
+          previsualizar o haz clic para ver cada ficha, elegir tapiz, medidas y comprar con Mercado
+          Pago.
         </p>
 
         <div className="catalog-filter-pills" role="tablist" aria-label="Filtrar catálogo">
@@ -169,7 +168,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
               onPointerLeave={handlePointerLeave}
               onClick={() => {
                 handlePointerLeave();
-                onSelectProduct(item, 'photo');
+                onSelectProduct(item);
               }}
             >
               <span className="num">{String(idx + 1).padStart(2, '0')}</span>
@@ -190,7 +189,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
               </span>
               <span className="companion-row__end">
                 <span className="companion-price">{formatCLP(item.basePrice)}</span>
-                <span className="companion-row__tag">VER + 3D ↗</span>
+                <span className="companion-row__tag">VER FICHA ↗</span>
               </span>
             </button>
           ))
