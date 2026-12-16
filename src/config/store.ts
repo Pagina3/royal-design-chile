@@ -21,8 +21,8 @@ export const STORE_CONFIG = {
     'https://www.google.com/maps/place/Av.+Arauco+53,+1700000+La+Serena,+Coquimbo/@-29.9245784,-71.1992284,17z/data=!3m1!4b1!4m6!3m5!1s0x9691cbd6ecc8e3e7:0xe83e9e67c7ab5938!8m2!3d-29.9245784!4d-71.1992284!16s%2Fg%2F11r0zz3wjm?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D',
   mapsEmbedUrl: 'https://www.google.com/maps?q=-29.9245784,-71.1992284&z=16&output=embed',
   showroomHours: 'Lunes a Sábado · 10:00 a 19:30 hrs',
-  freeRmShippingThreshold: 1000000,
-  freeLocalShippingThreshold: 1000000,
+  freeRmShippingThreshold: 0,
+  freeLocalShippingThreshold: 0,
   branches: [
     {
       id: 'la-serena',
@@ -38,22 +38,22 @@ export const STORE_CONFIG = {
 };
 
 export const CHILE_REGIONS: { name: string; shippingClp: number }[] = [
-  { name: 'Coquimbo', shippingClp: 19990 },
-  { name: 'Región Metropolitana', shippingClp: 39990 },
-  { name: 'Valparaíso', shippingClp: 44990 },
-  { name: 'Atacama', shippingClp: 49990 },
-  { name: "O'Higgins", shippingClp: 54990 },
-  { name: 'Maule', shippingClp: 59990 },
-  { name: 'Ñuble', shippingClp: 64990 },
-  { name: 'Biobío', shippingClp: 69990 },
-  { name: 'La Araucanía', shippingClp: 74990 },
-  { name: 'Antofagasta', shippingClp: 69990 },
-  { name: 'Los Ríos', shippingClp: 79990 },
-  { name: 'Los Lagos', shippingClp: 79990 },
-  { name: 'Tarapacá', shippingClp: 79990 },
-  { name: 'Arica y Parinacota', shippingClp: 84990 },
-  { name: 'Aysén', shippingClp: 89990 },
-  { name: 'Magallanes', shippingClp: 89990 },
+  { name: 'Coquimbo', shippingClp: 0 },
+  { name: 'Región Metropolitana', shippingClp: 0 },
+  { name: 'Valparaíso', shippingClp: 0 },
+  { name: 'Atacama', shippingClp: 0 },
+  { name: "O'Higgins", shippingClp: 0 },
+  { name: 'Maule', shippingClp: 0 },
+  { name: 'Ñuble', shippingClp: 0 },
+  { name: 'Biobío', shippingClp: 0 },
+  { name: 'La Araucanía', shippingClp: 0 },
+  { name: 'Antofagasta', shippingClp: 0 },
+  { name: 'Los Ríos', shippingClp: 0 },
+  { name: 'Los Lagos', shippingClp: 0 },
+  { name: 'Tarapacá', shippingClp: 0 },
+  { name: 'Arica y Parinacota', shippingClp: 0 },
+  { name: 'Aysén', shippingClp: 0 },
+  { name: 'Magallanes', shippingClp: 0 },
 ];
 
 export function formatCLP(amount: number): string {
@@ -64,15 +64,8 @@ export function formatCLP(amount: number): string {
   }).format(Math.round(amount));
 }
 
-export function calculateShippingEstimate(regionName: string, subtotal: number): number {
-  if (
-    regionName === 'Coquimbo' &&
-    subtotal >= STORE_CONFIG.freeLocalShippingThreshold
-  ) {
-    return 0;
-  }
-  const found = CHILE_REGIONS.find((r) => r.name === regionName);
-  return found ? found.shippingClp : 59990;
+export function calculateShippingEstimate(_regionName: string, _subtotal: number): number {
+  return 0;
 }
 
 export function buildWhatsAppUrl(message: string): string {

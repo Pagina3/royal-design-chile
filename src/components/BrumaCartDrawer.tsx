@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { buildWhatsAppUrl, formatCLP, STORE_CONFIG } from '../config/store';
+import { buildWhatsAppUrl, formatCLP } from '../config/store';
 
 interface BrumaCartDrawerProps {
   onProceedToCheckout: () => void;
@@ -24,8 +24,6 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
   }, [isDrawerOpen, closeDrawer]);
 
   if (!isDrawerOpen) return null;
-
-  const remainingForFreeLocal = Math.max(0, STORE_CONFIG.freeLocalShippingThreshold - subtotal);
 
   const cartWaMessage =
     items.length > 0
@@ -75,16 +73,9 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
                 color: '#4c4234',
               }}
             >
-              {remainingForFreeLocal === 0 ? (
-                <span>
-                  <strong>Despacho gratuito desbloqueado</strong> en La Serena y alrededores.
-                </span>
-              ) : (
-                <span>
-                  Te faltan <strong>{formatCLP(remainingForFreeLocal)}</strong> para despacho sin
-                  costo en la Región de Coquimbo.
-                </span>
-              )}
+              <span>
+                <strong>Despacho gratis</strong> incluido en tu pedido.
+              </span>
             </div>
           )}
 

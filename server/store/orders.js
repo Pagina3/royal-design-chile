@@ -7,25 +7,25 @@ const DATA_DIR = path.resolve(__dirname, '../data');
 const ORDERS_FILE = path.join(DATA_DIR, 'orders.json');
 
 export const SHIPPING_RATES_CLP = {
-  'Coquimbo': 19990,
-  'Región Metropolitana': 39990,
-  'Valparaíso': 44990,
-  "O'Higgins": 54990,
-  'Maule': 59990,
-  'Biobío': 69990,
-  'Ñuble': 64990,
-  'La Araucanía': 74990,
-  'Los Ríos': 79990,
-  'Los Lagos': 79990,
-  'Atacama': 49990,
-  'Antofagasta': 69990,
-  'Tarapacá': 79990,
-  'Arica y Parinacota': 84990,
-  'Aysén': 89990,
-  'Magallanes': 89990,
+  'Coquimbo': 0,
+  'Región Metropolitana': 0,
+  'Valparaíso': 0,
+  "O'Higgins": 0,
+  'Maule': 0,
+  'Biobío': 0,
+  'Ñuble': 0,
+  'La Araucanía': 0,
+  'Los Ríos': 0,
+  'Los Lagos': 0,
+  'Atacama': 0,
+  'Antofagasta': 0,
+  'Tarapacá': 0,
+  'Arica y Parinacota': 0,
+  'Aysén': 0,
+  'Magallanes': 0,
 };
 
-export const FREE_RM_SHIPPING_THRESHOLD = 1000000;
+export const FREE_RM_SHIPPING_THRESHOLD = 0;
 export const TRANSFER_DISCOUNT_RATE = 0.05;
 
 function ensureStore() {
@@ -53,11 +53,8 @@ function writeAllOrders(orders) {
   fs.writeFileSync(ORDERS_FILE, JSON.stringify({ orders }, null, 2), 'utf8');
 }
 
-export function calculateShippingClp(region, subtotal) {
-  if (region === 'Coquimbo' && subtotal >= FREE_RM_SHIPPING_THRESHOLD) {
-    return 0;
-  }
-  return SHIPPING_RATES_CLP[region] ?? 59990;
+export function calculateShippingClp(_region, _subtotal) {
+  return 0;
 }
 
 export function calculateTotals({ items, region, paymentMethod }) {
