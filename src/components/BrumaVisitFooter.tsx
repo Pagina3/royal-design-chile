@@ -10,89 +10,95 @@ import {
 import { buildWhatsAppUrl, STORE_CONFIG } from '../config/store';
 
 export const BrumaVisitFooter: React.FC = () => {
-  const branch = STORE_CONFIG.branches[0];
-
   return (
     <>
       <section className="visit" id="visitanos" data-reveal>
-        <p className="section-kicker">— TIENDA FÍSICA · LA SERENA</p>
+        <p className="section-kicker">— TIENDA FÍSICA Y FÁBRICA PROPIA</p>
         <h2>
           Visítanos en
           <br />
-          <em>La Serena.</em>
+          <em>Tienda y Fábrica.</em>
         </h2>
         <p className="visit-sub">
           Showroom principal en{' '}
-          <strong style={{ color: 'var(--cream)' }}>Av. Arauco 53, La Serena</strong>. Atención
-          personalizada, muestrario de telas europeas y despacho garantizado a toda la Región de
-          Coquimbo y el país.
+          <strong style={{ color: 'var(--cream)' }}>Av. Arauco 53, La Serena</strong> y fábrica
+          propia en <strong style={{ color: 'var(--cream)' }}>El Trebal 1, La Ligua</strong>.
+          Atención personalizada, muestrario de telas europeas y despacho gratis garantizado.
         </p>
 
-        <div className="store-location-card">
-          <div className="store-location-info">
-            <span className="branch-card__badge">
-              <MapPin size={12} />
-              {branch.city}
-            </span>
+        {STORE_CONFIG.branches.map((branch) => {
+          const mapsUrl = branch.mapsUrl || STORE_CONFIG.mapsUrl;
+          const mapsEmbedUrl = branch.mapsEmbedUrl || STORE_CONFIG.mapsEmbedUrl;
+          const pillLabel = branch.mapPillLabel || `${branch.address} ↗`;
 
-            <h3>{branch.name}</h3>
+          return (
+            <div key={branch.id} className="store-location-card">
+              <div className="store-location-info">
+                <span className="branch-card__badge">
+                  <MapPin size={12} />
+                  {branch.city}
+                </span>
 
-            <div className="branch-card__address">
-              <span>{branch.address}</span>
+                <h3>{branch.name}</h3>
+
+                <div className="branch-card__address">
+                  <span>{branch.address}</span>
+                </div>
+
+                <p>{branch.note}</p>
+
+                <div className="store-hours-row">
+                  <Clock size={14} color="#c8a270" />
+                  <span>{branch.hours}</span>
+                </div>
+
+                <div className="store-location-actions">
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hola Maestri Vodnizza, quiero agendar visita o consultar por un mueble en *${branch.name}* (${branch.address}).`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-wa-primary"
+                    style={{ flex: 1 }}
+                  >
+                    <MessageCircle size={15} />
+                    Ventas {STORE_CONFIG.whatsappDisplay}
+                  </a>
+                  <a
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="store-maps-btn"
+                  >
+                    Google Maps
+                    <ExternalLink size={13} />
+                  </a>
+                </div>
+              </div>
+
+              <div className="store-map-frame">
+                <iframe
+                  title={`Ubicación ${branch.name} - ${branch.address}`}
+                  src={mapsEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <div className="store-map-vignette" aria-hidden="true" />
+                <a
+                  href={mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="store-map-pill"
+                >
+                  <MapPin size={12} color="#c8a270" />
+                  {pillLabel}
+                </a>
+              </div>
             </div>
-
-            <p>{branch.note}</p>
-
-            <div className="store-hours-row">
-              <Clock size={14} color="#c8a270" />
-              <span>{branch.hours}</span>
-            </div>
-
-            <div className="store-location-actions">
-              <a
-                href={buildWhatsAppUrl(
-                  `Hola Maestri Vodnizza, quiero agendar visita o consultar por un sillón en *${branch.name}* (Av. Arauco 53).`
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-wa-primary"
-                style={{ flex: 1 }}
-              >
-                <MessageCircle size={15} />
-                Ventas {STORE_CONFIG.whatsappDisplay}
-              </a>
-              <a
-                href={STORE_CONFIG.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="store-maps-btn"
-              >
-                Google Maps
-                <ExternalLink size={13} />
-              </a>
-            </div>
-          </div>
-
-          <div className="store-map-frame">
-            <iframe
-              title="Ubicación Maestri Vodnizza - Av. Arauco 53, La Serena"
-              src={STORE_CONFIG.mapsEmbedUrl}
-              loading="eager"
-              referrerPolicy="no-referrer-when-downgrade"
-              allowFullScreen
-            />
-            <div className="store-map-vignette" aria-hidden="true" />
-            <a
-              href={STORE_CONFIG.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="store-map-pill"
-            >
-              <MapPin size={12} color="#c8a270" />
-              Av. Arauco 53, La Serena ↗
-            </a>
-          </div>
-        </div>
+          );
+        })}
 
         <div className="payment-pills-row">
           <span className="payment-trust-pill">
@@ -113,7 +119,8 @@ export const BrumaVisitFooter: React.FC = () => {
       <footer className="bruma-footer">
         <i>maestri vodnizza</i>
         <span>
-          AV. ARAUCO 53, LA SERENA · VENTAS {STORE_CONFIG.whatsappDisplay} · MERCADO PAGO
+          TIENDA LA SERENA (AV. ARAUCO 53) · FÁBRICA LA LIGUA (EL TREBAL 1) · VENTAS{' '}
+          {STORE_CONFIG.whatsappDisplay} · MERCADO PAGO
         </span>
         <a href="#proceso">VOLVER ARRIBA ↑</a>
       </footer>

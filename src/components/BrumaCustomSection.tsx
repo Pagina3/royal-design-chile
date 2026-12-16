@@ -36,7 +36,7 @@ const LEG_OPTIONS = [
 ];
 
 export const BrumaCustomSection: React.FC = () => {
-  const [sofaType, setSofaType] = useState('Seccional en L');
+  const [sofaType, setSofaType] = useState(SOFA_TYPES[0]);
   const [widthCm, setWidthCm] = useState('280');
   const [depthCm, setDepthCm] = useState('95');
   const [chaiseSide, setChaiseSide] = useState('Brazo Derecho (mirando de frente)');

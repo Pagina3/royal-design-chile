@@ -173,7 +173,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
               }}
             >
               <span className="num">{String(idx + 1).padStart(2, '0')}</span>
-              <img className="companion-thumb-mobile" src={item.image} alt="" loading="lazy" />
+              <img className="companion-thumb-mobile" src={item.image} alt="" loading="eager" />
               <span>
                 <strong>{item.name}</strong>
                 <small>
