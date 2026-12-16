@@ -162,7 +162,7 @@ export const BrumaCustomSection: React.FC = () => {
               <li>
                 <Check size={16} color="#c8a270" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
-                  Pago vía Transbank Webpay Plus, Mercado Pago, Khipu o Transferencia (-5%).
+                  Pago seguro en línea con Mercado Pago (crédito en cuotas, débito o saldo ML).
                 </span>
               </li>
             </ul>

@@ -136,7 +136,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
           misma estructura y tapicería en Maestri Vodnizza (La Serena). Pasa el cursor para
           previsualizar o haz clic para rotarlos en{' '}
           <strong style={{ color: 'var(--cream)' }}>3D 360°</strong>, elegir tapiz y comprar con
-          Webpay o Mercado Libre.
+          Mercado Pago.
         </p>
 
         <div className="catalog-filter-pills" role="tablist" aria-label="Filtrar catálogo">

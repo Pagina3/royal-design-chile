@@ -1,11 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
   AlertCircle,
-  Building2,
   CheckCircle2,
-  Copy,
-  CreditCard,
-  Landmark,
   Lock,
   MessageCircle,
   Printer,
@@ -72,15 +68,6 @@ interface OrderResponse {
   paymentDetails: Record<string, any>;
 }
 
-const CHILE_BANKS = [
-  'Banco Santander Chile',
-  'Banco de Chile / Edwards',
-  'BancoEstado / CuentaRUT',
-  'Banco BCI',
-  'Scotiabank Chile',
-  'Banco Itaú',
-];
-
 export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   isOpen,
   onClose,
@@ -89,7 +76,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const { items, subtotal, clearCart } = useCart();
 
   const [step, setStep] = useState<CheckoutStep>('form');
-  const [gateway, setGateway] = useState<GatewayId>('webpay');
+  const gateway: GatewayId = 'mercadopago';
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
@@ -106,7 +93,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [companyRut, setCompanyRut] = useState('');
   const [notes, setNotes] = useState('');
 
-  // Sandbox gateway state
+  // Sandbox gateway fallback state
   const [pendingTx, setPendingTx] = useState<{
     orderId: string;
     token?: string;
@@ -114,23 +101,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     amount: number;
   } | null>(null);
 
-  // Webpay simulator options
-  const [tbkCardType, setTbkCardType] = useState<'credit' | 'debit'>('credit');
-  const [tbkInstallments, setTbkInstallments] = useState<number>(6);
-  const [tbkCardLast4, setTbkCardLast4] = useState('6623');
-
-  // MercadoPago simulator options
+  // MercadoPago simulator fallback options
   const [mpMethod, setMpMethod] = useState<'account_money' | 'credit_card' | 'debit_card'>(
     'credit_card'
   );
   const [mpInstallments, setMpInstallments] = useState<number>(6);
 
-  // Khipu simulator options
-  const [khipuBank, setKhipuBank] = useState(CHILE_BANKS[0]);
-
   // Final order receipt
   const [orderReceipt, setOrderReceipt] = useState<OrderResponse | null>(null);
-  const [copiedTransfer, setCopiedTransfer] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -167,8 +145,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   if (!isOpen) return null;
 
   const shippingCost = calculateShippingEstimate(region, subtotal);
-  const transferDiscount = gateway === 'transfer' ? Math.round(subtotal * 0.05) : 0;
-  const finalTotal = Math.max(0, subtotal - transferDiscount + shippingCost);
+  const finalTotal = Math.max(0, subtotal + shippingCost);
 
   const resetAndClose = () => {
     setErrorMsg('');
@@ -241,31 +218,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         throw new Error(data.error || 'No pudimos iniciar el pago.');
       }
 
-      if (gateway === 'transfer') {
-        setOrderReceipt(data.order);
-        clearCart();
-        setStep('receipt');
+      if (data.mode === 'redirect' && data.initPoint) {
+        window.location.href = data.initPoint;
         return;
-      }
-
-      if (data.mode === 'redirect') {
-        if (gateway === 'webpay' && data.url && data.token) {
-          const form = document.createElement('form');
-          form.method = 'POST';
-          form.action = data.url;
-          const input = document.createElement('input');
-          input.type = 'hidden';
-          input.name = 'token_ws';
-          input.value = data.token;
-          form.appendChild(input);
-          document.body.appendChild(form);
-          form.submit();
-          return;
-        }
-        if (gateway === 'mercadopago' && data.initPoint) {
-          window.location.href = data.initPoint;
-          return;
-        }
       }
 
       setPendingTx({
@@ -288,30 +243,13 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     setErrorMsg('');
 
     try {
-      if (gateway === 'transfer') return;
-      let simulation: Record<string, any> = { outcome };
+      const simulation: Record<string, any> = {
+        outcome,
+        method: mpMethod,
+        installments: mpMethod === 'credit_card' ? mpInstallments : 1,
+      };
 
-      if (gateway === 'webpay') {
-        simulation = {
-          outcome,
-          cardType: tbkCardType,
-          installments: tbkCardType === 'debit' ? 0 : tbkInstallments,
-          cardLast4: tbkCardLast4 || '6623',
-        };
-      } else if (gateway === 'mercadopago') {
-        simulation = {
-          outcome,
-          method: mpMethod,
-          installments: mpMethod === 'credit_card' ? mpInstallments : 1,
-        };
-      } else if (gateway === 'khipu') {
-        simulation = {
-          outcome,
-          bankName: khipuBank,
-        };
-      }
-
-      const data = await confirmPaymentSimulation(gateway, {
+      const data = await confirmPaymentSimulation('mercadopago', {
         orderId: pendingTx.orderId,
         token: pendingTx.token,
         simulation,
@@ -329,28 +267,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       setErrorMsg(err.message || 'Error al confirmar la transacción.');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleCopyTransfer = async (order: OrderResponse) => {
-    const bank = order.paymentDetails?.bankAccount;
-    if (!bank) return;
-    const text = [
-      `Banco: ${bank.bankName}`,
-      `Tipo: ${bank.accountType}`,
-      `Cuenta: ${bank.accountNumber}`,
-      `Titular: ${bank.holderName}`,
-      `RUT: ${bank.rut}`,
-      `Email: ${bank.email}`,
-      `Monto: ${formatCLP(order.amounts.total)}`,
-      `Asunto: ${order.orderId}`,
-    ].join('\n');
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedTransfer(true);
-      setTimeout(() => setCopiedTransfer(false), 2000);
-    } catch {
-      // ignore
     }
   };
 
@@ -559,107 +475,22 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
               <div>
                 <h4 style={{ margin: '0 0 12px', fontSize: '14px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-                  2. Selecciona Medio de Pago
+                  2. Medio de Pago
                 </h4>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                  <label
-                    className={`gateway-option ${
-                      gateway === 'webpay' ? 'gateway-option--selected' : ''
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="gateway"
-                      checked={gateway === 'webpay'}
-                      onChange={() => setGateway('webpay')}
-                    />
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                          <CreditCard size={16} color="#58197D" />
-                          Transbank Webpay Plus
-                        </strong>
-                        <span className="gateway-pill">Hasta 12 cuotas sin interés</span>
-                      </div>
-                      <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
-                        Tarjetas de Crédito nacionales/internacionales y Débito Redcompra.
-                      </span>
-                    </div>
-                  </label>
-
-                  <label
-                    className={`gateway-option ${
-                      gateway === 'mercadopago' ? 'gateway-option--selected' : ''
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="gateway"
-                      checked={gateway === 'mercadopago'}
-                      onChange={() => setGateway('mercadopago')}
-                    />
+                  <label className="gateway-option gateway-option--selected">
+                    <input type="radio" name="gateway" checked readOnly />
                     <div style={{ flex: 1 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                         <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                           <ShieldCheck size={16} color="#0077C8" />
-                          Mercado Pago / Mercado Libre
+                          Mercado Pago
                         </strong>
-                        <span className="gateway-pill">Saldo o Cuotas ML</span>
+                        <span className="gateway-pill">Tarjetas, Cuotas y Saldo ML</span>
                       </div>
                       <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
-                        Paga con tu cuenta Mercado Libre, dinero en cuenta o tarjetas guardadas.
-                      </span>
-                    </div>
-                  </label>
-
-                  <label
-                    className={`gateway-option ${
-                      gateway === 'khipu' ? 'gateway-option--selected' : ''
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="gateway"
-                      checked={gateway === 'khipu'}
-                      onChange={() => setGateway('khipu')}
-                    />
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                          <Building2 size={16} color="#39287A" />
-                          Khipu Transferencia Automática
-                        </strong>
-                        <span className="gateway-pill">Bancos Chile</span>
-                      </div>
-                      <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
-                        Transferencia automatizada sin digitar montos ni cuentas manualmente.
-                      </span>
-                    </div>
-                  </label>
-
-                  <label
-                    className={`gateway-option ${
-                      gateway === 'transfer' ? 'gateway-option--selected' : ''
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="gateway"
-                      checked={gateway === 'transfer'}
-                      onChange={() => setGateway('transfer')}
-                    />
-                    <div style={{ flex: 1 }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
-                          <Landmark size={16} color="var(--gold-dark)" />
-                          Transferencia Bancaria Directa
-                        </strong>
-                        <span className="gateway-pill">5% Descuento</span>
-                      </div>
-                      <span style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
-                        Ahorra {formatCLP(Math.round(subtotal * 0.05))} transfiriendo directo a
-                        Maestri Vodnizza SpA.
+                        Paga de forma segura con tarjetas de crédito en cuotas, débito, saldo o tu cuenta Mercado Libre.
                       </span>
                     </div>
                   </label>
@@ -706,20 +537,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <span style={{ color: 'var(--ink-muted)' }}>Subtotal</span>
                   <span>{formatCLP(subtotal)}</span>
                 </div>
-
-                {transferDiscount > 0 && (
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      color: 'var(--success)',
-                      fontWeight: 600,
-                    }}
-                  >
-                    <span>Descuento Transferencia (5%)</span>
-                    <span>− {formatCLP(transferDiscount)}</span>
-                  </div>
-                )}
 
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--ink-muted)' }}>Despacho ({region})</span>
@@ -772,10 +589,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 style={{ width: '100%', marginTop: '16px' }}
               >
                 {loading
-                  ? 'Conectando con pasarela...'
-                  : gateway === 'transfer'
-                  ? 'Generar Orden y Datos Bancarios'
-                  : `Pagar ${formatCLP(finalTotal)}`}
+                  ? 'Conectando con Mercado Pago...'
+                  : `Pagar con Mercado Pago · ${formatCLP(finalTotal)}`}
               </button>
 
               <p
@@ -794,152 +609,55 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
         {step === 'gateway_sim' && pendingTx && (
           <div className="sim-gateway-box">
-            {gateway === 'webpay' && (
-              <>
-                <div className="webpay-header-brand">
-                  <div>
-                    <div style={{ fontSize: '12px', opacity: 0.85 }}>TRANSBANK CHILE</div>
-                    <strong style={{ fontSize: '20px' }}>Webpay Plus</strong>
-                  </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '11px', opacity: 0.85 }}>Orden {pendingTx.orderId}</div>
-                    <strong style={{ fontSize: '20px' }}>{formatCLP(pendingTx.amount)}</strong>
-                  </div>
-                </div>
+            <div className="mp-header-brand">
+              <div>
+                <div style={{ fontSize: '12px', opacity: 0.9 }}>MERCADO LIBRE CHILE</div>
+                <strong style={{ fontSize: '20px' }}>Mercado Pago Checkout Pro</strong>
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontSize: '11px', opacity: 0.9 }}>Orden {pendingTx.orderId}</div>
+                <strong style={{ fontSize: '20px' }}>{formatCLP(pendingTx.amount)}</strong>
+              </div>
+            </div>
 
-                <p style={{ fontSize: '13px', color: 'var(--ink-muted)', marginTop: 0 }}>
-                  Ambiente de integración interactivo (Sandbox Webpay Plus REST v1.2). Selecciona el
-                  tipo de tarjeta y cuotas para autorizar la compra:
-                </p>
+            <p style={{ fontSize: '13px', color: 'var(--ink-muted)', marginTop: 0 }}>
+              Ambiente de integración Mercado Pago. Elige tu medio de pago de Mercado Libre:
+            </p>
 
-                <div className="form-grid" style={{ marginBottom: '18px' }}>
-                  <div className="form-field">
-                    <label className="form-label">Medio de Pago Webpay</label>
-                    <select
-                      className="form-select"
-                      value={tbkCardType}
-                      onChange={(e) => setTbkCardType(e.target.value as 'credit' | 'debit')}
-                    >
-                      <option value="credit">Tarjeta de Crédito (Visa / Mastercard / Amex)</option>
-                      <option value="debit">Redcompra / Tarjeta de Débito</option>
-                    </select>
-                  </div>
+            <div className="form-grid" style={{ marginBottom: '18px' }}>
+              <div className="form-field">
+                <label className="form-label">Medio en Mercado Pago</label>
+                <select
+                  className="form-select"
+                  value={mpMethod}
+                  onChange={(e) =>
+                    setMpMethod(
+                      e.target.value as 'account_money' | 'credit_card' | 'debit_card'
+                    )
+                  }
+                >
+                  <option value="credit_card">Tarjeta guardada en Mercado Libre</option>
+                  <option value="account_money">Dinero disponible en Mercado Pago</option>
+                  <option value="debit_card">Tarjeta de Débito / Prepago</option>
+                </select>
+              </div>
 
-                  {tbkCardType === 'credit' ? (
-                    <div className="form-field">
-                      <label className="form-label">Cuotas sin interés</label>
-                      <select
-                        className="form-select"
-                        value={tbkInstallments}
-                        onChange={(e) => setTbkInstallments(Number(e.target.value))}
-                      >
-                        <option value={1}>1 cuota (Sin interés)</option>
-                        <option value={3}>3 cuotas sin interés</option>
-                        <option value={6}>6 cuotas sin interés</option>
-                        <option value={12}>
-                          12 cuotas sin interés ({formatCLP(Math.round(pendingTx.amount / 12))}/mes)
-                        </option>
-                      </select>
-                    </div>
-                  ) : (
-                    <div className="form-field">
-                      <label className="form-label">Últimos 4 dígitos tarjeta</label>
-                      <input
-                        type="text"
-                        maxLength={4}
-                        className="form-input"
-                        value={tbkCardLast4}
-                        onChange={(e) => setTbkCardLast4(e.target.value.replace(/\D/g, ''))}
-                      />
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-
-            {gateway === 'mercadopago' && (
-              <>
-                <div className="mp-header-brand">
-                  <div>
-                    <div style={{ fontSize: '12px', opacity: 0.9 }}>MERCADO LIBRE CHILE</div>
-                    <strong style={{ fontSize: '20px' }}>Mercado Pago Checkout Pro</strong>
-                  </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '11px', opacity: 0.9 }}>Orden {pendingTx.orderId}</div>
-                    <strong style={{ fontSize: '20px' }}>{formatCLP(pendingTx.amount)}</strong>
-                  </div>
-                </div>
-
-                <p style={{ fontSize: '13px', color: 'var(--ink-muted)', marginTop: 0 }}>
-                  Ambiente de integración Mercado Pago. Elige tu medio de pago de Mercado Libre:
-                </p>
-
-                <div className="form-grid" style={{ marginBottom: '18px' }}>
-                  <div className="form-field">
-                    <label className="form-label">Medio en Mercado Pago</label>
-                    <select
-                      className="form-select"
-                      value={mpMethod}
-                      onChange={(e) =>
-                        setMpMethod(
-                          e.target.value as 'account_money' | 'credit_card' | 'debit_card'
-                        )
-                      }
-                    >
-                      <option value="credit_card">Tarjeta guardada en Mercado Libre</option>
-                      <option value="account_money">Dinero disponible en Mercado Pago</option>
-                      <option value="debit_card">Tarjeta de Débito / Prepago</option>
-                    </select>
-                  </div>
-
-                  {mpMethod === 'credit_card' && (
-                    <div className="form-field">
-                      <label className="form-label">Cuotas</label>
-                      <select
-                        className="form-select"
-                        value={mpInstallments}
-                        onChange={(e) => setMpInstallments(Number(e.target.value))}
-                      >
-                        <option value={1}>1 pago</option>
-                        <option value={3}>3 cuotas sin interés</option>
-                        <option value={6}>6 cuotas sin interés</option>
-                        <option value={12}>12 cuotas sin interés</option>
-                      </select>
-                    </div>
-                  )}
-                </div>
-              </>
-            )}
-
-            {gateway === 'khipu' && (
-              <>
-                <div className="khipu-header-brand">
-                  <div>
-                    <div style={{ fontSize: '12px', opacity: 0.9 }}>TRANSFERENCIA AUTOMÁTICA</div>
-                    <strong style={{ fontSize: '20px' }}>Khipu Chile</strong>
-                  </div>
-                  <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: '11px', opacity: 0.9 }}>Orden {pendingTx.orderId}</div>
-                    <strong style={{ fontSize: '20px' }}>{formatCLP(pendingTx.amount)}</strong>
-                  </div>
-                </div>
-
-                <div className="form-field" style={{ marginBottom: '18px' }}>
-                  <label className="form-label">Selecciona tu Banco en Chile</label>
+              {mpMethod === 'credit_card' && (
+                <div className="form-field">
+                  <label className="form-label">Cuotas</label>
                   <select
                     className="form-select"
-                    value={khipuBank}
-                    onChange={(e) => setKhipuBank(e.target.value)}
+                    value={mpInstallments}
+                    onChange={(e) => setMpInstallments(Number(e.target.value))}
                   >
-                    {CHILE_BANKS.map((bank) => (
-                      <option key={bank} value={bank}>
-                        {bank}
-                      </option>
-                    ))}
+                    <option value={1}>1 pago</option>
+                    <option value={3}>3 cuotas sin interés</option>
+                    <option value={6}>6 cuotas sin interés</option>
+                    <option value={12}>12 cuotas sin interés</option>
                   </select>
                 </div>
-              </>
-            )}
+              )}
+            </div>
 
             {errorMsg && <p className="error-text">{errorMsg}</p>}
 
@@ -998,61 +716,6 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </div>
             </div>
 
-            {orderReceipt.paymentMethod === 'transfer' &&
-              orderReceipt.paymentDetails?.bankAccount && (
-                <div
-                  style={{
-                    padding: '16px',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--gold)',
-                    backgroundColor: 'var(--surface-warm)',
-                    marginBottom: '20px',
-                    fontSize: '13px',
-                  }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      justifyContent: 'space-between',
-                      alignItems: 'center',
-                      marginBottom: '10px',
-                    }}
-                  >
-                    <strong>Datos para Transferencia Electrónica (5% Dcto. aplicado)</strong>
-                    <button
-                      type="button"
-                      className="btn btn-outline btn-sm no-print"
-                      onClick={() => handleCopyTransfer(orderReceipt)}
-                    >
-                      <Copy size={14} />
-                      {copiedTransfer ? 'Copiado' : 'Copiar datos'}
-                    </button>
-                  </div>
-                  <div className="form-grid">
-                    <div>
-                      <strong>Banco:</strong> {orderReceipt.paymentDetails.bankAccount.bankName}
-                    </div>
-                    <div>
-                      <strong>Tipo:</strong> {orderReceipt.paymentDetails.bankAccount.accountType}
-                    </div>
-                    <div>
-                      <strong>N° Cuenta:</strong>{' '}
-                      {orderReceipt.paymentDetails.bankAccount.accountNumber}
-                    </div>
-                    <div>
-                      <strong>Titular:</strong> {orderReceipt.paymentDetails.bankAccount.holderName}
-                    </div>
-                    <div>
-                      <strong>RUT:</strong> {orderReceipt.paymentDetails.bankAccount.rut}
-                    </div>
-                    <div>
-                      <strong>Email Comprobante:</strong>{' '}
-                      {orderReceipt.paymentDetails.bankAccount.email}
-                    </div>
-                  </div>
-                </div>
-              )}
-
             <div className="form-grid" style={{ marginBottom: '20px', fontSize: '13px' }}>
               <div>
                 <div className="form-label">Cliente</div>
@@ -1107,26 +770,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               </tbody>
             </table>
 
-            {orderReceipt.paymentDetails?.authorizationCode && (
-              <p style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
-                Código de autorización Transbank:{' '}
-                <strong>{orderReceipt.paymentDetails.authorizationCode}</strong> ·{' '}
-                {orderReceipt.paymentDetails.paymentTypeLabel}
-              </p>
-            )}
-
             {orderReceipt.paymentDetails?.mpPaymentId && (
               <p style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
                 ID Pago Mercado Pago: <strong>{orderReceipt.paymentDetails.mpPaymentId}</strong> ·{' '}
                 {orderReceipt.paymentDetails.methodLabel}
-              </p>
-            )}
-
-            {orderReceipt.paymentDetails?.khipuTransactionId && (
-              <p style={{ fontSize: '12px', color: 'var(--ink-muted)' }}>
-                ID Transacción Khipu:{' '}
-                <strong>{orderReceipt.paymentDetails.khipuTransactionId}</strong> ·{' '}
-                {orderReceipt.paymentDetails.bankName}
               </p>
             )}
 

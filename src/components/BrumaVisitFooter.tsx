@@ -1,10 +1,8 @@
 import React from 'react';
 import {
-  Building2,
   Clock,
   CreditCard,
   ExternalLink,
-  Landmark,
   MapPin,
   MessageCircle,
   ShieldCheck,
@@ -98,20 +96,12 @@ export const BrumaVisitFooter: React.FC = () => {
 
         <div className="payment-pills-row">
           <span className="payment-trust-pill">
-            <CreditCard size={14} color="#c8a270" />
-            Transbank Webpay Plus · 12 Cuotas
-          </span>
-          <span className="payment-trust-pill">
             <ShieldCheck size={14} color="#c8a270" />
-            Mercado Pago / Mercado Libre
+            Mercado Pago · Checkout Pro
           </span>
           <span className="payment-trust-pill">
-            <Building2 size={14} color="#c8a270" />
-            Khipu Bancos Chile
-          </span>
-          <span className="payment-trust-pill">
-            <Landmark size={14} color="#c8a270" />
-            Transferencia Bancaria · 5% Dcto.
+            <CreditCard size={14} color="#c8a270" />
+            Crédito en Cuotas · Débito · Saldo ML
           </span>
         </div>
 
@@ -123,7 +113,7 @@ export const BrumaVisitFooter: React.FC = () => {
       <footer className="bruma-footer">
         <i>maestri vodnizza</i>
         <span>
-          AV. ARAUCO 53, LA SERENA · VENTAS {STORE_CONFIG.whatsappDisplay} · WEBPAY · MERCADO LIBRE
+          AV. ARAUCO 53, LA SERENA · VENTAS {STORE_CONFIG.whatsappDisplay} · MERCADO PAGO
         </span>
         <a href="#proceso">VOLVER ARRIBA ↑</a>
       </footer>

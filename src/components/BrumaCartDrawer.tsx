@@ -26,7 +26,6 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
   if (!isDrawerOpen) return null;
 
   const remainingForFreeLocal = Math.max(0, STORE_CONFIG.freeLocalShippingThreshold - subtotal);
-  const transferSubtotal = Math.round(subtotal * 0.95);
 
   const cartWaMessage =
     items.length > 0
@@ -137,12 +136,8 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
                 <span className="cart-total__main">{formatCLP(subtotal)}</span>
               </div>
               <div className="cart-total__row" style={{ color: 'var(--success)' }}>
-                <span>Webpay / Mercado Pago</span>
-                <strong>12× {formatCLP(Math.round(subtotal / 12))} sin interés</strong>
-              </div>
-              <div className="cart-total__row" style={{ color: '#7f5e2c' }}>
-                <span>Transferencia directa (-5%)</span>
-                <strong>{formatCLP(transferSubtotal)}</strong>
+                <span>Mercado Pago</span>
+                <strong>Hasta 12× {formatCLP(Math.round(subtotal / 12))}</strong>
               </div>
 
               <button
@@ -155,7 +150,7 @@ export const BrumaCartDrawer: React.FC<BrumaCartDrawerProps> = ({ onProceedToChe
                   onProceedToCheckout();
                 }}
               >
-                IR A PAGAR (WEBPAY / MERCADO LIBRE) ↗
+                PAGAR CON MERCADO PAGO ↗
               </button>
 
               <a
