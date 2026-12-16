@@ -16,27 +16,30 @@ export async function GET(request) {
     const url = new URL(request.url);
     const paymentId = url.searchParams.get('payment_id') || url.searchParams.get('collection_id');
     const orderId = url.searchParams.get('orderId') || url.searchParams.get('external_reference');
-    const cfg = getMercadoPagoConfig();
+    const testMode = url.searchParams.get('mp_test') === '1';
+    const cfg = getMercadoPagoConfig(testMode);
 
     if (!cfg.hasCredentials || (!paymentId && !orderId)) {
       metric('mercadopago.payment.verified', 1, { outcome: 'unconfigured' });
       return jsonResponse(request, {
         ok: true,
         verified: false,
+        isTestMode: cfg.isTestMode,
         mpConfigured: cfg.hasCredentials,
       });
     }
 
     const mpPayment = paymentId
-      ? await fetchMercadoPagoPayment(paymentId)
-      : await searchMercadoPagoPaymentByOrder(orderId);
+      ? await fetchMercadoPagoPayment(paymentId, testMode)
+      : await searchMercadoPagoPaymentByOrder(orderId, testMode);
 
-    const normalized = normalizePaymentDetails(mpPayment);
+    const normalized = normalizePaymentDetails(mpPayment, testMode);
     if (!normalized) {
       metric('mercadopago.payment.verified', 1, { outcome: 'not_found' });
       return jsonResponse(request, {
         ok: true,
         verified: false,
+        isTestMode: cfg.isTestMode,
         mpConfigured: true,
       });
     }
@@ -45,6 +48,7 @@ export async function GET(request) {
     return jsonResponse(request, {
       ok: true,
       verified: true,
+      isTestMode: cfg.isTestMode,
       mpConfigured: true,
       orderId: mpPayment.external_reference || orderId || '',
       ...normalized,

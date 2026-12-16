@@ -183,9 +183,14 @@ async function tryApiPost<T>(endpoint: string, body: unknown): Promise<T | null>
   }
 }
 
+export function isMercadoPagoTestMode(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).get('mp_test') === '1';
+}
+
 export async function createPaymentSession(
   gateway: GatewayId,
-  payload: { customer: CheckoutCustomer; items: CheckoutItemPayload[] }
+  payload: { customer: CheckoutCustomer; items: CheckoutItemPayload[]; testMode?: boolean }
 ) {
   const endpointMap: Record<GatewayId, string> = {
     webpay: '/api/payments/webpay/create',
@@ -194,7 +199,12 @@ export async function createPaymentSession(
     transfer: '/api/payments/transfer/create',
   };
 
-  const apiData = await tryApiPost<any>(endpointMap[gateway], payload);
+  const bodyPayload =
+    gateway === 'mercadopago'
+      ? { ...payload, testMode: payload.testMode ?? isMercadoPagoTestMode() }
+      : payload;
+
+  const apiData = await tryApiPost<any>(endpointMap[gateway], bodyPayload);
   if (apiData) {
     if (apiData.order) {
       saveLocalOrder(apiData.order);
@@ -336,16 +346,20 @@ export async function confirmPaymentSimulation(
 export async function verifyMercadoPagoReturn(
   orderId: string,
   paymentId?: string | null,
-  mpStatus?: string | null
+  mpStatus?: string | null,
+  testMode = isMercadoPagoTestMode()
 ): Promise<OrderRecord | null> {
+  let verifiedPayload: any = null;
   try {
     const query = new URLSearchParams({ orderId });
     if (paymentId) query.set('payment_id', paymentId);
+    if (testMode) query.set('mp_test', '1');
     const res = await fetch(`${API_BASE_URL}/api/payments/mercadopago/verify?${query.toString()}`);
     const contentType = res.headers.get('content-type') || '';
     if (res.ok && contentType.includes('application/json')) {
       const data = await res.json();
       if (data?.verified && data?.status) {
+        verifiedPayload = data;
         const updated = updateLocalOrder(orderId, (current) => ({
           status: data.status,
           paymentDetails: {
@@ -360,23 +374,87 @@ export async function verifyMercadoPagoReturn(
     // fallback to local order + query status
   }
 
-  if (mpStatus) {
-    const fallbackStatus =
-      mpStatus === 'approved'
-        ? 'PAGADO'
-        : mpStatus === 'pending' || mpStatus === 'in_process'
-        ? 'PENDIENTE'
-        : 'RECHAZADO';
+  const resolvedStatus =
+    verifiedPayload?.status ||
+    (mpStatus === 'approved'
+      ? 'PAGADO'
+      : mpStatus === 'pending' || mpStatus === 'in_process'
+      ? 'PENDIENTE'
+      : mpStatus
+      ? 'RECHAZADO'
+      : null);
+
+  if (resolvedStatus) {
     const updated = updateLocalOrder(orderId, (current) => ({
-      status: fallbackStatus,
+      status: resolvedStatus,
       paymentDetails: {
         ...current.paymentDetails,
-        mpPaymentId: paymentId || current.paymentDetails?.mpPaymentId || null,
-        mpStatus,
-        transactionDate: new Date().toISOString(),
+        ...(verifiedPayload?.paymentDetails || {}),
+        mpPaymentId:
+          verifiedPayload?.paymentDetails?.mpPaymentId ||
+          paymentId ||
+          current.paymentDetails?.mpPaymentId ||
+          null,
+        mpStatus: verifiedPayload?.paymentDetails?.mpStatus || mpStatus || undefined,
+        transactionDate:
+          verifiedPayload?.paymentDetails?.transactionDate || new Date().toISOString(),
       },
     }));
     if (updated) return updated;
+
+    // Fresh tab / different device fallback: synthesize order receipt from verified API/query params
+    const fallbackItems =
+      Array.isArray(verifiedPayload?.items) && verifiedPayload.items.length > 0
+        ? verifiedPayload.items
+        : [];
+    const itemsSum = fallbackItems.reduce(
+      (sum: number, item: any) => sum + (Number(item.lineTotal) || 0),
+      0
+    );
+    const totalAmount =
+      Number(verifiedPayload?.paymentDetails?.transactionAmount) || itemsSum;
+    const nowIso =
+      verifiedPayload?.paymentDetails?.transactionDate || new Date().toISOString();
+
+    const syntheticOrder: OrderRecord = {
+      orderId,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+      status: resolvedStatus,
+      paymentMethod: 'mercadopago',
+      customer: {
+        fullName: verifiedPayload?.payerName || 'Cliente Maestri Vodnizza',
+        rut: '—',
+        email: verifiedPayload?.payerEmail || 'pagos@maestrivodnizza.cl',
+        phone: '—',
+        region: 'Chile',
+        comuna: 'Despacho coordinado',
+        address: 'Coordinar vía WhatsApp',
+        documentType: 'boleta',
+      },
+      items: fallbackItems,
+      amounts: {
+        subtotal: totalAmount,
+        discount: 0,
+        shipping: 0,
+        total: totalAmount,
+        currency: 'CLP',
+      },
+      paymentDetails: {
+        gateway: 'mercadopago',
+        mode: testMode ? 'sandbox_live' : 'production',
+        ...(verifiedPayload?.paymentDetails || {}),
+        mpPaymentId:
+          verifiedPayload?.paymentDetails?.mpPaymentId || paymentId || null,
+        mpStatus: verifiedPayload?.paymentDetails?.mpStatus || mpStatus || undefined,
+        methodLabel:
+          verifiedPayload?.paymentDetails?.methodLabel || 'Mercado Pago Checkout Pro',
+        transactionDate: nowIso,
+      },
+    };
+
+    saveLocalOrder(syntheticOrder);
+    return syntheticOrder;
   }
 
   return fetchOrderById(orderId);

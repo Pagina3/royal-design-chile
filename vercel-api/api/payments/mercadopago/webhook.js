@@ -17,6 +17,7 @@ export function GET(request) {
 export async function POST(request) {
   try {
     const url = new URL(request.url);
+    const testMode = url.searchParams.get('mp_test') === '1';
     let body = {};
     try {
       body = await request.json();
@@ -30,19 +31,20 @@ export async function POST(request) {
       url.searchParams.get('data.id') ||
       (topic === 'payment' ? body?.id || url.searchParams.get('id') : null);
 
-    const cfg = getMercadoPagoConfig();
+    const cfg = getMercadoPagoConfig(testMode);
     if (!cfg.hasCredentials || !paymentId) {
       metric('mercadopago.webhook.processed', 1, { outcome: 'ignored' });
       return jsonResponse(request, { ok: true, received: true, verified: false });
     }
 
-    const mpPayment = await fetchMercadoPagoPayment(paymentId);
-    const normalized = normalizePaymentDetails(mpPayment);
+    const mpPayment = await fetchMercadoPagoPayment(paymentId, testMode);
+    const normalized = normalizePaymentDetails(mpPayment, testMode);
 
     console.log(
       '[MP Webhook]',
       JSON.stringify({
         topic,
+        testMode,
         paymentId: String(paymentId),
         orderId: mpPayment?.external_reference || null,
         status: normalized?.status || 'UNKNOWN',

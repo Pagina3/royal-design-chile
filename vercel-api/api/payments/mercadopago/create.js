@@ -15,6 +15,7 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const { customer, items } = body || {};
+    const testMode = Boolean(body?.testMode);
 
     const order = buildOrderSnapshot({
       customer,
@@ -31,12 +32,14 @@ export async function POST(request) {
       order,
       appBaseUrl,
       apiBaseUrl,
+      testMode,
     });
 
     order.paymentDetails = {
       ...order.paymentDetails,
       preferenceId: pref.preferenceId,
       mode: pref.mode,
+      isTestMode: Boolean(pref.isTestMode),
     };
 
     mode = pref.mode;

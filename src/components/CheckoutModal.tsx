@@ -22,6 +22,7 @@ import {
   createPaymentSession,
   fetchOrderById,
   GatewayId,
+  isMercadoPagoTestMode,
   verifyMercadoPagoReturn,
 } from '../services/paymentService';
 import { getMercadoPagoCheckoutLink } from '../config/mercadoPagoLinks';
@@ -109,6 +110,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   // Final order receipt
   const [orderReceipt, setOrderReceipt] = useState<OrderResponse | null>(null);
+  const mpTestMode = isMercadoPagoTestMode();
 
   useEffect(() => {
     if (!isOpen) return;
@@ -117,9 +119,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       const params = new URLSearchParams(window.location.search);
       const mpStatus = params.get('mp_status');
       const mpPaymentId = params.get('payment_id') || params.get('collection_id');
+      const urlTestMode = params.get('mp_test') === '1';
 
       const resolveOrder = mpStatus
-        ? verifyMercadoPagoReturn(externalOrderId, mpPaymentId, mpStatus)
+        ? verifyMercadoPagoReturn(externalOrderId, mpPaymentId, mpStatus, urlTestMode)
         : fetchOrderById(externalOrderId);
 
       resolveOrder
@@ -131,7 +134,8 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             }
             setStep('receipt');
             if (mpStatus) {
-              window.history.replaceState({}, '', window.location.pathname);
+              const cleanSearch = urlTestMode ? '?mp_test=1' : '';
+              window.history.replaceState({}, '', `${window.location.pathname}${cleanSearch}`);
             }
           }
         })
@@ -213,7 +217,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         })),
       };
 
-      const data = await createPaymentSession(gateway, payload);
+      const data = await createPaymentSession(gateway, {
+        ...payload,
+        testMode: mpTestMode,
+      });
       if (!data.ok) {
         throw new Error(data.error || 'No pudimos iniciar el pago.');
       }
@@ -478,6 +485,23 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   2. Medio de Pago
                 </h4>
 
+                {mpTestMode && (
+                  <div
+                    style={{
+                      marginBottom: '10px',
+                      padding: '10px 12px',
+                      borderRadius: '8px',
+                      background: '#FFF7E8',
+                      border: '1px solid #E5B95C',
+                      color: '#6E4C0A',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                    }}
+                  >
+                    Modo Prueba (Sandbox) activo · Puedes pagar con tarjetas de prueba de Mercado Pago sin cargos reales.
+                  </div>
+                )}
+
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                   <label className="gateway-option gateway-option--selected">
                     <input type="radio" name="gateway" checked readOnly />
@@ -707,8 +731,26 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 <CheckCircle2 size={28} color="var(--success)" />
               )}
               <div>
-                <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase' }}>
-                  Estado: {orderReceipt.status.replace('_', ' ')}
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                  <div style={{ fontSize: '12px', fontWeight: 700, textTransform: 'uppercase' }}>
+                    Estado: {orderReceipt.status.replace('_', ' ')}
+                  </div>
+                  {orderReceipt.paymentDetails?.mode === 'sandbox_live' && (
+                    <span
+                      style={{
+                        fontSize: '10px',
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        borderRadius: '999px',
+                        background: '#FFF7E8',
+                        border: '1px solid #E5B95C',
+                        color: '#6E4C0A',
+                        letterSpacing: '0.06em',
+                      }}
+                    >
+                      COMPRA DE PRUEBA (SANDBOX)
+                    </span>
+                  )}
                 </div>
                 <strong style={{ fontSize: '18px' }}>
                   Orden {orderReceipt.orderId} · {formatCLP(orderReceipt.amounts.total)}

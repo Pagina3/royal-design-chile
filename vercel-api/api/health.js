@@ -11,6 +11,7 @@ export function GET(request) {
     ok: true,
     service: 'maestri-vodnizza-api',
     mpConfigured: mp.hasCredentials,
+    mpTestConfigured: mp.hasTestCredentials,
     mode: mp.mode,
     appBaseUrl: (process.env.APP_BASE_URL || 'https://pagina3.github.io/maestri-vodnizza').trim(),
     timestamp: new Date().toISOString(),
