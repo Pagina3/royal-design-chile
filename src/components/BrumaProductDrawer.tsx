@@ -51,6 +51,9 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
   const activeImage = activeColor.image || product.image;
   const unitPrice = product.basePrice + activeSize.priceDelta;
   const mpDirectLink = getMercadoPagoDirectLink(product.id, activeSize.id);
+  const showComparePrice = Boolean(
+    product.compareAtPrice && activeSize.priceDelta === 0 && product.compareAtPrice > unitPrice
+  );
 
   const waUrl = buildWhatsAppUrl(
     `Hola *Maestri Vodnizza*, me interesa el modelo *${product.name}* (SKU ${product.sku}) en tapiz *${activeColor.name} (${activeColor.fabric})*, pero necesito cotizarlo *a la medida*.`
@@ -81,132 +84,149 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
 
   return (
     <div
-      className="bruma-drawer-backdrop"
+      className="product-modal-backdrop"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="bruma-drawer-title"
     >
-      <aside className="bruma-drawer" onClick={(e) => e.stopPropagation()}>
-        <div className="drawer-inner">
-          <div className="drawer-head">
-            <p className="drawer-kicker">
-              {String(Math.max(1, productIndex + 1)).padStart(2, '0')} /{' '}
-              {String(PRODUCTS.length).padStart(2, '0')} · {product.category}
-            </p>
-            <button
-              type="button"
-              className="drawer-close"
-              onClick={onClose}
-              aria-label="Cerrar panel"
-            >
-              ×
-            </button>
-          </div>
-
-          <div ref={visualWrapRef} className="drawer-product-wrap">
-            <img
-              className="drawer-product"
-              src={activeImage}
-              alt={`${product.name} — ${activeColor.name}`}
-            />
-          </div>
-
-          <h2 id="bruma-drawer-title">{product.name}</h2>
-          <p className="drawer-desc">{product.fullDesc}</p>
-
-          <div className="drawer-tags">
-            <span>{product.sku}</span>
-            <span>·</span>
-            <span>{product.leadTime}</span>
-            <span>·</span>
-            <span>12× {formatCLP(Math.round(unitPrice / 12))} SIN INTERÉS</span>
-          </div>
-
-          <div>
-            <div className="option-label" style={{ marginBottom: '7px' }}>
-              TAPIZ Y COLOR · {activeColor.name} ({activeColor.fabric})
-            </div>
-            <div className="choices" role="group" aria-label="Tapiz y color">
-              {product.colors.map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  className="choice"
-                  aria-pressed={activeColor.id === c.id ? 'true' : 'false'}
-                  onClick={() => setSelectedColorId(c.id)}
-                >
-                  <span className="swatch-chip" style={{ backgroundColor: c.hex }} />
-                  {c.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="option-label" style={{ marginBottom: '7px' }}>
-              FORMATO Y MEDIDAS · {activeSize.dimensions}
-            </div>
-            <div className="choices" role="group" aria-label="Formato y medidas">
-              {product.sizes.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className="choice"
-                  aria-pressed={activeSize.id === s.id ? 'true' : 'false'}
-                  onClick={() => setSelectedSizeId(s.id)}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="drawer-specs">
-            <div>
-              <strong>Estructura:</strong> {product.specs.estructura}
-            </div>
-            <div>
-              <strong>Relleno:</strong> {product.specs.relleno}
-            </div>
-            <div>
-              <strong>Garantía:</strong> {product.specs.garantia}
-            </div>
-          </div>
-
+      <div className="product-modal" onClick={(e) => e.stopPropagation()}>
+        <div className="product-modal-head">
+          <p className="drawer-kicker" style={{ margin: 0 }}>
+            {String(Math.max(1, productIndex + 1)).padStart(2, '0')} /{' '}
+            {String(PRODUCTS.length).padStart(2, '0')} · {product.category}
+          </p>
           <button
-            id="add"
             type="button"
-            className="primary drawer-add"
-            onClick={handleAddWithFly}
+            className="drawer-close"
+            onClick={onClose}
+            aria-label="Cerrar ficha"
           >
-            AGREGAR · {formatCLP(unitPrice)}
+            ×
           </button>
+        </div>
 
-          {mpDirectLink && (
+        <div className="product-modal-body">
+          <div className="product-modal-left">
+            <div ref={visualWrapRef} className="product-modal-media">
+              <img
+                className="product-modal-img"
+                src={activeImage}
+                alt={`${product.name} — ${activeColor.name}`}
+              />
+            </div>
+
+            <div className="drawer-specs">
+              <div>
+                <strong>Estructura:</strong> {product.specs.estructura}
+              </div>
+              <div>
+                <strong>Relleno:</strong> {product.specs.relleno}
+              </div>
+              <div>
+                <strong>Garantía:</strong> {product.specs.garantia}
+              </div>
+            </div>
+          </div>
+
+          <div className="product-modal-right">
+            <h2 id="bruma-drawer-title" className="product-modal-title">
+              {product.name}
+            </h2>
+
+            <div className="product-modal-price-row">
+              <span className="product-modal-price">{formatCLP(unitPrice)}</span>
+              {showComparePrice && product.compareAtPrice && (
+                <span className="product-modal-compare">
+                  {formatCLP(product.compareAtPrice)}
+                </span>
+              )}
+              <span className="product-modal-shipping">Despacho gratis</span>
+            </div>
+
+            <p className="drawer-desc">{product.fullDesc}</p>
+
+            <div className="drawer-tags">
+              <span>{product.sku}</span>
+              <span>·</span>
+              <span>{product.leadTime}</span>
+              <span>·</span>
+              <span>12× {formatCLP(Math.round(unitPrice / 12))} SIN INTERÉS</span>
+            </div>
+
+            <div>
+              <div className="option-label" style={{ marginBottom: '7px' }}>
+                TAPIZ Y COLOR · {activeColor.name} ({activeColor.fabric})
+              </div>
+              <div className="choices" role="group" aria-label="Tapiz y color">
+                {product.colors.map((c) => (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className="choice"
+                    aria-pressed={activeColor.id === c.id ? 'true' : 'false'}
+                    onClick={() => setSelectedColorId(c.id)}
+                  >
+                    <span className="swatch-chip" style={{ backgroundColor: c.hex }} />
+                    {c.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <div className="option-label" style={{ marginBottom: '7px' }}>
+                FORMATO Y MEDIDAS · {activeSize.dimensions}
+              </div>
+              <div className="choices" role="group" aria-label="Formato y medidas">
+                {product.sizes.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className="choice"
+                    aria-pressed={activeSize.id === s.id ? 'true' : 'false'}
+                    onClick={() => setSelectedSizeId(s.id)}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button
+              id="add"
+              type="button"
+              className="primary drawer-add"
+              onClick={handleAddWithFly}
+            >
+              AGREGAR · {formatCLP(unitPrice)}
+            </button>
+
+            {mpDirectLink && (
+              <a
+                href={mpDirectLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-mp-direct"
+              >
+                <CreditCard size={15} />
+                PAGAR DIRECTO CON MERCADO PAGO · {formatCLP(unitPrice)}
+              </a>
+            )}
+
             <a
-              href={mpDirectLink}
+              href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-mp-direct"
+              className="btn-cream-outline"
+              style={{ width: '100%' }}
             >
-              <CreditCard size={15} />
-              PAGAR DIRECTO CON MERCADO PAGO · {formatCLP(unitPrice)}
+              <MessageCircle size={15} />
+              ¿Otra medida? Cotizar por WhatsApp
             </a>
-          )}
-
-          <a
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-cream-outline"
-            style={{ width: '100%' }}
-          >
-            <MessageCircle size={15} />
-            ¿Otra medida? Cotizar por WhatsApp
-          </a>
+          </div>
         </div>
-      </aside>
+      </div>
     </div>
   );
 };
