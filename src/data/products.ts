@@ -59,9 +59,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/chester-premium.jpg',
     leadTime: '12 a 15 días hábiles',
     colors: [
-      { id: 'conac', name: 'Cuero Coñac', fabric: 'Cuero Ecológico P.U. / Tapiz a elección', hex: '#6E3A24' },
-      { id: 'tabaco', name: 'Tabaco Oscuro', fabric: 'Felpa / Lino Impermeable', hex: '#43281C' },
-      { id: 'negro', name: 'Ónix Clásico', fabric: 'Cuero Ecológico P.U.', hex: '#222120' },
+      { id: 'conac', name: 'Cuero Coñac', fabric: 'Cuero Ecológico P.U.', hex: '#6E3A24', image: './images/chester-premium.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 200 × 85 cm · Resortes ($395.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
@@ -91,9 +89,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/chester-colores.jpg',
     leadTime: '15 a 18 días hábiles',
     colors: [
-      { id: 'patchwork', name: 'Patchwork Multicolor', fabric: 'Cuero & Gamuza Atelier', hex: '#C94A29' },
-      { id: 'tierra', name: 'Tonos Tierra & Coñac', fabric: 'Cuero Plena Flor', hex: '#8A4E2D' },
-      { id: 'nocturno', name: 'Negro & Carmesí', fabric: 'Cuero Plena Flor', hex: '#382224' },
+      { id: 'patchwork', name: 'Patchwork Multicolor', fabric: 'Cuero & Gamuza Atelier', hex: '#C94A29', image: './images/chester-colores.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 200 × 85 cm', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
@@ -120,9 +116,8 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/chester-seccional.jpg',
     leadTime: '14 a 18 días hábiles',
     colors: [
-      { id: 'camel', name: 'Camel Tostado', fabric: 'Terciopelo Antimanchas', hex: '#9E7551' },
-      { id: 'marfil', name: 'Marfil Crema', fabric: 'Lino Impermeable', hex: '#DFD8CC' },
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Felpa / Cuerina a elección', hex: '#43464B' },
+      { id: 'camel', name: 'Camel Tostado', fabric: 'Terciopelo Antimanchas', hex: '#9E7551', image: './images/chester-seccional.jpg' },
+      { id: 'marfil', name: 'Marfil Crema', fabric: 'Lino Impermeable', hex: '#DFD8CC', image: './images/chester-seccional-marfil.jpg' },
     ],
     sizes: [
       { id: '200-esp', label: '200 × 200 cm · Espuma ($490.000)', dimensions: '200 × 200 × 78 cm', priceDelta: 0 },
@@ -153,9 +148,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/chester-tradicional.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'marfil', name: 'Marfil Arena', fabric: 'Lino Natural Easy-Clean', hex: '#D9D2C5' },
-      { id: 'beige', name: 'Avellana Suave', fabric: 'Lino Natural Easy-Clean', hex: '#B4A592' },
-      { id: 'perla', name: 'Gris Perla', fabric: 'Lino Natural Easy-Clean', hex: '#BDBFC2' },
+      { id: 'marfil', name: 'Marfil Arena', fabric: 'Lino Natural Easy-Clean', hex: '#D9D2C5', image: './images/chester-tradicional.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Básico 200 × 85 cm · Densidad 21 ($329.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
@@ -203,6 +196,7 @@ export const PRODUCTS: SofaProduct[] = [
         name: 'Verde Esmeralda',
         fabric: 'Terciopelo Alemán',
         hex: '#1B5E4A',
+        image: './images/chesterfit-esmeralda.jpg',
       },
     ],
     sizes: [
@@ -230,9 +224,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/sofa-alonso.jpg',
     leadTime: '12 a 15 días hábiles',
     colors: [
-      { id: 'pizarra', name: 'Azul Pizarra', fabric: 'Felpa Pet-Friendly', hex: '#485B6B' },
-      { id: 'grafito', name: 'Gris Marengo', fabric: 'Felpa Pet-Friendly', hex: '#3E4147' },
-      { id: 'arena', name: 'Arena Neutro', fabric: 'Lino Belga', hex: '#CFC5B4' },
+      { id: 'pizarra', name: 'Azul Pizarra', fabric: 'Felpa Pet-Friendly', hex: '#485B6B', image: './images/sofa-alonso.jpg' },
     ],
     sizes: [
       { id: 'std', label: '3 Cuerpos 200 × 85 cm', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
@@ -260,9 +252,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/sofa-anis.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'cielo', name: 'Azul Cielo', fabric: 'Terciopelo Mate', hex: '#3D83D1' },
-      { id: 'petroleo', name: 'Azul Petróleo', fabric: 'Terciopelo Mate', hex: '#234254' },
-      { id: 'gris', name: 'Gris Plata', fabric: 'Terciopelo Mate', hex: '#9A9EA4' },
+      { id: 'cielo', name: 'Azul Cielo', fabric: 'Terciopelo Mate', hex: '#3D83D1', image: './images/sofa-anis.jpg' },
     ],
     sizes: [
       { id: '3c', label: '3 Cuerpos 200 × 85 cm', dimensions: '200 × 85 × 82 cm', priceDelta: 0 },
@@ -289,9 +279,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/sofa-adonay.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'perla', name: 'Gris Perla Bouclé', fabric: 'Bouclé Europeo / Tapiz a elección', hex: '#C7C8C9' },
-      { id: 'marfil', name: 'Marfil Cálido', fabric: 'Bouclé Europeo', hex: '#EAE4D8' },
-      { id: 'topo', name: 'Gris Topo', fabric: 'Felpa / Lino a elección', hex: '#8F8A82' },
+      { id: 'perla', name: 'Gris Perla Bouclé', fabric: 'Bouclé Europeo', hex: '#C7C8C9', image: './images/sofa-adonay.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 200 × 85 cm · Super Soft ($349.990)', dimensions: '200 × 85 × 76 cm', priceDelta: 0 },
@@ -320,9 +308,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/sofa-inglaterra.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'acero', name: 'Gris Acero', fabric: 'Felpa Antimanchas', hex: '#767E87' },
-      { id: 'carbon', name: 'Carbón Mate', fabric: 'Felpa Antimanchas', hex: '#3A3D42' },
-      { id: 'arena', name: 'Beige Lino', fabric: 'Lino Belga', hex: '#CFC5B3' },
+      { id: 'acero', name: 'Gris Acero', fabric: 'Felpa Antimanchas', hex: '#767E87', image: './images/sofa-inglaterra.jpg' },
     ],
     sizes: [
       { id: '170', label: '170 × 85 cm · Resortes y Super Soft ($349.990)', dimensions: '170 × 85 × 76 cm', priceDelta: 0 },
@@ -351,9 +337,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/comedor-gaviota.jpg',
     leadTime: '15 a 20 días hábiles',
     colors: [
-      { id: 'champana', name: 'Terciopelo Champaña', fabric: 'Terciopelo Antimanchas', hex: '#CFCBC4' },
-      { id: 'arena', name: 'Beige Visón', fabric: 'Lino Belga', hex: '#B9AE9C' },
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Terciopelo Antimanchas', hex: '#4B4E53' },
+      { id: 'pino-grafito', name: 'Pino Natural · Sillas Gris Grafito', fabric: 'Madera Pino + Felpa Grafito', hex: '#4A494C', image: './images/comedor-gaviota.jpg' },
     ],
     sizes: [
       {
@@ -397,9 +381,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/sofa-velora.jpg',
     leadTime: '15 a 18 días hábiles',
     colors: [
-      { id: 'marfil', name: 'Marfil Velora', fabric: 'Lino Bouclé Europeo', hex: '#DDD7CC' },
-      { id: 'arena', name: 'Arena Tostada', fabric: 'Lino Bouclé Europeo', hex: '#C5B8A5' },
-      { id: 'piedra', name: 'Gris Piedra', fabric: 'Lino Bouclé Europeo', hex: '#9D9C98' },
+      { id: 'marfil', name: 'Marfil Velora', fabric: 'Lino Bouclé Europeo', hex: '#DDD7CC', image: './images/sofa-velora.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 300 × 90 cm', dimensions: '300 × 90 × 76 cm', priceDelta: 0 },
@@ -426,9 +408,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/respaldo-geometrico.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'beige-jacquard', name: 'Beige Jacquard', fabric: 'Lino Jacquard Europeo', hex: '#D4C8B8' },
-      { id: 'arena', name: 'Arena Lisa', fabric: 'Lino Belga', hex: '#CFC3B2' },
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Lino Belga', hex: '#4B4E53' },
+      { id: 'beige-jacquard', name: 'Beige Jacquard', fabric: 'Lino Jacquard Europeo', hex: '#D4C8B8', image: './images/respaldo-geometrico.jpg' },
     ],
     sizes: [
       { id: '2p', label: 'Para 2 Plazas (150 × 135 cm)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
@@ -456,9 +436,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/respaldo-capitone.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'negro', name: 'Ecocuero Negro', fabric: 'Cuero Ecológico Premium', hex: '#1F2022' },
-      { id: 'conac', name: 'Café Coñac', fabric: 'Cuero Ecológico Premium', hex: '#6E3A24' },
-      { id: 'marfil', name: 'Terciopelo Marfil', fabric: 'Terciopelo Antimanchas', hex: '#E0D9CD' },
+      { id: 'negro', name: 'Ecocuero Negro', fabric: 'Cuero Ecológico Premium', hex: '#1F2022', image: './images/respaldo-capitone.jpg' },
     ],
     sizes: [
       { id: '2p', label: 'Para 2 Plazas (150 × 135 cm)', dimensions: '150 × 135 × 11 cm', priceDelta: 0 },
@@ -487,9 +465,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/respaldo-princess.jpg',
     leadTime: '10 a 12 días hábiles',
     colors: [
-      { id: 'marfil', name: 'Lino Marfil', fabric: 'Lino Natural Easy-Clean', hex: '#DDD4C5' },
-      { id: 'rosa', name: 'Rosa Palo', fabric: 'Terciopelo Antimanchas', hex: '#CBB1B0' },
-      { id: 'perla', name: 'Gris Perla', fabric: 'Terciopelo Antimanchas', hex: '#B9BCBF' },
+      { id: 'marfil', name: 'Lino Marfil', fabric: 'Lino Natural Easy-Clean', hex: '#DDD4C5', image: './images/respaldo-princess.jpg' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 140 cm · $160.000)', dimensions: '150 × 140 × 11 cm', priceDelta: 0 },
@@ -518,9 +494,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/respaldo-acanalado.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'arena', name: 'Lino Arena', fabric: 'Lino Belga', hex: '#CFC3B2' },
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Felpa Antimanchas', hex: '#43464B' },
-      { id: 'marino', name: 'Azul Marino', fabric: 'Terciopelo Mate', hex: '#1F2F4C' },
+      { id: 'arena', name: 'Lino Arena', fabric: 'Lino Belga', hex: '#CFC3B2', image: './images/respaldo-acanalado.jpg' },
     ],
     sizes: [
       { id: '2p', label: 'Para 2 Plazas (150 × 135 cm)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
@@ -548,9 +522,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/banqueta-baul.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'marino', name: 'Azul Marino', fabric: 'Terciopelo Mate', hex: '#1F2F4C' },
-      { id: 'arena', name: 'Lino Arena', fabric: 'Lino Belga', hex: '#CFC3B2' },
-      { id: 'esmeralda', name: 'Verde Bosque', fabric: 'Terciopelo Alemán', hex: '#1F4B3B' },
+      { id: 'marino', name: 'Azul Marino', fabric: 'Terciopelo Mate', hex: '#1F2F4C', image: './images/banqueta-baul.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Pie de Cama 140 × 45 cm', dimensions: '140 × 45 × 46 cm', priceDelta: 0 },
@@ -578,9 +550,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/mesa-centro-ovalada.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'miel', name: 'Pino Miel Barnizado', fabric: 'Madera Sólida Sellada', hex: '#B67E47' },
-      { id: 'natural', name: 'Pino Natural Mate', fabric: 'Madera Sólida Sellada', hex: '#CBB9A0' },
-      { id: 'castano', name: 'Castaño Oscuro', fabric: 'Madera Sólida Sellada', hex: '#6B3D22' },
+      { id: 'miel', name: 'Pino Miel Barnizado', fabric: 'Madera Sólida Sellada', hex: '#C98C47', image: './images/mesa-centro-ovalada.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Grande 100 × 50 cm', dimensions: '100 × 50 × 45 cm', priceDelta: 0 },
@@ -607,9 +577,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/mesa-centro-redonda.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'miel', name: 'Pino Miel Barnizado', fabric: 'Madera Sólida Sellada', hex: '#B67E47' },
-      { id: 'natural', name: 'Pino Natural Mate', fabric: 'Madera Sólida Sellada', hex: '#CBB9A0' },
-      { id: 'castano', name: 'Castaño Oscuro', fabric: 'Madera Sólida Sellada', hex: '#6B3D22' },
+      { id: 'miel', name: 'Pino Miel Barnizado', fabric: 'Madera Sólida Sellada', hex: '#C98C47', image: './images/mesa-centro-redonda.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Chica Ø 50 cm', dimensions: '50 cm diámetro × 45 cm alto', priceDelta: 0 },
@@ -630,17 +598,15 @@ export const PRODUCTS: SofaProduct[] = [
     tag: 'Super Soft · Densidad Alta',
     basePrice: 339990,
     compareAtPrice: 389990,
-    photoPending: true,
     shortDesc:
       'Sofá Lucas de 200 × 85 cm ($339.990, antes $389.990) con densidad super soft y alta densidad. Tapiz a elección.',
     fullDesc:
       'Sofá Lucas confeccionado a mano en taller propio (200 × 85 cm) con combinación de espuma densidad alta y cubierta super soft. Puedes elegir tela, color y patas a tono.',
-    image: './images/foto-pendiente.svg',
+    image: './images/sofa-lucas-gris.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'gris', name: 'Gris Acero', fabric: 'Felpa / Lino a elección', hex: '#6F7680' },
-      { id: 'arena', name: 'Lino Arena', fabric: 'Lino Impermeable', hex: '#CFC3B2' },
-      { id: 'marino', name: 'Azul Marino', fabric: 'Terciopelo Antimanchas', hex: '#1F2F4C' },
+      { id: 'gris-jaspeado', name: 'Gris Jaspeado', fabric: 'Tela Tejida Jaspeada', hex: '#787D84', image: './images/sofa-lucas-gris.jpg' },
+      { id: 'blanco-marfil', name: 'Blanco Marfil', fabric: 'Felpa Suave Antimanchas', hex: '#E6E3DC', image: './images/sofa-lucas-marfil.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 200 × 85 cm', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
@@ -661,17 +627,15 @@ export const PRODUCTS: SofaProduct[] = [
     tag: 'Diseño Cuadrado 200×85',
     basePrice: 349990,
     compareAtPrice: 389990,
-    photoPending: true,
     shortDesc:
       'Sofá Emilio de líneas cuadradas (200 × 85 cm · $349.990, antes $389.990) en densidad 24 y tapiz a elección.',
     fullDesc:
       'Sofá Emilio de corte cuadrado moderno en medidas 200 × 85 cm ($349.990, antes $389.990), espuma densidad 24 de comfort firme y tapiz a elección.',
-    image: './images/foto-pendiente.svg',
+    image: './images/sofa-emilio-beige.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'camel', name: 'Camel', fabric: 'Felpa / Lino a elección', hex: '#9E7551' },
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Lino Impermeable', hex: '#43464B' },
-      { id: 'beige', name: 'Beige Arena', fabric: 'Felpa Antimanchas', hex: '#CFC5B4' },
+      { id: 'beige-avellana', name: 'Beige Avellana', fabric: 'Tela Lino Tejida', hex: '#B2917B', image: './images/sofa-emilio-beige.jpg' },
+      { id: 'gris-jaspeado', name: 'Gris Jaspeado', fabric: 'Tela Lino Tejida', hex: '#9BA0A6', image: './images/sofa-emilio-gris.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 200 × 85 cm', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
@@ -691,17 +655,14 @@ export const PRODUCTS: SofaProduct[] = [
     category: 'Sofás',
     tag: 'Línea Modular Orgánica',
     basePrice: 790990,
-    photoPending: true,
     shortDesc:
       'Sofá Nube de diseño envolvente extra mullido ($790.990) con tapiz y tono a elección a pedido.',
     fullDesc:
       'Sofá Nube ($790.990) de silueta blanda y profunda tipo lounge, tapizado a mano en bouclé, lino impermeable o terciopelo según tu espacio.',
-    image: './images/foto-pendiente.svg',
+    image: './images/sofa-nube.jpg',
     leadTime: '12 a 16 días hábiles',
     colors: [
-      { id: 'marfil', name: 'Marfil Nube', fabric: 'Bouclé Europeo / Lino', hex: '#EAE4D8' },
-      { id: 'arena', name: 'Arena Suave', fabric: 'Bouclé Europeo', hex: '#CFC3B2' },
-      { id: 'piedra', name: 'Gris Piedra', fabric: 'Lino Belga Antimanchas', hex: '#8F8E8A' },
+      { id: 'boucle-arena', name: 'Bouclé Arena', fabric: 'Bouclé Europeo', hex: '#D8C6AC', image: './images/sofa-nube.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 240 × 100 cm', dimensions: '240 × 100 × 76 cm', priceDelta: 0 },
@@ -721,17 +682,14 @@ export const PRODUCTS: SofaProduct[] = [
     category: 'Sofás',
     tag: '190×85 · Resortes & Tachas',
     basePrice: 390000,
-    photoPending: true,
     shortDesc:
       'Elegante Sofá Modelo Milán (190 × 85 cm · $390.000) con resortes, zócalo de madera y finos detalles de tachas.',
     fullDesc:
       'Sofá Modelo Milán de 190 × 85 cm ($390.000) con cojines de resortes y espuma de alta densidad, base con patas y zócalo de madera decorado con finas tachas. Tapiz y tonos a elección.',
-    image: './images/foto-pendiente.svg',
+    image: './images/sofa-milan.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'marfil', name: 'Marfil Clásico', fabric: 'Lino / Felpa a elección', hex: '#DFD8CC' },
-      { id: 'chocolate', name: 'Café Chocolate', fabric: 'Felpa Antimanchas', hex: '#4E3426' },
-      { id: 'grafito', name: 'Gris Marengo', fabric: 'Lino Impermeable', hex: '#4A4D52' },
+      { id: 'gris-acero', name: 'Gris Acero', fabric: 'Terciopelo Antimanchas', hex: '#606873', image: './images/sofa-milan.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 190 × 85 cm', dimensions: '190 × 85 × 78 cm', priceDelta: 0 },
@@ -745,37 +703,6 @@ export const PRODUCTS: SofaProduct[] = [
     },
   },
   {
-    id: 'sofa-cama-l',
-    sku: 'MV-SCL-023',
-    name: 'Sofá Cama en L',
-    category: 'Sofás',
-    tag: 'Doble Función · Con Pocket',
-    basePrice: 489990,
-    compareAtPrice: 689990,
-    photoPending: true,
-    shortDesc:
-      'Sofá Cama en L ($489.990, antes $689.990) con asiento de resortes pocket y tapiz a elección.',
-    fullDesc:
-      'Práctico y amplio Sofá Cama en L ($489.990, antes $689.990) con relleno de resortes pocket para descanso diario o visitas. Elige el color y textura de tapiz.',
-    image: './images/foto-pendiente.svg',
-    leadTime: '14 a 18 días hábiles',
-    colors: [
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Felpa / Lino Impermeable', hex: '#43464B' },
-      { id: 'arena', name: 'Beige Arena', fabric: 'Lino Impermeable', hex: '#CFC3B2' },
-      { id: 'marino', name: 'Azul Marino', fabric: 'Felpa Antimanchas', hex: '#1F2F4C' },
-    ],
-    sizes: [
-      { id: 'std', label: 'Formato en L 240 × 160 cm', dimensions: '240 × 160 × 82 cm', priceDelta: 0 },
-    ],
-    specs: {
-      estructura: 'Madera nativa reforzada con mecanismo extensible de sofá cama',
-      relleno: 'Respaldo confortable + asiento con resortes pocket encapsulados',
-      tapiz: 'Color de tapiz a elección en felpa, lino o cuerina',
-      patas: 'Patas y herrajes metálicos de alto soporte',
-      garantia: '5 años en estructura · 2 años en tapicería',
-    },
-  },
-  {
     id: 'sofa-cama',
     sku: 'MV-SCA-024',
     name: 'Sofá Cama',
@@ -783,17 +710,15 @@ export const PRODUCTS: SofaProduct[] = [
     tag: '3 Posiciones · Con Pocket',
     basePrice: 349990,
     compareAtPrice: 449990,
-    photoPending: true,
     shortDesc:
       'Sofá Cama de 3 posiciones ($349.990, antes $449.990) con mecanismo de fierro y asiento relleno con pocket.',
     fullDesc:
       'Sofá Cama versátil ($349.990, antes $449.990) equipado con mecanismo metálico reforzado de 3 posiciones reclinables y asiento con resortes pocket. Color de tapiz a elección.',
-    image: './images/foto-pendiente.svg',
+    image: './images/sofa-cama-azul.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'marengo', name: 'Gris Marengo', fabric: 'Lino Impermeable / Felpa', hex: '#4A4E54' },
-      { id: 'petroleo', name: 'Azul Petróleo', fabric: 'Felpa Antimanchas', hex: '#234254' },
-      { id: 'camel', name: 'Camel', fabric: 'Lino Belga', hex: '#9E7551' },
+      { id: 'azul-marino', name: 'Azul Marino', fabric: 'Felpa Antimanchas', hex: '#1E3A78', image: './images/sofa-cama-azul.jpg' },
+      { id: 'gris-grafito', name: 'Gris Grafito', fabric: 'Felpa Antimanchas', hex: '#5E636A', image: './images/sofa-cama-gris.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 190 × 85 cm (3 Posiciones)', dimensions: '190 × 85 × 80 cm', priceDelta: 0 },
@@ -807,37 +732,6 @@ export const PRODUCTS: SofaProduct[] = [
     },
   },
   {
-    id: 'chesterfield-cheslon',
-    sku: 'MV-CHL-025',
-    name: 'Chesterfield Chaise Longue',
-    category: 'Sofás',
-    tag: 'Cheslón 180×85 cm',
-    basePrice: 399990,
-    compareAtPrice: 449990,
-    photoPending: true,
-    shortDesc:
-      'Sofá Chesterfield Cheslón de estilo (180 × 85 cm · $399.990, antes $449.990) para decorar tu salón. Tapiz a elección.',
-    fullDesc:
-      'Sofá Chesterfield Cheslón de 180 × 85 cm ($399.990, antes $449.990), pieza de estilo clásico con respaldo envolvente capitoné ideal para salas, livings o dormitorios principales.',
-    image: './images/foto-pendiente.svg',
-    leadTime: '12 a 15 días hábiles',
-    colors: [
-      { id: 'esmeralda', name: 'Verde Esmeralda', fabric: 'Terciopelo Alemán', hex: '#1B5E4A' },
-      { id: 'marfil', name: 'Lino Marfil', fabric: 'Lino Impermeable', hex: '#DFD8CC' },
-      { id: 'conac', name: 'Cuero Coñac', fabric: 'Cuero Ecológico P.U.', hex: '#6E3A24' },
-    ],
-    sizes: [
-      { id: 'std', label: 'Estándar 180 × 85 cm', dimensions: '180 × 85 × 80 cm', priceDelta: 0 },
-    ],
-    specs: {
-      estructura: 'Madera nativa chilena seca en cámara y espigada',
-      relleno: 'Espuma HR de alta densidad con capitoné artesanal',
-      tapiz: 'Tapiz y color a elección',
-      patas: 'Patas torneadas clásicas en nogal',
-      garantia: '5 años en estructura · 2 años en tapicería',
-    },
-  },
-  {
     id: 'sofa-nizza',
     sku: 'MV-NIZ-026',
     name: 'Sofá Nizza',
@@ -845,17 +739,14 @@ export const PRODUCTS: SofaProduct[] = [
     tag: 'Densidad Super Soft · 200×85',
     basePrice: 429990,
     compareAtPrice: 449990,
-    photoPending: true,
     shortDesc:
-      'Sofá Nizza de 200 × 85 cm ($429.990, antes $449.990) con densidad super soft y color de tapiz a elección.',
+      'Sofá Nizza de 200 × 85 cm ($429.990, antes $449.990) con densidad super soft y tapiz en lino beige o tono a elección.',
     fullDesc:
-      'Sofá Nizza de 200 × 85 cm ($429.990, antes $449.990), modelo insignia del taller con acolchado densidad super soft y elección libre de tapiz y color.',
-    image: './images/foto-pendiente.svg',
+      'Sofá Nizza de 200 × 85 cm ($429.990, antes $449.990), modelo insignia del taller con acolchado densidad super soft y tapizado en lino beige impermeable o tono a pedido.',
+    image: './images/sofa-nizza.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'arena', name: 'Arena Neutro', fabric: 'Lino Belga / Felpa', hex: '#CFC5B4' },
-      { id: 'azul-rey', name: 'Azul Rey', fabric: 'Terciopelo Antimanchas', hex: '#163675' },
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Felpa Pet-Friendly', hex: '#43464B' },
+      { id: 'lino-beige', name: 'Lino Beige', fabric: 'Lino Natural Impermeable', hex: '#D3C4AE', image: './images/sofa-nizza.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Estándar 200 × 85 cm', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
@@ -875,17 +766,16 @@ export const PRODUCTS: SofaProduct[] = [
     category: 'Sofás',
     tag: '1 Cuerpo · Tapiz y Barniz a Elección',
     basePrice: 349990,
-    photoPending: true,
     shortDesc:
       'Poltronas Capitoné ($349.990) tapizadas en tela felpa, lino impermeable o cuerina con barniz de madera a elección.',
     fullDesc:
       'Poltrona individual Capitoné ($349.990) con trabajo artesanal de botones profundos y volutas clásicas. Puedes elegir color de tapiz (felpa, lino impermeable o cuerina) y tono de barniz.',
-    image: './images/foto-pendiente.svg',
+    image: './images/poltrona-gris-blanca.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
-      { id: 'marfil', name: 'Lino Marfil', fabric: 'Tela Lino Impermeable', hex: '#DFD8CC' },
-      { id: 'petroleo', name: 'Azul Petróleo', fabric: 'Tela Felpa', hex: '#234254' },
-      { id: 'conac', name: 'Coñac', fabric: 'Cuerina / Cuero Ecológico', hex: '#6E3A24' },
+      { id: 'gris-blanca', name: 'Gris Grafito · Madera Blanca', fabric: 'Felpa Antimanchas', hex: '#565250', image: './images/poltrona-gris-blanca.jpg' },
+      { id: 'marfil-blanca', name: 'Blanco Marfil · Madera Blanca', fabric: 'Felpa / Lino Impermeable', hex: '#E5E2DA', image: './images/poltrona-marfil-blanca.jpg' },
+      { id: 'gris-negra', name: 'Gris Grafito · Madera Negra', fabric: 'Felpa Antimanchas', hex: '#3B3A3A', image: './images/poltrona-gris-negra.jpg' },
     ],
     sizes: [
       { id: 'std', label: 'Poltrona 1 Cuerpo (90 × 85 cm)', dimensions: '90 × 85 × 78 cm', priceDelta: 0 },
@@ -905,17 +795,14 @@ export const PRODUCTS: SofaProduct[] = [
     category: 'Comedores',
     tag: '6 y 8 Sillas · Estilo Clásico',
     basePrice: 850000,
-    photoPending: true,
     shortDesc:
       'Comedor clásico con patas torneadas trabajadas y cubierta de madera sólida: 6 sillas ($850.000) u 8 sillas ($950.000).',
     fullDesc:
       'Clásico y sofisticado Comedor Modelo Pata Torneada con patas torneadas trabajadas y calidez en su cubierta de madera. Elige tapiz de sillería y tono de madera en versión de 6 sillas ($850.000) u 8 sillas ($950.000).',
-    image: './images/foto-pendiente.svg',
+    image: './images/comedor-pata-torneada.jpg',
     leadTime: '15 a 20 días hábiles',
     colors: [
-      { id: 'natural', name: 'Pino Miel + Lino Arena', fabric: 'Lino Antimanchas', hex: '#CE9E68' },
-      { id: 'castano', name: 'Castaño + Champaña', fabric: 'Terciopelo Antimanchas', hex: '#7A4324' },
-      { id: 'grafito', name: 'Nogal + Gris Grafito', fabric: 'Felpa Antimanchas', hex: '#4B4E53' },
+      { id: 'miel-blanco-marfil', name: 'Cubierta Miel · Base Blanca · Sillas Marfil', fabric: 'Madera Sellada + Tapiz Marfil', hex: '#E5DEC9', image: './images/comedor-pata-torneada.jpg' },
     ],
     sizes: [
       { id: '6s', label: '6 Sillas · Madera y Tapiz a elección ($850.000)', dimensions: '160 × 100 × 77 cm · 6 sillas', priceDelta: 0 },
@@ -944,9 +831,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/foto-pendiente.svg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'marfil', name: 'Marfil Royal', fabric: 'Terciopelo / Lino a elección', hex: '#DDD4C5' },
-      { id: 'champana', name: 'Champaña', fabric: 'Terciopelo Antimanchas', hex: '#CFCBC4' },
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Felpa Antimanchas', hex: '#43464B' },
+      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 135 cm · $150.000)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
@@ -976,9 +861,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/foto-pendiente.svg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'arena', name: 'Lino Arena', fabric: 'Lino Belga / Terciopelo', hex: '#CFC3B2' },
-      { id: 'marfil', name: 'Marfil', fabric: 'Lino Impermeable', hex: '#EAE4D8' },
-      { id: 'acero', name: 'Gris Acero', fabric: 'Felpa Antimanchas', hex: '#6F7680' },
+      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 135 cm · $180.000)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
@@ -1008,9 +891,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/foto-pendiente.svg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'rosa', name: 'Rosa Palo', fabric: 'Terciopelo Antimanchas', hex: '#CBB1B0' },
-      { id: 'marfil', name: 'Marfil Suave', fabric: 'Lino Easy-Clean', hex: '#DFD8CC' },
-      { id: 'perla', name: 'Gris Perla', fabric: 'Terciopelo Mate', hex: '#B9BCBF' },
+      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 138 cm · $160.000)', dimensions: '150 × 138 × 10 cm', priceDelta: 0 },
@@ -1040,9 +921,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/foto-pendiente.svg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'champana', name: 'Champaña', fabric: 'Terciopelo / Lino a elección', hex: '#CFCBC4' },
-      { id: 'negro', name: 'Ónix con Tachas', fabric: 'Cuerina / Felpa', hex: '#1F2022' },
-      { id: 'beige', name: 'Beige Arena', fabric: 'Lino Natural', hex: '#D4C8B8' },
+      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 135 cm · $160.000)', dimensions: '150 × 135 × 11 cm', priceDelta: 0 },
@@ -1064,17 +943,14 @@ export const PRODUCTS: SofaProduct[] = [
     category: 'Respaldos',
     tag: 'Cojines Diagonales · 2P a S. King',
     basePrice: 170000,
-    photoPending: true,
     shortDesc:
       'Respaldo moderno de cojines diagonales asimétricos: 2 plazas ($170.000), King ($180.000) o Super King ($190.000).',
     fullDesc:
       'Elegante respaldo moderno. Su diseño de cojines diagonales asimétricos le dará un toque vanguardista y distintivo a tu habitación. Tapiz y tonos a elección.',
-    image: './images/foto-pendiente.svg',
+    image: './images/respaldo-antonia.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'arena', name: 'Lino Arena', fabric: 'Lino Belga Antimanchas', hex: '#CFC3B2' },
-      { id: 'grafito', name: 'Gris Grafito', fabric: 'Felpa Mate', hex: '#43464B' },
-      { id: 'marfil', name: 'Marfil Claro', fabric: 'Lino Easy-Clean', hex: '#E5DEC9' },
+      { id: 'verde-esmeralda', name: 'Verde Esmeralda', fabric: 'Terciopelo Antimanchas', hex: '#113D35', image: './images/respaldo-antonia.jpg' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 135 cm · $170.000)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
@@ -1104,9 +980,7 @@ export const PRODUCTS: SofaProduct[] = [
     image: './images/foto-pendiente.svg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'crudo', name: 'Tono Crudo', fabric: 'Lino Natural Easy-Clean', hex: '#EAE2D2' },
-      { id: 'arena', name: 'Arena Tostada', fabric: 'Lino Belga', hex: '#CFC3B2' },
-      { id: 'perla', name: 'Gris Perla', fabric: 'Felpa Mate', hex: '#B9BCBF' },
+      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas · Tono Crudo / A Elección ($180.000)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },

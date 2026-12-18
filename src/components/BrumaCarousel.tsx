@@ -37,9 +37,9 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Sofás ', false],
       ['de Autor', true],
     ],
-    subLabel: 'CATEGORÍA 01 · 19 MODELOS DISPONIBLES',
-    desc: 'Chesterfield clásicos, seccionales, sofás cama, cheslón, poltronas y diseño orgánico Nube y Velora. Madera seca en cámara y tapiz a elección.',
-    tastes: ['19 MODELOS', '170×85 A 300×90 CM', 'DESPACHO GRATIS'],
+    subLabel: 'CATEGORÍA 01 · 17 MODELOS DISPONIBLES',
+    desc: 'Chesterfield clásicos, seccionales, sofás cama, poltronas y diseño orgánico Nube y Velora. Madera seca en cámara y tapiz a elección.',
+    tastes: ['17 MODELOS', '170×85 A 300×90 CM', 'DESPACHO GRATIS'],
     swatches: ['#6E3A24', '#163675', '#DDD7CC'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(168, 108, 52, 0.34) 0%, rgba(110, 58, 36, 0.24) 40%, #19160f 70%)',

@@ -131,6 +131,21 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
                   <small className="catalog-card__meta">
                     {cleanDimensions} · {item.colors[0].fabric}
                   </small>
+                  {item.colors.length > 1 && (
+                    <div className="catalog-card__swatches">
+                      {item.colors.map((c) => (
+                        <span
+                          key={c.id}
+                          className="catalog-card__swatch-dot"
+                          style={{ backgroundColor: c.hex }}
+                          title={c.name}
+                        />
+                      ))}
+                      <span className="catalog-card__swatch-label">
+                        {item.colors.length} colores
+                      </span>
+                    </div>
+                  )}
                   <div className="catalog-card__footer">
                     <div className="catalog-card__prices">
                       {hasOffer && item.compareAtPrice && (

@@ -172,6 +172,11 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
                   </button>
                 ))}
               </div>
+              {product.colors.length === 1 && (
+                <p className="product-modal-color-note">
+                  ¿Deseas otro tono o tela a pedido? Consúltanos por WhatsApp.
+                </p>
+              )}
             </div>
 
             <div>
