@@ -58,7 +58,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
     selectedCategory !== 'Todos' ? CUSTOM_CATEGORY_INFO[selectedCategory] : undefined;
 
   return (
-    <section className="companion-section" id="catalogo" data-reveal>
+    <section className="companion-section" id="catalogo">
       <div className="companion-copy">
         <p className="section-kicker">— CATÁLOGO COMPLETO · {PRODUCTS.length} MODELOS</p>
         <h2>
