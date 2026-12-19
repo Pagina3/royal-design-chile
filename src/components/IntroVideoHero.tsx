@@ -102,7 +102,7 @@ export const IntroVideoHero: React.FC = () => {
         key={isMobile ? 'mobile' : 'desktop'}
         ref={videoRef}
         className="intro-hero-video"
-        src={isMobile ? './videos/intro-mobile.mp4' : './videos/intro-desktop.mp4'}
+        src={isMobile ? './videos/intro-mobile.mp4?v=2' : './videos/intro-desktop.mp4'}
         autoPlay
         muted={isMuted}
         playsInline
