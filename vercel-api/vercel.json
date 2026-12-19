@@ -1,3 +1,13 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "https://pagina3.github.io/maestri-vodnizza/"
+    },
+    {
+      "source": "/((?!api(?:/|$)).*)",
+      "destination": "https://pagina3.github.io/maestri-vodnizza/$1"
+    }
+  ]
 }

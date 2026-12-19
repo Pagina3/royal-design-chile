@@ -18,7 +18,7 @@ interface CategoryStage {
   subLabel: string;
   desc: string;
   tastes: string[];
-  swatches: [string, string, string];
+  swatches: string[];
   ambientGlow: string;
   priceFrom?: number;
   specValue?: string;
@@ -40,7 +40,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
     subLabel: 'CATEGORÍA 01 · 17 MODELOS DISPONIBLES',
     desc: 'Chesterfield clásicos, seccionales, sofás cama, poltronas y diseño orgánico Nube y Velora. Madera seca en cámara y tapiz a elección.',
     tastes: ['17 MODELOS', '170×85 A 300×90 CM', 'DESPACHO GRATIS'],
-    swatches: ['#6E3A24', '#163675', '#DDD7CC'],
+    swatches: ['#6E3A24'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(168, 108, 52, 0.34) 0%, rgba(110, 58, 36, 0.24) 40%, #19160f 70%)',
     priceFrom: 329990,
@@ -59,7 +59,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
     subLabel: 'CATEGORÍA 02 · 2 MODELOS · 6 Y 8 SILLAS',
     desc: 'Comedor Gaviota con pedestal arquitectónico en X y Comedor Pata Torneada clásica, configurables en 6 o 8 sillas con tapiz y tono de madera a elección.',
     tastes: ['6 Y 8 PERSONAS', 'GAVIOTA Y PATA TORNEADA', 'DESDE $790.000'],
-    swatches: ['#7A4324', '#CE9E68', '#CFCBC4'],
+    swatches: ['#4A494C'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(182, 128, 72, 0.30) 0%, rgba(92, 54, 28, 0.22) 40%, #19160f 70%)',
     priceFrom: 790000,
@@ -78,7 +78,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
     subLabel: 'CATEGORÍA 03 · 10 MODELOS · 2 PLAZAS A SUPER KING',
     desc: 'Modelos Royal, Sofía, Mía, Florencia, Antonia, Paula, Príncipe/Princess, Geométrico, Capitoné y Acanalado en tapiz y color a elección.',
     tastes: ['10 MODELOS', '2 PLAZAS / KING / S. KING', 'DESDE $120.990'],
-    swatches: ['#DDD4C5', '#1F2022', '#CFC3B2'],
+    swatches: ['#DDD4C5'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(210, 192, 162, 0.28) 0%, rgba(120, 102, 82, 0.22) 40%, #19160f 70%)',
     priceFrom: 120990,
@@ -97,7 +97,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
     subLabel: 'CATEGORÍA 04 · DORMITORIO Y VESTIDOR',
     desc: 'Banqueta baúl de 140 × 45 cm con cubierta superior capitoné abotonada, estructura en pino seco y patas de madera oscura. Combínala en el mismo tapiz de tu respaldo.',
     tastes: ['PIE DE CAMA', '140 × 45 CM', 'TERCIOPELO ANTIMANCHAS'],
-    swatches: ['#1F2F4C', '#CFC3B2', '#1F4B3B'],
+    swatches: ['#1F2F4C'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(44, 78, 128, 0.34) 0%, rgba(28, 46, 78, 0.26) 40%, #19160f 70%)',
     priceFrom: 249990,
@@ -116,7 +116,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
     subLabel: 'CATEGORÍA 05 · 2 MODELOS EN MADERA ACANALADA',
     desc: 'Mesas de centro acanaladas en madera maciza barnizada a mano: Ovalada de 100 × 50 cm ($190.000) y Redonda de 50 cm de diámetro ($140.000).',
     tastes: ['OVALADA 100×50 CM', 'REDONDA Ø 50 CM', 'MADERA ACANALADA'],
-    swatches: ['#B67E47', '#CBB9A0', '#6B3D22'],
+    swatches: ['#C98C47'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(196, 134, 72, 0.34) 0%, rgba(120, 74, 34, 0.24) 40%, #19160f 70%)',
     priceFrom: 140000,
@@ -490,18 +490,13 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({
                     >
                       <img src={stage.image} alt="" />
                     </div>
-                    <span
-                      className="swatch-orbit sw1"
-                      style={{ backgroundColor: stage.swatches[0] }}
-                    />
-                    <span
-                      className="swatch-orbit sw2"
-                      style={{ backgroundColor: stage.swatches[1] }}
-                    />
-                    <span
-                      className="swatch-orbit sw3"
-                      style={{ backgroundColor: stage.swatches[2] }}
-                    />
+                    {stage.swatches.map((hex, swIdx) => (
+                      <span
+                        key={hex}
+                        className={`swatch-orbit sw${swIdx + 1}`}
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
                   </div>
                 </div>
               );

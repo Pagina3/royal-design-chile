@@ -1,4 +1,6 @@
 const EXACT_ALLOWED_ORIGINS = new Set([
+  'https://maestrivodnizza.cl',
+  'https://www.maestrivodnizza.cl',
   'https://pagina3.github.io',
   'http://localhost:5173',
   'http://localhost:3001',
@@ -6,12 +8,12 @@ const EXACT_ALLOWED_ORIGINS = new Set([
 
 export function resolveAllowedOrigin(request) {
   const origin = request.headers.get('origin') || '';
-  if (!origin) return 'https://pagina3.github.io';
+  if (!origin) return 'https://maestrivodnizza.cl';
   if (EXACT_ALLOWED_ORIGINS.has(origin)) return origin;
   if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
     return origin;
   }
-  return 'https://pagina3.github.io';
+  return 'https://maestrivodnizza.cl';
 }
 
 export function getCorsHeaders(request) {
