@@ -15,6 +15,7 @@ const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Comedores',
   'Respaldos',
   'Banquetas',
+  'Puffs',
   'Mesas de Centro',
 ];
 
@@ -67,9 +68,9 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
           <em>hecha a mano.</em>
         </h2>
         <p>
-          Todos nuestros sofás, comedores, respaldos, banquetas y mesas de centro nacen con esta
-          misma estructura y tapicería en Maestri Vodnizza (La Serena). Selecciona cualquier modelo
-          para abrir su ficha completa, elegir tapiz, medidas y comprar con Mercado Pago.
+          Todos nuestros sofás, comedores, respaldos, banquetas, puffs y mesas de centro nacen con
+          esta misma estructura y tapicería en Maestri Vodnizza (La Serena). Selecciona cualquier
+          modelo para abrir su ficha completa, elegir tapiz, medidas y comprar con Mercado Pago.
         </p>
 
         <div className="catalog-filter-pills" role="tablist" aria-label="Filtrar catálogo">
@@ -148,12 +149,14 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
                   )}
                   <div className="catalog-card__footer">
                     <div className="catalog-card__prices">
-                      {hasOffer && item.compareAtPrice && (
+                      {!item.priceOnRequest && hasOffer && item.compareAtPrice && (
                         <span className="catalog-card__compare">
                           {formatCLP(item.compareAtPrice)}
                         </span>
                       )}
-                      <span className="catalog-card__price">{formatCLP(item.basePrice)}</span>
+                      <span className="catalog-card__price">
+                        {item.priceOnRequest ? 'A cotizar' : formatCLP(item.basePrice)}
+                      </span>
                     </div>
                     <span className="catalog-card__cta">VER FICHA ↗</span>
                   </div>

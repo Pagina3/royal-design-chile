@@ -37,13 +37,13 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Sofás ', false],
       ['de Autor', true],
     ],
-    subLabel: 'CATEGORÍA 01 · 17 MODELOS DISPONIBLES',
+    subLabel: 'CATEGORÍA 01 · 33 MODELOS DISPONIBLES',
     desc: 'Chesterfield clásicos, seccionales, sofás cama, poltronas y diseño orgánico Nube y Velora. Madera seca en cámara y tapiz a elección.',
-    tastes: ['17 MODELOS', '170×85 A 300×90 CM', 'DESPACHO GRATIS'],
+    tastes: ['33 MODELOS', 'SOFÁS, SECCIONALES Y POLTRONAS', 'DESPACHO GRATIS'],
     swatches: ['#6E3A24'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(168, 108, 52, 0.34) 0%, rgba(110, 58, 36, 0.24) 40%, #19160f 70%)',
-    priceFrom: 349990,
+    priceFrom: 290990,
     ctaLabel: 'VER SOFÁS',
   },
   {
@@ -56,13 +56,13 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Comedores ', false],
       ['Macizos', true],
     ],
-    subLabel: 'CATEGORÍA 02 · 2 MODELOS · 6 Y 8 SILLAS',
-    desc: 'Comedor Gaviota con pedestal arquitectónico en X y Comedor Pata Torneada clásica, configurables en 6 o 8 sillas con tapiz y tono de madera a elección.',
-    tastes: ['6 Y 8 PERSONAS', 'GAVIOTA Y PATA TORNEADA', 'DESDE $789.990'],
+    subLabel: 'CATEGORÍA 02 · 3 MODELOS · 6 Y 8 SILLAS',
+    desc: 'Comedores Gaviota, Pata Torneada y Capri en 6 o 8 sillas, con tapiz y terminación de madera a elección.',
+    tastes: ['6 Y 8 PERSONAS', 'GAVIOTA, TORNEADA Y CAPRI', 'DESDE $749.990'],
     swatches: ['#4A494C'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(182, 128, 72, 0.30) 0%, rgba(92, 54, 28, 0.22) 40%, #19160f 70%)',
-    priceFrom: 789990,
+    priceFrom: 749990,
     ctaLabel: 'VER COMEDORES',
   },
   {
@@ -75,13 +75,13 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Respaldos ', false],
       ['Capitoné', true],
     ],
-    subLabel: 'CATEGORÍA 03 · 10 MODELOS · 2 PLAZAS A SUPER KING',
-    desc: 'Modelos Royal, Sofía, Mía, Florencia, Antonia, Paula, Príncipe/Princess, Geométrico, Capitoné y Acanalado en tapiz y color a elección.',
-    tastes: ['10 MODELOS', '2 PLAZAS / KING / S. KING', 'DESDE $120.990'],
+    subLabel: 'CATEGORÍA 03 · 13 MODELOS · 1 PLAZA A SUPER KING',
+    desc: 'Modelos Imperial, Reina, Victoria, Royal, Sofía, Mía, Florencia, Antonia, Paula, Príncipe/Princess, Geométrico, Capitoné y Acanalado.',
+    tastes: ['13 MODELOS', '1 PLAZA A SUPER KING', 'DESDE $85.990'],
     swatches: ['#DDD4C5'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(210, 192, 162, 0.28) 0%, rgba(120, 102, 82, 0.22) 40%, #19160f 70%)',
-    priceFrom: 120990,
+    priceFrom: 85990,
     ctaLabel: 'VER RESPALDOS',
   },
   {
@@ -104,6 +104,25 @@ const CATEGORY_STAGES: CategoryStage[] = [
     ctaLabel: 'VER BANQUETAS',
   },
   {
+    id: 'cat-puffs',
+    category: 'Puffs',
+    featuredProductId: 'puff-capitone-giratorio',
+    image: './images/puff-capitone-giratorio.jpg',
+    isProductPhoto: true,
+    lines: [
+      ['Puffs ', false],
+      ['Capitoné', true],
+    ],
+    subLabel: 'CATEGORÍA 05 · 2 MODELOS · CAPITONÉ Y GIRATORIO',
+    desc: 'Puffs redondos capitoné hechos a mano con base fija o giratoria 360° y terminaciones con tachas metálicas.',
+    tastes: ['CAPITONÉ ARTESANAL', 'FIJO Y GIRATORIO', 'DESDE $179.990'],
+    swatches: ['#0D5E63'],
+    ambientGlow:
+      'radial-gradient(ellipse at 67% 50%, rgba(13, 94, 99, 0.34) 0%, rgba(10, 56, 60, 0.24) 40%, #19160f 70%)',
+    priceFrom: 179990,
+    ctaLabel: 'VER PUFFS',
+  },
+  {
     id: 'cat-mesas',
     category: 'Mesas de Centro',
     featuredProductId: 'mesa-centro-ovalada',
@@ -113,9 +132,9 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Mesas ', false],
       ['de Centro', true],
     ],
-    subLabel: 'CATEGORÍA 05 · 2 MODELOS EN MADERA ACANALADA',
-    desc: 'Mesas de centro acanaladas en madera maciza barnizada a mano: Aurora ovalada de 100 × 50 cm ($189.990) y Luna redonda de 50 cm de diámetro ($159.990).',
-    tastes: ['OVALADA 100×50 CM', 'REDONDA Ø 50 CM', 'MADERA ACANALADA'],
+    subLabel: 'CATEGORÍA 06 · 3 MODELOS · MADERA Y CAPITONÉ',
+    desc: 'Mesas de centro Aurora ovalada (100×50 cm), Luna redonda (Ø 50 cm) en madera acanalada y Cuadrada Capitoné (80×80 cm).',
+    tastes: ['AURORA 100×50', 'LUNA Ø 50', 'CUADRADA CAPITONÉ 80×80'],
     swatches: ['#C98C47'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(196, 134, 72, 0.34) 0%, rgba(120, 74, 34, 0.24) 40%, #19160f 70%)',
@@ -454,8 +473,8 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({
               </defs>
               <text>
                 <textPath href="#rim-path" startOffset="0%">
-                  01 SOFÁS · 02 COMEDORES · 03 RESPALDOS · 04 BANQUETAS · 05 MESAS DE CENTRO ·
-                  MAESTRI VODNIZZA ·{' '}
+                  01 SOFÁS · 02 COMEDORES · 03 RESPALDOS · 04 BANQUETAS · 05 PUFFS · 06 MESAS DE
+                  CENTRO · MAESTRI VODNIZZA ·{' '}
                 </textPath>
               </text>
             </svg>

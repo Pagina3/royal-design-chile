@@ -56,7 +56,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
   );
 
   const waUrl = buildWhatsAppUrl(
-    `Hola *Maestri Vodnizza*, me interesa el modelo *${product.name}* (SKU ${product.sku}) en tapiz *${activeColor.name} (${activeColor.fabric})*, pero necesito cotizarlo *a la medida*.`
+    `Hola *Maestri Vodnizza*, me interesa el modelo *${product.name}* (SKU ${product.sku}) en tapiz *${activeColor.name} (${activeColor.fabric})* y medida *${activeSize.dimensions}*, pero necesito cotizarlo${product.priceOnRequest ? '' : ' *a la medida*'}.`
   );
 
   const handleAddWithFly = () => {
@@ -135,8 +135,10 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
             </h2>
 
             <div className="product-modal-price-row">
-              <span className="product-modal-price">{formatCLP(unitPrice)}</span>
-              {showComparePrice && product.compareAtPrice && (
+              <span className="product-modal-price">
+                {product.priceOnRequest ? 'A cotizar por WhatsApp' : formatCLP(unitPrice)}
+              </span>
+              {!product.priceOnRequest && showComparePrice && product.compareAtPrice && (
                 <span className="product-modal-compare">
                   {formatCLP(product.compareAtPrice)}
                 </span>
@@ -150,8 +152,12 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
               <span>{product.sku}</span>
               <span>·</span>
               <span>{product.leadTime}</span>
-              <span>·</span>
-              <span>12× {formatCLP(Math.round(unitPrice / 12))} SIN INTERÉS</span>
+              {!product.priceOnRequest && (
+                <>
+                  <span>·</span>
+                  <span>12× {formatCLP(Math.round(unitPrice / 12))} SIN INTERÉS</span>
+                </>
+              )}
             </div>
 
             <div>
@@ -198,37 +204,52 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
               </div>
             </div>
 
-            <button
-              id="add"
-              type="button"
-              className="primary drawer-add"
-              onClick={handleAddWithFly}
-            >
-              AGREGAR · {formatCLP(unitPrice)}
-            </button>
-
-            {mpDirectLink && (
+            {product.priceOnRequest ? (
               <a
-                href={mpDirectLink}
+                href={waUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-mp-direct"
+                className="primary drawer-add"
+                style={{ width: '100%', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
               >
-                <CreditCard size={15} />
-                PAGAR DIRECTO CON MERCADO PAGO · {formatCLP(unitPrice)}
+                <MessageCircle size={16} />
+                COTIZAR POR WHATSAPP
               </a>
-            )}
+            ) : (
+              <>
+                <button
+                  id="add"
+                  type="button"
+                  className="primary drawer-add"
+                  onClick={handleAddWithFly}
+                >
+                  AGREGAR · {formatCLP(unitPrice)}
+                </button>
 
-            <a
-              href={waUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-cream-outline"
-              style={{ width: '100%' }}
-            >
-              <MessageCircle size={15} />
-              ¿Otra medida? Cotizar por WhatsApp
-            </a>
+                {mpDirectLink && (
+                  <a
+                    href={mpDirectLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-mp-direct"
+                  >
+                    <CreditCard size={15} />
+                    PAGAR DIRECTO CON MERCADO PAGO · {formatCLP(unitPrice)}
+                  </a>
+                )}
+
+                <a
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-cream-outline"
+                  style={{ width: '100%' }}
+                >
+                  <MessageCircle size={15} />
+                  ¿Otra medida? Cotizar por WhatsApp
+                </a>
+              </>
+            )}
           </div>
         </div>
       </div>

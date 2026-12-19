@@ -3,6 +3,7 @@ export type ProductCategory =
   | 'Comedores'
   | 'Respaldos'
   | 'Banquetas'
+  | 'Puffs'
   | 'Mesas de Centro';
 
 export interface ProductColorVariant {
@@ -29,6 +30,7 @@ export interface SofaProduct {
   basePrice: number;
   compareAtPrice?: number;
   photoPending?: boolean;
+  priceOnRequest?: boolean;
   shortDesc: string;
   fullDesc: string;
   image: string;
@@ -808,15 +810,14 @@ export const PRODUCTS: SofaProduct[] = [
     category: 'Respaldos',
     tag: 'Capitoné Marco Liso · 2P a S. King',
     basePrice: 150000,
-    photoPending: true,
     shortDesc:
       'Imponente respaldo con capitoné tradicional y marco liso: 2 plazas ($150.000), King ($160.000) o Super King ($170.000).',
     fullDesc:
       'Imponente. Su diseño con capitoné tradicional y marco liso enmarca tu cama de forma majestuosa, siendo el protagonista absoluto de tu dormitorio. Tapiz y tonos a elección.',
-    image: './images/foto-pendiente.svg',
+    image: './images/respaldo-royal.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
+      { id: 'negro', name: 'Ecocuero Negro', fabric: 'Ecocuero con Tachas', hex: '#1E1F21', image: './images/respaldo-royal.jpg' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 135 cm · $150.000)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
@@ -838,15 +839,14 @@ export const PRODUCTS: SofaProduct[] = [
     category: 'Respaldos',
     tag: 'Geométrico Acolchado · 2P a S. King',
     basePrice: 180000,
-    photoPending: true,
     shortDesc:
       'Vanguardista respaldo geométrico acolchado: 2 plazas ($180.000), King ($190.000) o Super King ($200.000).',
     fullDesc:
       'Vanguardista. Su original diseño geométrico acolchado convierte tu cama en el centro de todas las miradas, brindando modernidad y descanso inigualable. Tapiz y tonos a elección.',
-    image: './images/foto-pendiente.svg',
+    image: './images/respaldo-sofia.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
+      { id: 'gris-arena', name: 'Gris & Arena Geométrico', fabric: 'Lino Tejido Antimanchas', hex: '#9E9890', image: './images/respaldo-sofia.jpg' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 135 cm · $180.000)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
@@ -868,15 +868,14 @@ export const PRODUCTS: SofaProduct[] = [
     category: 'Respaldos',
     tag: 'Curvas Suaves · 2P a S. King',
     basePrice: 160000,
-    photoPending: true,
     shortDesc:
       'Hermoso respaldo de curvas suaves y elegantes: 2 plazas ($160.000), King ($170.000) o Super King ($180.000).',
     fullDesc:
       'Hermoso. Su diseño elegante y curvas suaves les dará un toque romántico y sofisticado a tu dormitorio. Tapiz y tonos a elección.',
-    image: './images/foto-pendiente.svg',
+    image: './images/respaldo-mia.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
-      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
+      { id: 'beige-floral', name: 'Beige Floral Jacquard', fabric: 'Lino Jacquard Floral', hex: '#C7BFB1', image: './images/respaldo-mia.jpg' },
     ],
     sizes: [
       { id: '2p', label: '2 Plazas (150 × 138 cm · $160.000)', dimensions: '150 × 138 × 10 cm', priceDelta: 0 },
@@ -975,6 +974,646 @@ export const PRODUCTS: SofaProduct[] = [
       relleno: 'Espuma HR de confort envolvente + napa suavizada',
       tapiz: 'Tono crudo natural o tapiz a elección',
       patas: 'Patas de madera lustrada + anclaje incluido',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'respaldo-imperial',
+    sku: 'MV-RIM-035',
+    name: 'Respaldo Imperial',
+    category: 'Respaldos',
+    tag: 'Capitoné & Doble Tacha · 1P a S. King',
+    basePrice: 85990,
+    shortDesc:
+      'Respaldo capitoné enmarcado por doble línea de tachuelas decorativas: desde 1 plaza ($85.990) hasta Super King ($149.990).',
+    fullDesc:
+      'Un diseño que refleja lujo, carácter y sofisticación. Nuestro respaldo Imperial destaca por su tapizado capitoné enmarcado por una doble línea de tachuelas decorativas, aportando distinción y elegancia a tu dormitorio.',
+    image: './images/respaldo-imperial.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'azul-acero', name: 'Azul Acero', fabric: 'Felpa Antimanchas', hex: '#4B6382', image: './images/respaldo-imperial.jpg' },
+    ],
+    sizes: [
+      { id: '1p', label: '1 Plaza (105 × 135 cm · $85.990)', dimensions: '105 × 135 × 10 cm', priceDelta: 0 },
+      { id: '15p', label: '1½ Plaza (120 × 135 cm · $95.990)', dimensions: '120 × 135 × 10 cm', priceDelta: 10000 },
+      { id: '2p', label: '2 Plazas (150 × 135 cm · $129.990)', dimensions: '150 × 135 × 10 cm', priceDelta: 44000 },
+      { id: 'king', label: 'King (180 × 135 cm · $139.990)', dimensions: '180 × 135 × 10 cm', priceDelta: 54000 },
+      { id: 'superking', label: 'Super King (200 × 135 cm · $149.990)', dimensions: '200 × 135 × 10 cm', priceDelta: 64000 },
+    ],
+    specs: {
+      estructura: 'Bastidor reforzado en madera nativa seca en cámara',
+      relleno: 'Capitoné artesanal profundo en espuma HR D30',
+      tapiz: 'Tapiz y tono a elección con doble línea de tachuelas',
+      patas: 'Patas ocultas firmes + anclaje mural',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'respaldo-reina',
+    sku: 'MV-RRE-036',
+    name: 'Respaldo Reina',
+    category: 'Respaldos',
+    tag: 'Silueta Envolvente · 1P a S. King',
+    basePrice: 115990,
+    shortDesc:
+      'Respaldo Reina en capitoné con laterales curvos envolventes: desde 1 plaza ($115.990) hasta Super King ($205.990).',
+    fullDesc:
+      'Majestuosidad y sofisticación en cada detalle. Nuestro respaldo Reina destaca por su elegante tapiz capitoné, su silueta envolvente y sus laterales curvos, convirtiéndose en el protagonista de tu dormitorio.',
+    image: './images/respaldo-reina.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'verde-esmeralda', name: 'Verde Esmeralda', fabric: 'Terciopelo Antimanchas', hex: '#0D6B68', image: './images/respaldo-reina.jpg' },
+    ],
+    sizes: [
+      { id: '1p', label: '1 Plaza (105 × 140 cm · $115.990)', dimensions: '105 × 140 × 14 cm', priceDelta: 0 },
+      { id: '15p', label: '1½ Plaza (120 × 140 cm · $135.990)', dimensions: '120 × 140 × 14 cm', priceDelta: 20000 },
+      { id: '2p', label: '2 Plazas (150 × 140 cm · $185.990)', dimensions: '150 × 140 × 14 cm', priceDelta: 70000 },
+      { id: 'king', label: 'King (180 × 140 cm · $195.990)', dimensions: '180 × 140 × 14 cm', priceDelta: 80000 },
+      { id: 'superking', label: 'Super King (200 × 140 cm · $205.990)', dimensions: '200 × 140 × 14 cm', priceDelta: 90000 },
+    ],
+    specs: {
+      estructura: 'Madera nativa seca con laterales curvos en terciado 18 mm',
+      relleno: 'Capitoné profundo en espuma HR 32 kg/m³',
+      tapiz: 'Terciopelo o lino impermeable a elección',
+      patas: 'Base de apoyo firme + anclaje incluido',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'respaldo-victoria',
+    sku: 'MV-RVI-037',
+    name: 'Respaldo Victoria',
+    category: 'Respaldos',
+    tag: 'Curvas Clásicas · 1P a S. King',
+    basePrice: 99990,
+    shortDesc:
+      'Respaldo liso de curvas delicadas y marco con relieve: desde 1 plaza ($99.990) hasta Super King ($180.000).',
+    fullDesc:
+      'La combinación perfecta entre elegancia y sofisticación. Nuestro respaldo Victoria destaca por su silueta de curvas delicadas, tapizado liso y marco decorativo con relieve, aportando calidez y personalidad a tu dormitorio.',
+    image: './images/respaldo-victoria.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'terracota-burdeo', name: 'Terracota Burdeo', fabric: 'Terciopelo Antimanchas', hex: '#8A2B16', image: './images/respaldo-victoria.jpg' },
+    ],
+    sizes: [
+      { id: '1p', label: '1 Plaza (105 × 140 cm · $99.990)', dimensions: '105 × 140 × 10 cm', priceDelta: 0 },
+      { id: '15p', label: '1½ Plaza (120 × 140 cm · $119.990)', dimensions: '120 × 140 × 10 cm', priceDelta: 20000 },
+      { id: '2p', label: '2 Plazas (150 × 140 cm · $160.000)', dimensions: '150 × 140 × 10 cm', priceDelta: 60010 },
+      { id: 'king', label: 'King (180 × 140 cm · $170.000)', dimensions: '180 × 140 × 10 cm', priceDelta: 70010 },
+      { id: 'superking', label: 'Super King (200 × 140 cm · $180.000)', dimensions: '200 × 140 × 10 cm', priceDelta: 80010 },
+    ],
+    specs: {
+      estructura: 'Silueta calada en terciado estructural 18 mm y madera seca',
+      relleno: 'Tapizado liso acolchado en espuma HR D30 + napa',
+      tapiz: 'Terciopelo, felpa o lino a elección',
+      patas: 'Patas ocultas + soportes murales',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'comedor-capri',
+    sku: 'MV-CAP-038',
+    name: 'Comedor Capri',
+    category: 'Comedores',
+    tag: '6 y 8 Personas · Cubierta Vidrio',
+    basePrice: 749990,
+    shortDesc:
+      'Elegante comedor Capri con base blanca, cubierta de vidrio y sillas capitoné con tachas: 6 personas ($749.990) u 8 personas ($949.990).',
+    fullDesc:
+      'Elegancia y sofisticación en cada detalle. Su diseño combina líneas clásicas con cubierta de vidrio templado sobre mesa de madera laqueada y sillería capitoné con tachas decorativas. Disponible en 6 personas ($749.990) y 8 personas ($949.990).',
+    image: './images/comedor-capri.jpg',
+    leadTime: '15 a 20 días hábiles',
+    colors: [
+      { id: 'blanco-marino', name: 'Base Blanca · Sillas Azul Marino', fabric: 'Madera Laqueada + Felpa Azul', hex: '#23446B', image: './images/comedor-capri.jpg' },
+    ],
+    sizes: [
+      { id: '6p', label: '6 Personas · Cubierta Vidrio ($749.990)', dimensions: '160 × 100 × 77 cm · 6 sillas', priceDelta: 0 },
+      { id: '8p', label: '8 Personas · Cubierta Vidrio ($949.990)', dimensions: '200 × 100 × 77 cm · 8 sillas', priceDelta: 200000 },
+    ],
+    specs: {
+      estructura: 'Mesa maciza laqueada con cubierta de vidrio templado',
+      relleno: 'Sillas con respaldo capitoné y espuma HR 30',
+      tapiz: 'Felpa antimanchas con tachas decorativas plateadas',
+      patas: 'Patas torneadas en madera laqueada a juego',
+      garantia: '5 años en estructura de mesa y sillas',
+    },
+  },
+  {
+    id: 'mesa-cuadrada-capitone',
+    sku: 'MV-MCC-039',
+    name: 'Mesa Cuadrada Capitoné',
+    category: 'Mesas de Centro',
+    tag: '80×80 cm · Capitoné Artesanal',
+    basePrice: 210990,
+    shortDesc:
+      'Mesa de centro otomana cuadrada de 80 × 80 cm ($210.990) con capitoné profundo y patas de madera oscura.',
+    fullDesc:
+      'Mesa de centro cuadrada tapizada estilo otomana (80 × 80 × 42 cm · $210.990) con capitoné artesanal abotonado, vivo perimetral prolijo y patas de madera oscura. Tapiz y tono a elección.',
+    image: './images/mesa-cuadrada-capitone.jpg',
+    leadTime: '10 a 14 días hábiles',
+    colors: [
+      { id: 'gris-perla', name: 'Gris Perla', fabric: 'Terciopelo Antimanchas', hex: '#B0B6BF', image: './images/mesa-cuadrada-capitone.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Cuadrada 80 × 80 cm ($210.990)', dimensions: '80 × 80 × 42 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Estructura reforzada en madera seca en cámara',
+      relleno: 'Espuma HR 35 kg/m³ con capitoné artesanal profundo',
+      tapiz: 'Terciopelo, felpa o lino impermeable a elección',
+      patas: 'Patas cónicas en madera nogal oscuro',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'puff-capitone',
+    sku: 'MV-PFC-040',
+    name: 'Puff Capitoné',
+    category: 'Puffs',
+    tag: 'Redondo Capitoné · Ø 90 cm',
+    basePrice: 179990,
+    shortDesc:
+      'Puff redondo capitoné ($179.990) tapizado a mano con botones profundos. Ideal como apoyo o mesa auxiliar.',
+    fullDesc:
+      'Puff redondo de presencia generosa (Ø 90 × 42 cm · $179.990) con cubierta superior capitoné artesanal, terminación con vivo perimetral y tapiz a elección.',
+    image: './images/puff-capitone-gris.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'gris-perla', name: 'Gris Perla · Patas Cromadas', fabric: 'Terciopelo Antimanchas', hex: '#C8CACF', image: './images/puff-capitone-gris.jpg' },
+      { id: 'beige-arena', name: 'Beige Arena', fabric: 'Lino Tejido Antimanchas', hex: '#D5C9B9', image: './images/puff-capitone-beige.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Estándar Ø 90 × 42 cm ($179.990)', dimensions: 'Ø 90 × 42 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Cilindro estructural en terciado y pino seco en cámara',
+      relleno: 'Espuma HR 35 kg/m³ con capitoné profundo de botones',
+      tapiz: 'Terciopelo o lino Easy-Clean a elección',
+      patas: 'Patas cromadas o base oculta según terminación',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'puff-capitone-giratorio',
+    sku: 'MV-PFG-041',
+    name: 'Puff Capitoné Giratorio',
+    category: 'Puffs',
+    tag: 'Base Giratoria · Tachas Plata',
+    basePrice: 189990,
+    shortDesc:
+      'Puff redondo capitoné con base giratoria ($189.990) y borde inferior rematado con tachas metálicas.',
+    fullDesc:
+      'Puff redondo giratorio (Ø 90 × 44 cm · $189.990) con cubierta capitoné profunda, suave movimiento giratorio 360° y terminación inferior con tachas plateadas.',
+    image: './images/puff-capitone-giratorio.jpg',
+    leadTime: '7 a 10 días hábiles',
+    colors: [
+      { id: 'verde-petroleo', name: 'Verde Petróleo · Tachas Plata', fabric: 'Terciopelo Antimanchas', hex: '#0D5E63', image: './images/puff-capitone-giratorio.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Giratorio Ø 90 × 44 cm ($189.990)', dimensions: 'Ø 90 × 44 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Base metálica giratoria 360° + armazón en madera seca',
+      relleno: 'Espuma HR 35 kg/m³ de alta recuperación',
+      tapiz: 'Terciopelo antimanchas con tachas plateadas aplicadas a mano',
+      patas: 'Base giratoria oculta con protectores de piso',
+      garantia: '5 años en estructura · 2 años en mecanismo y tapicería',
+    },
+  },
+  {
+    id: 'poltronas-lisas-capitone',
+    sku: 'MV-PLC-042',
+    name: 'Poltronas Lisas Capitoné',
+    category: 'Sofás',
+    tag: 'Pack 2 Poltronas · Brazos Madera',
+    basePrice: 299990,
+    shortDesc:
+      'Pack 2 poltronas lisas capitoné ($299.990) con envolvente respaldo curvo, tachas sutiles y brazos en madera.',
+    fullDesc:
+      'Pack 2 poltronas lisas capitoné ($299.990) de diseño envolvente, respaldo abotonado y estilizados brazos y patas de madera sólida barnizada. Tapiz y tono de madera a elección.',
+    image: './images/poltrona-lisa-marfil.jpg',
+    leadTime: '10 a 14 días hábiles',
+    colors: [
+      { id: 'marfil-miel', name: 'Marfil Crema · Madera Miel', fabric: 'Lino Natural Antimanchas', hex: '#DDD4C6', image: './images/poltrona-lisa-marfil.jpg' },
+      { id: 'mostaza-negra', name: 'Mostaza Dorado · Madera Negra', fabric: 'Terciopelo Antimanchas', hex: '#C58C17', image: './images/poltrona-lisa-mostaza.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Pack 2 Poltronas Lisas Capitoné ($299.990)', dimensions: '78 × 76 × 78 cm c/u', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Madera nativa sólida con patas y brazos barnizados',
+      relleno: 'Espuma HR 35 kg/m³ en asiento y respaldo capitoné',
+      tapiz: 'Lino o terciopelo antimanchas con detalle de tachas',
+      patas: 'Madera tono miel o negro mate a elección',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'chesterfield-basico-4c',
+    sku: 'MV-CB4-043',
+    name: 'Chesterfield Básico 4 Cuerpos',
+    category: 'Sofás',
+    tag: '4 Cuerpos 250×85 · Resortes Pocket',
+    basePrice: 489990,
+    shortDesc:
+      'Sofá Chesterfield básico de 4 cuerpos (250 × 85 cm · $489.990) con resortes pocket y espuma Super Soft.',
+    fullDesc:
+      'El sofá Chesterfield básico combina la elegancia del diseño clásico con la comodidad contemporánea. Sus brazos redondeados, respaldo y brazos con capitoné y asientos lisos con resortes pocket y espuma Super Soft aportan distinción y calidez a tu hogar.',
+    image: './images/chesterfield-basico-4c.jpg',
+    leadTime: '12 a 15 días hábiles',
+    colors: [
+      { id: 'blanco-marfil', name: 'Blanco Marfil', fabric: 'Lino Natural Easy-Clean', hex: '#E6E2DC', image: './images/chesterfield-basico-4c.jpg' },
+    ],
+    sizes: [
+      { id: '4c', label: '4 Cuerpos 250 × 85 cm ($489.990)', dimensions: '250 × 85 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Madera nativa seca en cámara espigada y reforzada',
+      relleno: 'Sistema de Resortes Pocket + Espuma Super Soft',
+      tapiz: 'Respaldo y brazos capitoné; tapiz y color a elección',
+      patas: 'Patas torneadas en nogal oscuro',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'juego-living-chesterfield',
+    sku: 'MV-JLC-044',
+    name: 'Juego de Living Chesterfield',
+    category: 'Sofás',
+    tag: 'Set Sofá + 2 Poltronas',
+    basePrice: 549990,
+    shortDesc:
+      'Set completo de living ($549.990): sofá Chesterfield 3 cuerpos más 2 poltronas capitoné con brazos de madera.',
+    fullDesc:
+      'La elegancia del capitoné y la calidez de la madera se unen en un juego de living completo ($549.990): sofá Chesterfield de 3 cuerpos con cojines incluidos acompañado de dos poltronas capitoné a juego.',
+    image: './images/juego-living-chesterfield.jpg',
+    leadTime: '14 a 18 días hábiles',
+    colors: [
+      { id: 'beige-miel', name: 'Beige Marfil · Madera Miel', fabric: 'Lino Natural Easy-Clean', hex: '#D8D1C7', image: './images/juego-living-chesterfield.jpg' },
+    ],
+    sizes: [
+      { id: 'set', label: 'Sofá 3C (200×85) + 2 Poltronas ($549.990)', dimensions: 'Sofá 200 × 85 cm + 2 Poltronas', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Madera nativa seca en cámara con refuerzos perimetrales',
+      relleno: 'Espuma HR 35 kg/m³ + cojines decorativos incluidos',
+      tapiz: 'Lino natural Easy-Clean a elección',
+      patas: 'Brazos y patas en madera sólida barnizada',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'pack-sofas-dante',
+    sku: 'MV-PSD-045',
+    name: 'Pack Sofás Dante',
+    category: 'Sofás',
+    tag: 'Pack 2 Sillones · Estilo Chesterfield',
+    basePrice: 580990,
+    shortDesc:
+      'Pack de 2 sillones individuales Dante ($580.990) inspirados en el clásico estilo Chesterfield con capitoné integral.',
+    fullDesc:
+      'Inspirados en el clásico estilo Chesterfield, nuestro Pack de 2 sofás individuales Dante ($580.990) destaca por sus volutas redondeadas, capitoné profundo en respaldo, brazos y cenefa, y patas torneadas en madera oscura.',
+    image: './images/pack-sofas-dante.jpg',
+    leadTime: '12 a 15 días hábiles',
+    colors: [
+      { id: 'gris-grafito', name: 'Gris Grafito', fabric: 'Terciopelo Antimanchas', hex: '#4D4F54', image: './images/pack-sofas-dante.jpg' },
+    ],
+    sizes: [
+      { id: 'pack', label: 'Pack 2 Sillones Dante ($580.990)', dimensions: '110 × 85 × 78 cm c/u', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Armazón en madera nativa chilena seca en cámara',
+      relleno: 'Espuma HR 35 kg/m³ con capitoné profundo artesanal',
+      tapiz: 'Terciopelo antimanchas gris grafito o tono a elección',
+      patas: 'Patas torneadas en madera nogal oscuro',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-individual-dante',
+    sku: 'MV-SID-046',
+    name: 'Sofá Individual Dante',
+    category: 'Sofás',
+    tag: '1 Cuerpo · Estilo Chesterfield',
+    basePrice: 290990,
+    shortDesc:
+      'Sillón individual Dante de 1 cuerpo ($290.990) con volutas clásicas, capitoné integral y patas torneadas.',
+    fullDesc:
+      'Inspirado en el clásico estilo Chesterfield en formato de 1 cuerpo (110 × 85 cm · $290.990), con capitoné artesanal en respaldo y brazos curvos y cojín de asiento mullido.',
+    image: './images/sofa-individual-dante.jpg',
+    leadTime: '10 a 14 días hábiles',
+    colors: [
+      { id: 'gris-grafito', name: 'Gris Grafito', fabric: 'Terciopelo Antimanchas', hex: '#4D4F54', image: './images/sofa-individual-dante.jpg' },
+    ],
+    sizes: [
+      { id: '1c', label: '1 Cuerpo 110 × 85 cm ($290.990)', dimensions: '110 × 85 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Madera nativa seca en cámara reforzada',
+      relleno: 'Espuma HR 35 kg/m³ indeformable',
+      tapiz: 'Terciopelo antimanchas a elección',
+      patas: 'Patas torneadas en nogal oscuro',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-bianca',
+    sku: 'MV-BIA-047',
+    name: 'Sofá Bianca',
+    category: 'Sofás',
+    tag: 'Minimalista · Líneas Rectas',
+    basePrice: 449990,
+    shortDesc:
+      'Sofá seccional moderno y minimalista Bianca ($449.990) con líneas rectas, costuras ribeteadas y amplios cojines.',
+    fullDesc:
+      'Un sofá moderno y minimalista que combina líneas rectas, amplitud y gran confort ($449.990). Destaca por sus cojines de asiento con pestaña, vivos marcados y abundantes cojines de respaldo incluidos.',
+    image: './images/sofa-bianca.jpg',
+    leadTime: '12 a 15 días hábiles',
+    colors: [
+      { id: 'blanco-marfil', name: 'Blanco Marfil', fabric: 'Lino Natural Easy-Clean', hex: '#E5DFD7', image: './images/sofa-bianca.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Seccional 240 × 180 cm ($449.990)', dimensions: '240 × 180 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Pino seco en cámara en escuadra desmontable',
+      relleno: 'Espuma HR Super Soft + cojines con fibra siliconada',
+      tapiz: 'Lino Easy-Clean lavable y pet-friendly',
+      patas: 'Base baja con deslizadores discretos',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-inglaterra-2c',
+    sku: 'MV-IN2-048',
+    name: 'Sofá Inglaterra 2 Cuerpos',
+    category: 'Sofás',
+    tag: '2 Cuerpos · A Cotizar',
+    basePrice: 0,
+    priceOnRequest: true,
+    shortDesc:
+      'Sofá Inglaterra de 2 cuerpos (150×85 o 160×85 cm) con resortes pocket, espuma Super Soft y costuras verticales.',
+    fullDesc:
+      'Sofá Inglaterra destaca por sus líneas redondeadas y su diseño acolchado con costuras verticales, aportando elegancia y comodidad a tu hogar. Incluye sistema de resortes pocket y espuma Super Soft en tela y color a elección.',
+    image: './images/sofa-inglaterra-2c-azul.jpg',
+    leadTime: '10 a 14 días hábiles',
+    colors: [
+      { id: 'azul-marino', name: 'Azul Marino', fabric: 'Felpa Antimanchas', hex: '#36517A', image: './images/sofa-inglaterra-2c-azul.jpg' },
+      { id: 'camel-tostado', name: 'Camel Tostado', fabric: 'Terciopelo Antimanchas', hex: '#A37049', image: './images/sofa-inglaterra-2c-camel.jpg' },
+    ],
+    sizes: [
+      { id: '150', label: '2 Cuerpos 150 × 85 cm', dimensions: '150 × 85 × 76 cm', priceDelta: 0 },
+      { id: '160', label: '2 Cuerpos 160 × 85 cm', dimensions: '160 × 85 × 76 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Madera nativa seca en cámara reforzada',
+      relleno: 'Sistema de resortes pocket + espuma Super Soft',
+      tapiz: 'Tela y color a elección · fabricación personalizada',
+      patas: 'Patas torneadas en madera oscura',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-joshua',
+    sku: 'MV-JOS-049',
+    name: 'Sofá Joshua',
+    category: 'Sofás',
+    tag: 'Respaldo Acanalado · Tachas Plata',
+    basePrice: 349990,
+    shortDesc:
+      'Sofá Joshua ($349.990) de elegante respaldo acanalado vertical, brazos curvos con tachas y patas torneadas.',
+    fullDesc:
+      'El sofá Joshua ($349.990) destaca por su elegante respaldo acanalado vertical, brazos curvos perfilados con tachas plateadas y patas torneadas de madera sólida.',
+    image: './images/sofa-joshua.jpg',
+    leadTime: '10 a 14 días hábiles',
+    colors: [
+      { id: 'gris-perla', name: 'Gris Perla · Tachas Plata', fabric: 'Terciopelo Antimanchas', hex: '#C7CCD2', image: './images/sofa-joshua.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Estándar 200 × 85 cm ($349.990)', dimensions: '200 × 85 × 80 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Madera nativa seca al 8% de humedad',
+      relleno: 'Espuma HR 32 kg/m³ + respaldo acanalado acolchado',
+      tapiz: 'Terciopelo antimanchas con tachas aplicadas a mano',
+      patas: 'Patas torneadas en madera miel',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-seccional-emilia',
+    sku: 'MV-EMI-050',
+    name: 'Sofá Seccional Emilia',
+    category: 'Sofás',
+    tag: 'Seccional 250×200 · A Cotizar',
+    basePrice: 0,
+    priceOnRequest: true,
+    shortDesc:
+      'Sofá Seccional Emilia (250 × 200 cm) con resortes pocket, espuma Super Soft y detalles capitoneados en asientos.',
+    fullDesc:
+      'Un diseño contemporáneo que destaca por su amplitud, líneas elegantes y delicados detalles en los asientos. Ideal para disfrutar momentos de descanso y compartir en familia. Sistema de resortes pocket y espuma Super Soft en tapiz y tono a elección.',
+    image: './images/sofa-seccional-emilia.jpg',
+    leadTime: '14 a 18 días hábiles',
+    colors: [
+      { id: 'beige-arena', name: 'Beige Arena', fabric: 'Lino Tejido Antimanchas', hex: '#C5B096', image: './images/sofa-seccional-emilia.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Seccional 250 × 200 cm', dimensions: '250 × 200 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Estructura nativa en escuadra desmontable',
+      relleno: 'Sistema de Resortes Pocket + Espuma Super Soft',
+      tapiz: 'Tapiz y tonos a elección · fabricación personalizada',
+      patas: 'Patas discretas en madera oscura',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-seccional-inglaterra',
+    sku: 'MV-SIN-051',
+    name: 'Sofá Seccional Inglaterra',
+    category: 'Sofás',
+    tag: 'Seccional en L · 250×200 cm',
+    basePrice: 569990,
+    shortDesc:
+      'Sofá Seccional Inglaterra ($569.990) con diseño de inspiración clásica, costuras verticales y patas torneadas.',
+    fullDesc:
+      'Un diseño de inspiración clásica con un toque contemporáneo ($569.990). Su silueta amplia en L con costuras verticales acolchadas, brazos redondeados y patas torneadas viste tu living con carácter y comodidad.',
+    image: './images/sofa-seccional-inglaterra.jpg',
+    leadTime: '14 a 18 días hábiles',
+    colors: [
+      { id: 'azul-petroleo', name: 'Azul Petróleo', fabric: 'Felpa Antimanchas', hex: '#3E5B7A', image: './images/sofa-seccional-inglaterra.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Seccional 250 × 200 cm ($569.990)', dimensions: '250 × 200 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Madera nativa en escuadra con refuerzos metálicos',
+      relleno: 'Resortes pocket + espuma Super Soft',
+      tapiz: 'Felpa antimanchas a elección',
+      patas: 'Patas torneadas en madera negra',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-seccional-isabella',
+    sku: 'MV-SIS-052',
+    name: 'Sofá Seccional Isabella',
+    category: 'Sofás',
+    tag: 'Brazos Curvos · Seccional L',
+    basePrice: 499990,
+    shortDesc:
+      'Sofá Seccional Isabella ($499.990) de brazos curvos enrollados, terminaciones con vivo y abundantes cojines.',
+    fullDesc:
+      'La elegancia de sus brazos curvos y sus delicadas terminaciones ribeteadas convierten al Seccional Isabella ($499.990) en una pieza atemporal y acogedora con cojines decorativos incluidos.',
+    image: './images/sofa-seccional-isabella.jpg',
+    leadTime: '14 a 18 días hábiles',
+    colors: [
+      { id: 'lino-beige-arena', name: 'Lino Beige Arena', fabric: 'Lino Tejido Antimanchas', hex: '#C8B4A3', image: './images/sofa-seccional-isabella.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Seccional 240 × 180 cm ($499.990)', dimensions: '240 × 180 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Armazón sólido en madera seca en cámara',
+      relleno: 'Espuma HR 32/35 kg/m³ + cojines de respaldo',
+      tapiz: 'Lino tejido Easy-Clean a elección',
+      patas: 'Base en madera oscura discreta',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-seccional-lorenzo',
+    sku: 'MV-SLO-053',
+    name: 'Sofá Seccional Lorenzo',
+    category: 'Sofás',
+    tag: 'Seccional en U · Repisas Madera',
+    basePrice: 1499990,
+    shortDesc:
+      'Imponente seccional en U Lorenzo ($1.499.990) con doble chaise longue y repisas laterales en madera sólida.',
+    fullDesc:
+      'Amplitud, elegancia y comodidad en un diseño contemporáneo ($1.499.990). Seccional en U de gran formato con doble chaise longue, zócalo y repisas laterales integradas en madera sólida barnizada.',
+    image: './images/sofa-seccional-lorenzo.jpg',
+    leadTime: '18 a 22 días hábiles',
+    colors: [
+      { id: 'azul-acero-madera', name: 'Azul Acero · Detalles Madera', fabric: 'Lino / Felpa + Madera Sólida', hex: '#2D5880', image: './images/sofa-seccional-lorenzo.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Seccional en U 340 × 200 cm ($1.499.990)', dimensions: '340 × 200 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Estructura modular desmontable con zócalo y bandejas en madera',
+      relleno: 'Espuma HR 35 kg/m³ de comfort firme-envolvente',
+      tapiz: 'Felpa o lino antimanchas + madera sellada en poliuretano',
+      patas: 'Zócalo continuo de madera maciza barnizada',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-seccional-nizza',
+    sku: 'MV-SNI-054',
+    name: 'Sofá Seccional Nizza',
+    category: 'Sofás',
+    tag: 'Seccional · Brazos Redondeados',
+    basePrice: 570990,
+    shortDesc:
+      'Sofá Seccional Nizza ($570.990) de amplios brazos redondeados, líneas suaves y espuma Super Soft.',
+    fullDesc:
+      'Sus amplios brazos redondeados y su diseño de líneas suaves aportan un equilibrio perfecto entre confort y estilo ($570.990). Tapiz y tono a elección en nuestro taller.',
+    image: './images/sofa-seccional-nizza.jpg',
+    leadTime: '14 a 18 días hábiles',
+    colors: [
+      { id: 'gris-jaspeado', name: 'Gris Jaspeado', fabric: 'Tela Tejida Jaspeada', hex: '#6F7378', image: './images/sofa-seccional-nizza.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Seccional 250 × 180 cm ($570.990)', dimensions: '250 × 180 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Madera nativa seca en cámara reforzada',
+      relleno: 'Espuma Super Soft de alta recuperación',
+      tapiz: 'Tela tejida antimanchas a elección',
+      patas: 'Patas torneadas en nogal oscuro',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-seccional-serena',
+    sku: 'MV-SSE-055',
+    name: 'Sofá Seccional Serena',
+    category: 'Sofás',
+    tag: 'Compacto · Brazos Redondeados',
+    basePrice: 399990,
+    shortDesc:
+      'Sofá Seccional Serena ($399.990) de líneas suaves, brazos redondeados y abundantes cojines incluidos.',
+    fullDesc:
+      'Sus líneas suaves, brazos redondeados y abundantes cojines crean un ambiente cálido y acogedor ($399.990). Ideal para livings modernos que buscan amplitud en un formato equilibrado.',
+    image: './images/sofa-seccional-serena.jpg',
+    leadTime: '12 a 16 días hábiles',
+    colors: [
+      { id: 'lino-beige-arena', name: 'Lino Beige Arena', fabric: 'Lino Tejido Antimanchas', hex: '#CBB8A9', image: './images/sofa-seccional-serena.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Seccional 230 × 170 cm ($399.990)', dimensions: '230 × 170 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Armazón en pino seco en cámara en escuadra',
+      relleno: 'Espuma HR 32 kg/m³ + cojines siliconados',
+      tapiz: 'Lino tejido Easy-Clean a elección',
+      patas: 'Patas bajas en madera oscura',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-seccional-vittoria',
+    sku: 'MV-SVI-056',
+    name: 'Sofá Seccional Vittoria',
+    category: 'Sofás',
+    tag: 'Capitoné Integral · 280×210',
+    basePrice: 1299990,
+    shortDesc:
+      'Majestuoso seccional Vittoria ($1.299.990) con capitoné profundo en asiento y respaldo y cojines incluidos.',
+    fullDesc:
+      'Una pieza de inspiración clásica con un sello contemporáneo ($1.299.990). Destaca por su imponente capitoné profundo en todo el asiento, respaldo envolvente y generosa escala familiar.',
+    image: './images/sofa-seccional-vittoria.jpg',
+    leadTime: '16 a 20 días hábiles',
+    colors: [
+      { id: 'marfil-crema', name: 'Marfil Crema', fabric: 'Terciopelo Antimanchas', hex: '#DFD4C4', image: './images/sofa-seccional-vittoria.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Seccional 280 × 210 cm ($1.299.990)', dimensions: '280 × 210 × 78 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Estructura nativa reforzada desmontable en módulos',
+      relleno: 'Espuma HR 35 kg/m³ + capitoné artesanal abotonado',
+      tapiz: 'Terciopelo antimanchas marfil o tono a elección',
+      patas: 'Base baja en madera oscura',
+      garantia: '5 años en estructura · 2 años en tapicería',
+    },
+  },
+  {
+    id: 'sofa-valentino',
+    sku: 'MV-VAL-057',
+    name: 'Sofá Valentino',
+    category: 'Sofás',
+    tag: 'Modular Contemporáneo · 260×100',
+    basePrice: 899990,
+    shortDesc:
+      'Sofá modular Valentino ($899.990) de asiento profundo, líneas rectas contemporáneas y terciopelo azul rey.',
+    fullDesc:
+      'Un sofá con estilo contemporáneo que destaca por sus líneas rectas, asiento extra profundo tipo lounge y cojines mullidos a tono ($899.990). Configurado en dos módulos unidos.',
+    image: './images/sofa-valentino.jpg',
+    leadTime: '14 a 18 días hábiles',
+    colors: [
+      { id: 'azul-rey', name: 'Azul Rey', fabric: 'Terciopelo Alemán', hex: '#0F2E85', image: './images/sofa-valentino.jpg' },
+    ],
+    sizes: [
+      { id: 'std', label: 'Modular 260 × 100 cm ($899.990)', dimensions: '260 × 100 × 76 cm', priceDelta: 0 },
+    ],
+    specs: {
+      estructura: 'Dos módulos en madera nativa seca con anclajes ocultos',
+      relleno: 'Espuma HR 35 kg/m³ efecto lounge + cojines incluidos',
+      tapiz: 'Terciopelo antimanchas azul rey o color a elección',
+      patas: 'Patas bloque bajas en madera negra',
       garantia: '5 años en estructura · 2 años en tapicería',
     },
   },
