@@ -51,21 +51,20 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Chester Premium',
     category: 'Sofás',
     tag: 'Colección Insignia · Resortes',
-    basePrice: 395990,
+    basePrice: 449990,
     shortDesc:
-      'Chesterfield clásico de 200 × 85 cm con resortes, espuma de alta densidad, doble fila de capitoné o versión con botones en asiento.',
+      'Chesterfield clásico en 2 cuerpos ($449.990), 3 cuerpos ($479.990) o con capitoné en asiento ($489.990).',
     fullDesc:
-      'Nuestro emblemático Chester Premium de 200 × 85 cm con resortes y espuma de alta densidad en felpa, tela lino impermeable o cuerina P.U. a elección. Disponible en versión clásica ($395.990), con capitoné completo en el asiento ($449.990), Premium base madera ($480.000) o Extendido 230 × 88 cm ($539.990).',
+      'Nuestro emblemático Chester Premium con resortes y espuma de alta densidad en felpa, tela lino impermeable o cuerina P.U. a elección. Disponible en 2 cuerpos ($449.990), 3 cuerpos ($479.990) o con capitoné completo en el asiento ($489.990).',
     image: './images/chester-premium.jpg',
     leadTime: '12 a 15 días hábiles',
     colors: [
       { id: 'conac', name: 'Cuero Coñac', fabric: 'Cuero Ecológico P.U.', hex: '#6E3A24', image: './images/chester-premium.jpg' },
     ],
     sizes: [
-      { id: 'std', label: 'Estándar 200 × 85 cm · Resortes ($395.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
-      { id: 'cap-asiento', label: 'Capitoné en Asiento 200 × 85 cm ($449.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 54000 },
-      { id: 'madera-prem', label: 'Modelo Premium Base Madera 200 × 85 cm ($480.000)', dimensions: '200 × 85 × 78 cm', priceDelta: 84010 },
-      { id: 'xl', label: 'Extendido 230 × 88 cm ($539.990)', dimensions: '230 × 88 × 78 cm', priceDelta: 144000 },
+      { id: '2c', label: '2 Cuerpos 170 × 85 cm ($449.990)', dimensions: '170 × 85 × 78 cm', priceDelta: 0 },
+      { id: '3c', label: '3 Cuerpos 200 × 85 cm ($479.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 30000 },
+      { id: 'cap-asiento', label: 'Con Capitoné en Asiento 200 × 85 cm ($489.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 40000 },
     ],
     specs: {
       estructura: 'Madera nativa chilena seca en cámara, espigada y reforzada',
@@ -78,10 +77,10 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'chester-colores',
     sku: 'MV-CHC-002',
-    name: 'Chester Colores',
+    name: 'Chesterfield Élite (Colores)',
     category: 'Sofás',
     tag: 'Edición Patchwork',
-    basePrice: 789990,
+    basePrice: 749990,
     shortDesc:
       'Diseño de autor en patchwork multicolor de rombos cosidos a mano con vivo turquesa y capitoné integral.',
     fullDesc:
@@ -107,12 +106,12 @@ export const PRODUCTS: SofaProduct[] = [
     sku: 'MV-CHS-003',
     name: 'Chester Seccional',
     category: 'Sofás',
-    tag: '200×200 y 250×200',
-    basePrice: 490000,
+    tag: 'Seccional 4 Cuerpos',
+    basePrice: 649990,
     shortDesc:
-      'Seccional en L estilo Chesterfield en medidas 200 × 200 o 250 × 200 cm con espuma de alta densidad o resortes.',
+      'Seccional en L estilo Chesterfield de 4 cuerpos (250 × 200 cm · $649.990) con espuma de alta densidad o resortes.',
     fullDesc:
-      'El equilibrio perfecto entre amplitud, diseño clásico y máximo confort familiar. Elige entre formato 200 × 200 cm en espuma ($490.000) o con resortes ($550.000), y 250 × 200 cm en espuma ($590.000) o con resortes ($650.000) en felpa, lino impermeable o cuerina.',
+      'El equilibrio perfecto entre amplitud, diseño clásico y máximo confort familiar. Seccional Chesterfield de 4 cuerpos en formato 250 × 200 cm ($649.990) en felpa, lino impermeable o cuerina.',
     image: './images/chester-seccional.jpg',
     leadTime: '14 a 18 días hábiles',
     colors: [
@@ -120,10 +119,7 @@ export const PRODUCTS: SofaProduct[] = [
       { id: 'marfil', name: 'Marfil Crema', fabric: 'Lino Impermeable', hex: '#DFD8CC', image: './images/chester-seccional-marfil.jpg' },
     ],
     sizes: [
-      { id: '200-esp', label: '200 × 200 cm · Espuma ($490.000)', dimensions: '200 × 200 × 78 cm', priceDelta: 0 },
-      { id: '200-res', label: '200 × 200 cm · Con Resortes ($550.000)', dimensions: '200 × 200 × 78 cm', priceDelta: 60000 },
-      { id: '250-esp', label: '250 × 200 cm · Espuma ($590.000)', dimensions: '250 × 200 × 78 cm', priceDelta: 100000 },
-      { id: '250-res', label: '250 × 200 cm · Con Resortes ($650.000)', dimensions: '250 × 200 × 78 cm', priceDelta: 160000 },
+      { id: '4c', label: 'Seccional 4 Cuerpos 250 × 200 cm ($649.990)', dimensions: '250 × 200 × 78 cm', priceDelta: 0 },
     ],
     specs: {
       estructura: 'Estructura nativa en escuadra desmontable con anclajes de acero',
@@ -136,23 +132,21 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'chester-tradicional',
     sku: 'MV-CHT-004',
-    name: 'Chester Tradicional',
+    name: 'Chesterfield Básico / Tradicional',
     category: 'Sofás',
     tag: 'Clásico Acogedor',
-    basePrice: 329990,
-    compareAtPrice: 389990,
+    basePrice: 389990,
     shortDesc:
-      'Chesterfield básico / tradicional de 200 × 85 cm en lino natural easy-clean con tapiz y tonos a elección.',
+      'Chesterfield básico / tradicional de 3 cuerpos (200 × 85 cm · $389.990) en lino natural easy-clean.',
     fullDesc:
-      'Luminoso, cálido y atemporal en 200 × 85 cm. Disponible en versión Básico densidad 21 ($329.990, antes $389.990) o versión Tradicional HR-32 ($389.990) con patas torneadas en madera natural.',
+      'Luminoso, cálido y atemporal en formato 3 cuerpos de 200 × 85 cm ($389.990) con patas torneadas en madera natural y tapiz a elección.',
     image: './images/chester-tradicional.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
       { id: 'marfil', name: 'Marfil Arena', fabric: 'Lino Natural Easy-Clean', hex: '#D9D2C5', image: './images/chester-tradicional.jpg' },
     ],
     sizes: [
-      { id: 'std', label: 'Básico 200 × 85 cm · Densidad 21 ($329.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
-      { id: 'hr32', label: 'Tradicional 200 × 85 cm · HR-32 ($389.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 60000 },
+      { id: 'std', label: 'Estándar 3 Cuerpos 200 × 85 cm ($389.990)', dimensions: '200 × 85 × 78 cm', priceDelta: 0 },
     ],
     specs: {
       estructura: 'Pino seco en cámara ensamblado con cola D3 y escuadras de madera',
@@ -165,11 +159,10 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'chesterfit-estilo',
     sku: 'MV-CHF-005',
-    name: 'Sofá Chesterfit Estilo',
+    name: 'Chesterfield Estilo',
     category: 'Sofás',
     tag: '3 Cuerpos 210×85 · Super Soft',
-    basePrice: 395990,
-    compareAtPrice: 449990,
+    basePrice: 489990,
     shortDesc:
       'Sofá Chesterfield Estilo 3 cuerpos (210 × 85 cm) en densidad super soft, patas de madera y tapiz impermeable a elección.',
     fullDesc:
@@ -213,10 +206,10 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'sofa-alonso',
     sku: 'MV-ALO-006',
-    name: 'Sofá Alonso',
+    name: 'Chesterfield Alonso',
     category: 'Sofás',
     tag: 'Capitoné 360° · A Medida',
-    basePrice: 439990,
+    basePrice: 469990,
     shortDesc:
       'Sofá Chesterfield Alonso de 200 × 85 cm (pedible a la medida) en felpa, tela lino impermeable o cuerina.',
     fullDesc:
@@ -240,22 +233,22 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'sofa-anis',
     sku: 'MV-ANI-007',
-    name: 'Sofá Chesterfield Anaís',
+    name: 'Chesterfield Anaís',
     category: 'Sofás',
-    tag: 'Premium con Resortes',
-    basePrice: 459499,
-    compareAtPrice: 489990,
+    tag: '2 y 3 Cuerpos · Capitoné',
+    basePrice: 349990,
     shortDesc:
-      'Sofá Chesterfield Anaís premium con resortes en medidas 200 × 85 cm y tapiz a elección.',
+      'Sofá Chesterfield Anaís en versión 2 cuerpos ($349.990) y 3 cuerpos ($489.990) con tapiz a elección.',
     fullDesc:
-      'Líneas arquitectónicas tipo Tuxedo en versión Premium con resortes. El Sofá Chesterfield Anaís (200 × 85 cm) destaca por su asiento continuo de alto confort, capitoné interior y en caras exteriores, y tapiz a elección.',
+      'Líneas arquitectónicas tipo Tuxedo con asiento continuo de alto confort, capitoné interior y en caras exteriores, y tapiz a elección. Disponible en 2 cuerpos ($349.990) y 3 cuerpos ($489.990).',
     image: './images/sofa-anis.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
       { id: 'cielo', name: 'Azul Cielo', fabric: 'Terciopelo Mate', hex: '#3D83D1', image: './images/sofa-anis.jpg' },
     ],
     sizes: [
-      { id: '3c', label: '3 Cuerpos 200 × 85 cm', dimensions: '200 × 85 × 82 cm', priceDelta: 0 },
+      { id: '2c', label: '2 Cuerpos 170 × 85 cm ($349.990)', dimensions: '170 × 85 × 82 cm', priceDelta: 0 },
+      { id: '3c', label: '3 Cuerpos 200 × 85 cm ($489.990)', dimensions: '200 × 85 × 82 cm', priceDelta: 140000 },
     ],
     specs: {
       estructura: 'Madera nativa seca en cámara con escuadras de alta carga',
@@ -268,22 +261,21 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'sofa-adonay',
     sku: 'MV-ADO-008',
-    name: 'Sofá Adonay / Adonai',
+    name: 'Sofá Adonay',
     category: 'Sofás',
     tag: 'Super Soft · Patas Madera',
-    basePrice: 349990,
+    basePrice: 439990,
     shortDesc:
-      'Elegante Sofá Adonay / Adonai de 200 × 85 cm con densidad super soft, patas de madera y tapiz y tono a elección.',
+      'Elegante Sofá Adonay de 200 × 85 cm ($439.990) con densidad super soft, patas de madera y tapiz a elección.',
     fullDesc:
-      'Suavidad orgánica y diseño escultórico en 200 × 85 cm. Disponible en versión Premium Super Soft ($349.990) y Modelo Adonai cojines alta densidad súper suave ($450.000), con patas de madera y tapiz y tono a elección.',
+      'Suavidad orgánica y diseño escultórico en formato de 200 × 85 cm ($439.990), espuma de alta densidad súper suave, patas de madera y tapiz a elección.',
     image: './images/sofa-adonay.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
       { id: 'perla', name: 'Gris Perla Bouclé', fabric: 'Bouclé Europeo', hex: '#C7C8C9', image: './images/sofa-adonay.jpg' },
     ],
     sizes: [
-      { id: 'std', label: 'Estándar 200 × 85 cm · Super Soft ($349.990)', dimensions: '200 × 85 × 76 cm', priceDelta: 0 },
-      { id: 'adonai-prem', label: 'Modelo Adonai Alta Densidad 200 × 85 cm ($450.000)', dimensions: '200 × 85 × 76 cm', priceDelta: 100010 },
+      { id: 'std', label: 'Estándar 200 × 85 cm ($439.990)', dimensions: '200 × 85 × 76 cm', priceDelta: 0 },
     ],
     specs: {
       estructura: 'Armazón curvado en terciado estructural y madera nativa seca',
@@ -296,24 +288,21 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'sofa-inglaterra',
     sku: 'MV-ING-009',
-    name: 'Sofá Inglaterra',
+    name: 'Sofá Inglaterra 3 Cuerpos',
     category: 'Sofás',
-    tag: '170×85 y 200×85 · Resortes',
-    basePrice: 349990,
-    compareAtPrice: 389990,
+    tag: '3 Cuerpos · 200×85 cm',
+    basePrice: 389990,
     shortDesc:
-      'Elegante y ultra cómodo Sofá Inglaterra en 170 × 85 cm ($349.990) o 200 × 85 cm con resortes y espuma súper soft.',
+      'Elegante y ultra cómodo Sofá Inglaterra 3 cuerpos (200 × 85 cm · $389.990) con resortes y espuma súper soft.',
     fullDesc:
-      'Diseño contemporáneo de patas de madera con resortes y espuma súper soft. Disponible en formato 170 × 85 cm ($349.990, antes $389.990), 200 × 85 cm Premium densidad súper soft ($449.990) y 200 × 85 cm con resortes ($460.000). Tapiz y tono a elección.',
+      'Diseño contemporáneo de patas de madera con resortes y espuma súper soft en formato 3 cuerpos de 200 × 85 cm ($389.990). Tapiz y tono a elección.',
     image: './images/sofa-inglaterra.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
       { id: 'acero', name: 'Gris Acero', fabric: 'Felpa Antimanchas', hex: '#767E87', image: './images/sofa-inglaterra.jpg' },
     ],
     sizes: [
-      { id: '170', label: '170 × 85 cm · Resortes y Super Soft ($349.990)', dimensions: '170 × 85 × 76 cm', priceDelta: 0 },
-      { id: 'std', label: '200 × 85 cm · Premium Super Soft ($449.990)', dimensions: '200 × 85 × 76 cm', priceDelta: 100000 },
-      { id: '200-res', label: '200 × 85 cm · Con Resortes ($460.000)', dimensions: '200 × 85 × 76 cm', priceDelta: 110010 },
+      { id: '3c', label: '3 Cuerpos 200 × 85 cm ($389.990)', dimensions: '200 × 85 × 76 cm', priceDelta: 0 },
     ],
     specs: {
       estructura: 'Madera nativa seca al 8% con cincha italiana entrelazada',
@@ -329,11 +318,11 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Comedor Gaviota',
     category: 'Comedores',
     tag: '6 y 8 Sillas · Base en X',
-    basePrice: 790000,
+    basePrice: 789990,
     shortDesc:
-      'Hermoso comedor Gaviota con diseño elegante en 6 sillas ($790.000) u 8 sillas ($890.000 Pino / $1.399.990 Castaño).',
+      'Hermoso comedor Gaviota con diseño elegante en 6 personas ($789.990) u 8 personas ($890.000 Pino / $1.399.990 Castaño).',
     fullDesc:
-      'Hermoso juego de comedor con diseño novedoso y elegante de base cruzada en X. Color del tapiz y tono de madera a elección en versiones de 6 sillas ($790.000), 8 sillas en Pino ($890.000) y 8 sillas en Madera Castaño ($1.399.990).',
+      'Hermoso juego de comedor con diseño novedoso y elegante de base cruzada en X. Color del tapiz y tono de madera a elección en versiones de 6 personas ($789.990), 8 personas en Pino ($890.000) y 8 personas en Madera Castaño ($1.399.990).',
     image: './images/comedor-gaviota.jpg',
     leadTime: '15 a 20 días hábiles',
     colors: [
@@ -342,21 +331,21 @@ export const PRODUCTS: SofaProduct[] = [
     sizes: [
       {
         id: '6s',
-        label: '6 Sillas · Madera Pino ($790.000)',
+        label: '6 Personas · Madera Pino ($789.990)',
         dimensions: '160 × 100 × 77 cm · 6 sillas',
         priceDelta: 0,
       },
       {
         id: 'pino',
-        label: '8 Sillas · Madera Pino ($890.000)',
+        label: '8 Personas · Madera Pino ($890.000)',
         dimensions: '200 × 100 × 77 cm · 8 sillas',
-        priceDelta: 100000,
+        priceDelta: 100010,
       },
       {
         id: 'castano',
-        label: '8 Sillas · Madera Castaño ($1.399.990)',
+        label: '8 Personas · Madera Castaño ($1.399.990)',
         dimensions: '200 × 100 × 77 cm · 8 sillas',
-        priceDelta: 609990,
+        priceDelta: 610000,
       },
     ],
     specs: {
@@ -373,7 +362,7 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Sofá Velora',
     category: 'Sofás',
     tag: 'Diseño Orgánico 300×90',
-    basePrice: 1199990,
+    basePrice: 1290990,
     shortDesc:
       'Sofá modular curvo de 300 × 90 cm tapizado en lino bouclé marfil con península riñón y 6 cojines incluidos.',
     fullDesc:
@@ -539,14 +528,14 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'mesa-centro-ovalada',
     sku: 'MV-MCO-017',
-    name: 'Mesa de Centro Ovalada',
+    name: 'Mesa de Centro Aurora',
     category: 'Mesas de Centro',
     tag: 'Madera Acanalada · 100×50',
-    basePrice: 190000,
+    basePrice: 189990,
     shortDesc:
-      'Mesa de centro ovalada grande (100 × 50 cm · $190.000) con base tambor en listones de madera acanalada.',
+      'Mesa de centro ovalada Aurora (100 × 50 cm · $189.990) con base tambor en listones de madera acanalada.',
     fullDesc:
-      'Mesa de centro ovalada de 100 × 50 × 45 cm confeccionada en madera sólida barnizada a mano. Su cubierta redondeada tipo bullnose descansa sobre una base ovalada revestida íntegramente con listones verticales de madera acanalada.',
+      'Mesa de centro ovalada Aurora de 100 × 50 × 45 cm ($189.990) confeccionada en madera sólida barnizada a mano. Su cubierta redondeada tipo bullnose descansa sobre una base ovalada revestida íntegramente con listones verticales de madera acanalada.',
     image: './images/mesa-centro-ovalada.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
@@ -566,14 +555,14 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'mesa-centro-redonda',
     sku: 'MV-MCR-018',
-    name: 'Mesa de Centro Redonda',
+    name: 'Mesa de Centro Luna',
     category: 'Mesas de Centro',
     tag: 'Madera Acanalada · Ø 50 cm',
-    basePrice: 140000,
+    basePrice: 159990,
     shortDesc:
-      'Mesa de centro redonda (50 cm de diámetro · $140.000) en madera sólida acanalada barnizada.',
+      'Mesa de centro redonda Luna (50 cm de diámetro · $159.990) en madera sólida acanalada barnizada.',
     fullDesc:
-      'Mesa lateral y de apoyo circular (Ø 50 × 45 cm alto) ideal para combinar en set junto a nuestra Mesa Ovalada o lucirse por sí sola. Base cilíndrica 360° de listones verticales macizos y cubierta redondeada barnizada.',
+      'Mesa lateral y de apoyo circular Luna (Ø 50 × 45 cm alto · $159.990) ideal para combinar en set junto a nuestra Mesa Aurora o lucirse por sí sola. Base cilíndrica 360° de listones verticales macizos y cubierta redondeada barnizada.',
     image: './images/mesa-centro-redonda.jpg',
     leadTime: '7 a 10 días hábiles',
     colors: [
@@ -596,12 +585,11 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Sofá Lucas',
     category: 'Sofás',
     tag: 'Super Soft · Densidad Alta',
-    basePrice: 339990,
-    compareAtPrice: 389990,
+    basePrice: 389990,
     shortDesc:
-      'Sofá Lucas de 200 × 85 cm ($339.990, antes $389.990) con densidad super soft y alta densidad. Tapiz a elección.',
+      'Sofá Lucas de 200 × 85 cm ($389.990) con densidad super soft y alta densidad. Tapiz a elección.',
     fullDesc:
-      'Sofá Lucas confeccionado a mano en taller propio (200 × 85 cm) con combinación de espuma densidad alta y cubierta super soft. Puedes elegir tela, color y patas a tono.',
+      'Sofá Lucas confeccionado a mano en taller propio (200 × 85 cm · $389.990) con combinación de espuma densidad alta y cubierta super soft. Puedes elegir tela, color y patas a tono.',
     image: './images/sofa-lucas-gris.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
@@ -625,12 +613,11 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Sofá Emilio',
     category: 'Sofás',
     tag: 'Diseño Cuadrado 200×85',
-    basePrice: 349990,
-    compareAtPrice: 389990,
+    basePrice: 439990,
     shortDesc:
-      'Sofá Emilio de líneas cuadradas (200 × 85 cm · $349.990, antes $389.990) en densidad 24 y tapiz a elección.',
+      'Sofá Emilio de líneas cuadradas (200 × 85 cm · $439.990) en densidad 24 y tapiz a elección.',
     fullDesc:
-      'Sofá Emilio de corte cuadrado moderno en medidas 200 × 85 cm ($349.990, antes $389.990), espuma densidad 24 de comfort firme y tapiz a elección.',
+      'Sofá Emilio de corte cuadrado moderno en medidas 200 × 85 cm ($439.990), espuma densidad 24 de comfort firme y tapiz a elección.',
     image: './images/sofa-emilio-beige.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
@@ -708,12 +695,11 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Sofá Cama',
     category: 'Sofás',
     tag: '3 Posiciones · Con Pocket',
-    basePrice: 349990,
-    compareAtPrice: 449990,
+    basePrice: 789990,
     shortDesc:
-      'Sofá Cama de 3 posiciones ($349.990, antes $449.990) con mecanismo de fierro y asiento relleno con pocket.',
+      'Sofá Cama de 3 posiciones ($789.990) con mecanismo de fierro y asiento relleno con pocket.',
     fullDesc:
-      'Sofá Cama versátil ($349.990, antes $449.990) equipado con mecanismo metálico reforzado de 3 posiciones reclinables y asiento con resortes pocket. Color de tapiz a elección.',
+      'Sofá Cama versátil ($789.990) equipado con mecanismo metálico reforzado de 3 posiciones reclinables y asiento con resortes pocket. Color de tapiz a elección.',
     image: './images/sofa-cama-azul.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
@@ -737,12 +723,11 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Sofá Nizza',
     category: 'Sofás',
     tag: 'Densidad Super Soft · 200×85',
-    basePrice: 429990,
-    compareAtPrice: 449990,
+    basePrice: 449990,
     shortDesc:
-      'Sofá Nizza de 200 × 85 cm ($429.990, antes $449.990) con densidad super soft y tapiz en lino beige o tono a elección.',
+      'Sofá Nizza de 200 × 85 cm ($449.990) con densidad super soft y tapiz en lino beige o tono a elección.',
     fullDesc:
-      'Sofá Nizza de 200 × 85 cm ($429.990, antes $449.990), modelo insignia del taller con acolchado densidad super soft y tapizado en lino beige impermeable o tono a pedido.',
+      'Sofá Nizza de 200 × 85 cm ($449.990), modelo insignia del taller con acolchado densidad super soft y tapizado en lino beige impermeable o tono a pedido.',
     image: './images/sofa-nizza.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
@@ -762,14 +747,14 @@ export const PRODUCTS: SofaProduct[] = [
   {
     id: 'poltronas-capitone',
     sku: 'MV-POL-027',
-    name: 'Poltronas Capitoné',
+    name: 'Poltronas Talladas Capitoné',
     category: 'Sofás',
-    tag: '1 Cuerpo · Tapiz y Barniz a Elección',
+    tag: 'Pack 2 Poltronas · Tapiz y Barniz a Elección',
     basePrice: 349990,
     shortDesc:
-      'Poltronas Capitoné ($349.990) tapizadas en tela felpa, lino impermeable o cuerina con barniz de madera a elección.',
+      'Pack 2 poltronas talladas capitoné ($349.990) tapizadas en felpa, lino impermeable o cuerina con barniz de madera a elección.',
     fullDesc:
-      'Poltrona individual Capitoné ($349.990) con trabajo artesanal de botones profundos y volutas clásicas. Puedes elegir color de tapiz (felpa, lino impermeable o cuerina) y tono de barniz.',
+      'Pack 2 Poltronas Talladas Capitoné ($349.990) con trabajo artesanal de botones profundos y volutas clásicas talladas en madera. Puedes elegir color de tapiz y tono de barniz.',
     image: './images/poltrona-gris-blanca.jpg',
     leadTime: '10 a 14 días hábiles',
     colors: [
@@ -778,7 +763,7 @@ export const PRODUCTS: SofaProduct[] = [
       { id: 'gris-negra', name: 'Gris Grafito · Madera Negra', fabric: 'Felpa Antimanchas', hex: '#3B3A3A', image: './images/poltrona-gris-negra.jpg' },
     ],
     sizes: [
-      { id: 'std', label: 'Poltrona 1 Cuerpo (90 × 85 cm)', dimensions: '90 × 85 × 78 cm', priceDelta: 0 },
+      { id: 'std', label: 'Pack 2 Poltronas Talladas Capitoné ($349.990)', dimensions: '90 × 85 × 78 cm', priceDelta: 0 },
     ],
     specs: {
       estructura: 'Estructura en madera nativa chilena barnizable a elección',
@@ -794,19 +779,19 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Comedor Pata Torneada',
     category: 'Comedores',
     tag: '6 y 8 Sillas · Estilo Clásico',
-    basePrice: 850000,
+    basePrice: 849990,
     shortDesc:
-      'Comedor clásico con patas torneadas trabajadas y cubierta de madera sólida: 6 sillas ($850.000) u 8 sillas ($950.000).',
+      'Comedor clásico con patas torneadas trabajadas y cubierta de madera sólida: 6 personas ($849.990) u 8 personas ($950.000).',
     fullDesc:
-      'Clásico y sofisticado Comedor Modelo Pata Torneada con patas torneadas trabajadas y calidez en su cubierta de madera. Elige tapiz de sillería y tono de madera en versión de 6 sillas ($850.000) u 8 sillas ($950.000).',
+      'Clásico y sofisticado Comedor Modelo Pata Torneada con patas torneadas trabajadas y calidez en su cubierta de madera. Elige tapiz de sillería y tono de madera en versión de 6 personas ($849.990) u 8 personas ($950.000).',
     image: './images/comedor-pata-torneada.jpg',
     leadTime: '15 a 20 días hábiles',
     colors: [
       { id: 'miel-blanco-marfil', name: 'Cubierta Miel · Base Blanca · Sillas Marfil', fabric: 'Madera Sellada + Tapiz Marfil', hex: '#E5DEC9', image: './images/comedor-pata-torneada.jpg' },
     ],
     sizes: [
-      { id: '6s', label: '6 Sillas · Madera y Tapiz a elección ($850.000)', dimensions: '160 × 100 × 77 cm · 6 sillas', priceDelta: 0 },
-      { id: '8s', label: '8 Sillas · Madera y Tapiz a elección ($950.000)', dimensions: '200 × 100 × 77 cm · 8 sillas', priceDelta: 100000 },
+      { id: '6s', label: '6 Personas · Madera y Tapiz a elección ($849.990)', dimensions: '160 × 100 × 77 cm · 6 sillas', priceDelta: 0 },
+      { id: '8s', label: '8 Personas · Madera y Tapiz a elección ($950.000)', dimensions: '200 × 100 × 77 cm · 8 sillas', priceDelta: 100010 },
     ],
     specs: {
       estructura: 'Mesa rectangular con patas torneadas macizas y cubierta sellada',
