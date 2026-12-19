@@ -6,6 +6,10 @@
       "destination": "https://pagina3.github.io/maestri-vodnizza/"
     },
     {
+      "source": "/admin",
+      "destination": "https://pagina3.github.io/maestri-vodnizza/"
+    },
+    {
       "source": "/((?!api(?:/|$)).*)",
       "destination": "https://pagina3.github.io/maestri-vodnizza/$1"
     }

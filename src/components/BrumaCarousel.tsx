@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Eye, MessageCircle } from 'lucide-react';
-import { PRODUCTS, ProductCategory, SofaProduct } from '../data/products';
+import { ProductCategory, SofaProduct } from '../data/products';
+import { useCatalog } from '../context/CatalogContext';
 import { buildWhatsAppUrl } from '../config/store';
 
 interface BrumaCarouselProps {
@@ -149,6 +150,7 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({
   onSelectProduct,
   onSelectCategory,
 }) => {
+  const { products } = useCatalog();
   const [activeIndex, setActiveIndex] = useState(0);
   const [hasChanged, setHasChanged] = useState(false);
 
@@ -436,10 +438,14 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({
 
   const current = CATEGORY_STAGES[activeIndex];
   const featuredProduct = current.featuredProductId
-    ? PRODUCTS.find((p) => p.id === current.featuredProductId)
+    ? products.find((p) => p.id === current.featuredProductId)
     : undefined;
-  const priceChars = current.priceFrom
-    ? current.priceFrom.toLocaleString('es-CL').split('')
+  const categoryLiveItems = products.filter((p) => p.category === current.category && !p.priceOnRequest && p.basePrice > 0);
+  const livePriceFrom = categoryLiveItems.length > 0
+    ? Math.min(...categoryLiveItems.map((p) => p.basePrice))
+    : current.priceFrom;
+  const priceChars = livePriceFrom
+    ? livePriceFrom.toLocaleString('es-CL').split('')
     : [];
   let letterCounter = 0;
 
@@ -483,7 +489,7 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({
           <div id="orbit">
             {CATEGORY_STAGES.map((stage, i) => {
               const stageProduct = stage.featuredProductId
-                ? PRODUCTS.find((p) => p.id === stage.featuredProductId)
+                ? products.find((p) => p.id === stage.featuredProductId)
                 : undefined;
 
               return (

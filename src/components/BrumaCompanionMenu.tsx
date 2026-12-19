@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { ArrowDown, MessageCircle } from 'lucide-react';
-import { PRODUCTS, ProductCategory, SofaProduct } from '../data/products';
+import { ProductCategory, SofaProduct } from '../data/products';
+import { useCatalog } from '../context/CatalogContext';
 import { buildWhatsAppUrl, formatCLP } from '../config/store';
 
 interface BrumaCompanionMenuProps {
@@ -46,10 +47,11 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
   onSelectCategory,
   onSelectProduct,
 }) => {
+  const { products } = useCatalog();
   const visibleProducts = useMemo(() => {
-    if (selectedCategory === 'Todos') return PRODUCTS;
-    return PRODUCTS.filter((p) => p.category === selectedCategory);
-  }, [selectedCategory]);
+    if (selectedCategory === 'Todos') return products;
+    return products.filter((p) => p.category === selectedCategory);
+  }, [selectedCategory, products]);
 
   const scrollToCustom = () => {
     document.getElementById('a-la-medida')?.scrollIntoView({ behavior: 'smooth' });
@@ -61,7 +63,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
   return (
     <section className="companion-section" id="catalogo">
       <div className="companion-copy">
-        <p className="section-kicker">— CATÁLOGO COMPLETO · {PRODUCTS.length} MODELOS</p>
+        <p className="section-kicker">— CATÁLOGO COMPLETO · {products.length} MODELOS</p>
         <h2>
           Cada pieza,
           <br />
@@ -91,7 +93,7 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
         </div>
 
         <p className="catalog-count">
-          Mostrando {visibleProducts.length} de {PRODUCTS.length} modelos
+          Mostrando {visibleProducts.length} de {products.length} modelos
         </p>
       </div>
 

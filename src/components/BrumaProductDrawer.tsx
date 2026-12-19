@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CreditCard, MessageCircle } from 'lucide-react';
-import { PRODUCTS, SofaProduct } from '../data/products';
+import { SofaProduct } from '../data/products';
+import { useCatalog } from '../context/CatalogContext';
 import { buildWhatsAppUrl, formatCLP } from '../config/store';
 import { getMercadoPagoDirectLink } from '../config/mercadoPagoLinks';
 import { useCart } from '../context/CartContext';
@@ -19,6 +20,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
   bagRef,
   onFlyArrive,
 }) => {
+  const { products } = useCatalog();
   const { addItem } = useCart();
   const [selectedColorId, setSelectedColorId] = useState('');
   const [selectedSizeId, setSelectedSizeId] = useState('');
@@ -43,7 +45,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
 
   if (!product) return null;
 
-  const productIndex = PRODUCTS.findIndex((p) => p.id === product.id);
+  const productIndex = products.findIndex((p) => p.id === product.id);
   const activeColor =
     product.colors.find((c) => c.id === selectedColorId) || product.colors[0];
   const activeSize =
@@ -94,7 +96,7 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
         <div className="product-modal-head">
           <p className="drawer-kicker" style={{ margin: 0 }}>
             {String(Math.max(1, productIndex + 1)).padStart(2, '0')} /{' '}
-            {String(PRODUCTS.length).padStart(2, '0')} · {product.category}
+            {String(products.length).padStart(2, '0')} · {product.category}
           </p>
           <button
             type="button"

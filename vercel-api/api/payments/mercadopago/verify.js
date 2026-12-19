@@ -6,6 +6,7 @@ import {
   normalizePaymentDetails,
   searchMercadoPagoPaymentByOrder,
 } from '../../../lib/mercadopago.js';
+import { updateOrder } from '../../../lib/store.js';
 
 export function OPTIONS(request) {
   return optionsResponse(request);
@@ -44,13 +45,28 @@ export async function GET(request) {
       });
     }
 
+    const resolvedOrderId = mpPayment.external_reference || orderId || '';
+    let storedOrder = null;
+    if (resolvedOrderId) {
+      try {
+        storedOrder = await updateOrder(resolvedOrderId, {
+          status: normalized.status,
+          ...(normalized.status === 'PAGADO' ? { fulfillmentStatus: 'PAGADO' } : {}),
+          paymentDetails: normalized.paymentDetails,
+        });
+      } catch (storeErr) {
+        console.error('[MP Verify] Order update error:', storeErr);
+      }
+    }
+
     metric('mercadopago.payment.verified', 1, { outcome: normalized.status.toLowerCase() });
     return jsonResponse(request, {
       ok: true,
       verified: true,
       isTestMode: cfg.isTestMode,
       mpConfigured: true,
-      orderId: mpPayment.external_reference || orderId || '',
+      orderId: resolvedOrderId,
+      order: storedOrder,
       ...normalized,
     });
   } catch (err) {

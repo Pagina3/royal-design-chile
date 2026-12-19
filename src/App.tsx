@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CartProvider } from './context/CartContext';
+import { CatalogProvider, useCatalog } from './context/CatalogContext';
 import { ProductCategory, SofaProduct } from './data/products';
 import { BrumaHeader } from './components/BrumaHeader';
 import { IntroVideoHero } from './components/IntroVideoHero';
@@ -11,10 +12,34 @@ import { BrumaProductDrawer } from './components/BrumaProductDrawer';
 import { BrumaCartDrawer } from './components/BrumaCartDrawer';
 import { CheckoutModal } from './components/CheckoutModal';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
+import { SuperAdminPanel } from './components/SuperAdminPanel';
 
-export const App: React.FC = () => {
+function checkIsAdminRoute(): boolean {
+  if (typeof window === 'undefined') return false;
+  const path = window.location.pathname.replace(/\/+$/, '');
+  const hash = window.location.hash.toLowerCase();
+  const params = new URLSearchParams(window.location.search);
+  return path.endsWith('/admin') || hash === '#admin' || hash.startsWith('#admin/') || params.get('admin') === '1';
+}
+
+const StorefrontApp: React.FC = () => {
+  const { products } = useCatalog();
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => checkIsAdminRoute());
   const [selectedCategory, setSelectedCategory] = useState<'Todos' | ProductCategory>('Todos');
-  const [activeProduct, setActiveProduct] = useState<SofaProduct | null>(null);
+  const [activeProductId, setActiveProductId] = useState<string | null>(null);
+  const activeProduct: SofaProduct | null = activeProductId
+    ? products.find((p) => p.id === activeProductId) || null
+    : null;
+
+  useEffect(() => {
+    const syncRoute = () => setIsAdminRoute(checkIsAdminRoute());
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
+  }, []);
 
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [externalOrderId, setExternalOrderId] = useState<string | null>(null);
@@ -73,6 +98,18 @@ export const App: React.FC = () => {
     toastTimerRef.current = window.setTimeout(() => setToastVisible(false), 2600);
   };
 
+  if (isAdminRoute) {
+    return (
+      <SuperAdminPanel
+        onExit={() => {
+          const cleanPath = window.location.pathname.replace(/\/admin\/?$/, '/') || '/';
+          window.history.pushState({}, '', cleanPath);
+          setIsAdminRoute(false);
+        }}
+      />
+    );
+  }
+
   return (
     <CartProvider>
       <BrumaHeader bagRef={bagRef} bagBumping={bagBumping} />
@@ -80,7 +117,7 @@ export const App: React.FC = () => {
       <main>
         <IntroVideoHero />
         <BrumaCarousel
-          onSelectProduct={(product) => setActiveProduct(product)}
+          onSelectProduct={(product) => setActiveProductId(product.id)}
           onSelectCategory={(cat) => {
             setSelectedCategory(cat);
             const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,7 +129,7 @@ export const App: React.FC = () => {
         <BrumaCompanionMenu
           selectedCategory={selectedCategory}
           onSelectCategory={setSelectedCategory}
-          onSelectProduct={(product) => setActiveProduct(product)}
+          onSelectProduct={(product) => setActiveProductId(product.id)}
         />
         <BrumaCustomSection />
         <BrumaVisitFooter />
@@ -102,7 +139,7 @@ export const App: React.FC = () => {
 
       <BrumaProductDrawer
         product={activeProduct}
-        onClose={() => setActiveProduct(null)}
+        onClose={() => setActiveProductId(null)}
         bagRef={bagRef}
         onFlyArrive={handleFlyArrive}
       />
@@ -134,5 +171,11 @@ export const App: React.FC = () => {
     </CartProvider>
   );
 };
+
+export const App: React.FC = () => (
+  <CatalogProvider>
+    <StorefrontApp />
+  </CatalogProvider>
+);
 
 export default App;

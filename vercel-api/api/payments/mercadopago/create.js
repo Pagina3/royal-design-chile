@@ -2,6 +2,7 @@ import { metric } from '@vercel/functions';
 import { jsonResponse, optionsResponse } from '../../../lib/cors.js';
 import { createMercadoPagoPreference } from '../../../lib/mercadopago.js';
 import { buildOrderSnapshot } from '../../../lib/orders.js';
+import { saveOrder } from '../../../lib/store.js';
 
 export function OPTIONS(request) {
   return optionsResponse(request);
@@ -41,6 +42,12 @@ export async function POST(request) {
       mode: pref.mode,
       isTestMode: Boolean(pref.isTestMode),
     };
+
+    try {
+      await saveOrder(order);
+    } catch (storeErr) {
+      console.error('[MP Create] Order persist error:', storeErr);
+    }
 
     mode = pref.mode;
     outcome = 'success';

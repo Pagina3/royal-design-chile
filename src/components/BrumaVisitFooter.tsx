@@ -122,7 +122,12 @@ export const BrumaVisitFooter: React.FC = () => {
           TIENDA LA SERENA (AV. ARAUCO 53) · FÁBRICA LA LIGUA (EL TREBAL 1) · VENTAS{' '}
           {STORE_CONFIG.whatsappDisplay} · MERCADO PAGO
         </span>
-        <a href="#proceso">VOLVER ARRIBA ↑</a>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <a href="#admin" style={{ opacity: 0.55, fontSize: '11px' }}>
+            ADMIN
+          </a>
+          <a href="#proceso">VOLVER ARRIBA ↑</a>
+        </div>
       </footer>
     </>
   );
