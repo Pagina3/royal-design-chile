@@ -665,33 +665,6 @@ export const PRODUCTS: SofaProduct[] = [
     },
   },
   {
-    id: 'sofa-milan',
-    sku: 'MV-MIL-022',
-    name: 'Sofá Modelo Milán',
-    category: 'Sofás',
-    tag: '190×85 · Resortes & Tachas',
-    basePrice: 390000,
-    shortDesc:
-      'Elegante Sofá Modelo Milán (190 × 85 cm · $390.000) con resortes, zócalo de madera y finos detalles de tachas.',
-    fullDesc:
-      'Sofá Modelo Milán de 190 × 85 cm ($390.000) con cojines de resortes y espuma de alta densidad, base con patas y zócalo de madera decorado con finas tachas. Tapiz y tonos a elección.',
-    image: './images/sofa-milan.jpg',
-    leadTime: '10 a 14 días hábiles',
-    colors: [
-      { id: 'gris-acero', name: 'Gris Acero', fabric: 'Terciopelo Antimanchas', hex: '#606873', image: './images/sofa-milan.jpg' },
-    ],
-    sizes: [
-      { id: 'std', label: 'Estándar 190 × 85 cm', dimensions: '190 × 85 × 78 cm', priceDelta: 0 },
-    ],
-    specs: {
-      estructura: 'Armazón en madera nativa con zócalo visto y detalle de tachas',
-      relleno: 'Cojines con resortes + espuma de alta densidad',
-      tapiz: 'Tapiz y tono a elección',
-      patas: 'Patas y zócalo en madera lustrada',
-      garantia: '5 años en estructura · 2 años en tapicería',
-    },
-  },
-  {
     id: 'sofa-cama',
     sku: 'MV-SCA-024',
     name: 'Sofá Cama',
@@ -891,36 +864,6 @@ export const PRODUCTS: SofaProduct[] = [
     },
   },
   {
-    id: 'respaldo-florencia',
-    sku: 'MV-RFL-032',
-    name: 'Respaldo Modelo Florencia',
-    category: 'Respaldos',
-    tag: 'Con Tachas · 2P a S. King',
-    basePrice: 160000,
-    photoPending: true,
-    shortDesc:
-      'Imponente respaldo con detalles de tachas: 2 plazas ($160.000), King ($170.000) o Super King ($180.000).',
-    fullDesc:
-      'Imponente. Su diseño con detalles de tachas aportará un estilo majestuoso y de revista a tu habitación. Tapiz y tonos a elección.',
-    image: './images/foto-pendiente.svg',
-    leadTime: '7 a 10 días hábiles',
-    colors: [
-      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
-    ],
-    sizes: [
-      { id: '2p', label: '2 Plazas (150 × 135 cm · $160.000)', dimensions: '150 × 135 × 11 cm', priceDelta: 0 },
-      { id: 'king', label: 'King (180 × 135 cm · $170.000)', dimensions: '180 × 135 × 11 cm', priceDelta: 10000 },
-      { id: 'superking', label: 'Super King (200 × 135 cm · $180.000)', dimensions: '200 × 135 × 11 cm', priceDelta: 20000 },
-    ],
-    specs: {
-      estructura: 'Madera nativa seca en cámara con contorno claveteado',
-      relleno: 'Espuma D30 de confort firme + napa siliconada',
-      tapiz: 'Tapiz y tonos a elección + aplicación manual de tachas',
-      patas: 'Patas de apoyo y fijación trasera',
-      garantia: '5 años en estructura · 2 años en tapicería',
-    },
-  },
-  {
     id: 'respaldo-antonia',
     sku: 'MV-RAN-033',
     name: 'Respaldo Modelo Antonia',
@@ -946,34 +889,6 @@ export const PRODUCTS: SofaProduct[] = [
       relleno: 'Paños diagonales independientes en espuma D30',
       tapiz: 'Tapiz y tonos a elección',
       patas: 'Patas ocultas de soporte + anclaje',
-      garantia: '5 años en estructura · 2 años en tapicería',
-    },
-  },
-  {
-    id: 'respaldo-paula',
-    sku: 'MV-RPA-034',
-    name: 'Respaldo Paula',
-    category: 'Respaldos',
-    tag: '2 Plazas · Tono Crudo',
-    basePrice: 180000,
-    photoPending: true,
-    shortDesc:
-      'Respaldo Paula de 2 plazas ($180.000) en elegante tono crudo o tapiz y color a elección.',
-    fullDesc:
-      'Respaldo Paula de 2 plazas ($180.000) en tono crudo luminoso y cálido, disponible también en otros tonos y telas bajo pedido.',
-    image: './images/foto-pendiente.svg',
-    leadTime: '7 a 10 días hábiles',
-    colors: [
-      { id: 'a-eleccion', name: 'Tapiz a elección (foto pendiente)', fabric: 'Tapiz a elección', hex: '#CFC5B4' },
-    ],
-    sizes: [
-      { id: '2p', label: '2 Plazas · Tono Crudo / A Elección ($180.000)', dimensions: '150 × 135 × 10 cm', priceDelta: 0 },
-    ],
-    specs: {
-      estructura: 'Madera nativa seca en cámara',
-      relleno: 'Espuma HR de confort envolvente + napa suavizada',
-      tapiz: 'Tono crudo natural o tapiz a elección',
-      patas: 'Patas de madera lustrada + anclaje incluido',
       garantia: '5 años en estructura · 2 años en tapicería',
     },
   },
