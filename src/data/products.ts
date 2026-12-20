@@ -456,9 +456,9 @@ export const PRODUCTS: SofaProduct[] = [
     tag: '1 Plaza a Super King',
     basePrice: 99990,
     shortDesc:
-      'Respaldo modelo Príncipe / Princess desde 1 Plaza ($99.990) hasta Super King ($199.990), tono y tela a elección.',
+      'Respaldo modelo Princes desde 1 Plaza ($99.990) hasta Super King ($190.990), tono y tela a elección.',
     fullDesc:
-      'Nuestro diseño Modelo Príncipe / Princess luce un elegante remate superior en doble arco de corona, marco ribeteado y profundo capitoné artesanal con tono y tela a elección desde 1 Plaza hasta Super King.',
+      'Un diseño que combina distinción, romanticismo y elegancia. Nuestro respaldo Princes destaca por su silueta curva y su delicado tapizado capitoné aportando sofisticación y personalidad a tu dormitorio.',
     image: './images/respaldo-princess.jpg',
     leadTime: '10 a 12 días hábiles',
     colors: [
@@ -466,10 +466,10 @@ export const PRODUCTS: SofaProduct[] = [
     ],
     sizes: [
       { id: '1p', label: '1 Plaza (105 × 140 cm · $99.990)', dimensions: '105 × 140 × 11 cm', priceDelta: 0 },
-      { id: '15p', label: '1 1/2 Plaza (120 × 140 cm · $119.990)', dimensions: '120 × 140 × 11 cm', priceDelta: 20000 },
+      { id: '15p', label: '1 1/2 Plaza (120 × 140 cm · $120.990)', dimensions: '120 × 140 × 11 cm', priceDelta: 21000 },
       { id: '2p', label: '2 Plazas (150 × 140 cm · $169.990)', dimensions: '150 × 140 × 11 cm', priceDelta: 70000 },
-      { id: 'king', label: 'King (180 × 140 cm · $185.990)', dimensions: '180 × 140 × 11 cm', priceDelta: 86000 },
-      { id: 'superking', label: 'Super King (200 × 140 cm · $199.990)', dimensions: '200 × 140 × 11 cm', priceDelta: 100000 },
+      { id: 'king', label: 'King (180 × 140 cm · $179.990)', dimensions: '180 × 140 × 11 cm', priceDelta: 80000 },
+      { id: 'superking', label: 'Super King (200 × 140 cm · $190.990)', dimensions: '200 × 140 × 11 cm', priceDelta: 91000 },
     ],
     specs: {
       estructura: 'Silueta corona calada en terciado estructural 18 mm',
@@ -824,9 +824,9 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Respaldo Modelo Sofía',
     category: 'Respaldos',
     tag: 'Geométrico Acolchado · 1P a S. King',
-    basePrice: 99990,
+    basePrice: 109990,
     shortDesc:
-      'Vanguardista respaldo geométrico acolchado desde 1 Plaza ($99.990) hasta Super King ($199.990).',
+      'Vanguardista respaldo geométrico acolchado desde 1 Plaza ($109.990) hasta Super King ($199.990).',
     fullDesc:
       'Vanguardista. Su original diseño geométrico acolchado convierte tu cama en el centro de todas las miradas, brindando modernidad y descanso inigualable. Tapiz y tonos a elección.',
     image: './images/respaldo-sofia.jpg',
@@ -835,11 +835,11 @@ export const PRODUCTS: SofaProduct[] = [
       { id: 'gris-arena', name: 'Gris & Arena Geométrico', fabric: 'Lino Tejido Antimanchas', hex: '#9E9890', image: './images/respaldo-sofia.jpg' },
     ],
     sizes: [
-      { id: '1p', label: '1 Plaza (105 × 135 cm · $99.990)', dimensions: '105 × 135 × 10 cm', priceDelta: 0 },
-      { id: '15p', label: '1 1/2 Plaza (120 × 135 cm · $119.990)', dimensions: '120 × 135 × 10 cm', priceDelta: 20000 },
-      { id: '2p', label: '2 Plazas (150 × 135 cm · $169.990)', dimensions: '150 × 135 × 10 cm', priceDelta: 70000 },
-      { id: 'king', label: 'King (180 × 135 cm · $185.990)', dimensions: '180 × 135 × 10 cm', priceDelta: 86000 },
-      { id: 'superking', label: 'Super King (200 × 135 cm · $199.990)', dimensions: '200 × 135 × 10 cm', priceDelta: 100000 },
+      { id: '1p', label: '1 Plaza (105 × 135 cm · $109.990)', dimensions: '105 × 135 × 10 cm', priceDelta: 0 },
+      { id: '15p', label: '1 1/2 Plaza (120 × 135 cm · $129.990)', dimensions: '120 × 135 × 10 cm', priceDelta: 20000 },
+      { id: '2p', label: '2 Plazas (150 × 135 cm · $179.990)', dimensions: '150 × 135 × 10 cm', priceDelta: 70000 },
+      { id: 'king', label: 'King (180 × 135 cm · $190.990)', dimensions: '180 × 135 × 10 cm', priceDelta: 81000 },
+      { id: 'superking', label: 'Super King (200 × 135 cm · $199.990)', dimensions: '200 × 135 × 10 cm', priceDelta: 90000 },
     ],
     specs: {
       estructura: 'Bastidor reforzado en madera seca en cámara',
@@ -857,7 +857,7 @@ export const PRODUCTS: SofaProduct[] = [
     tag: 'Curvas Suaves · 1P a S. King',
     basePrice: 99990,
     shortDesc:
-      'Hermoso respaldo de curvas suaves y elegantes desde 1 Plaza ($99.990) hasta Super King ($199.990).',
+      'Hermoso respaldo de curvas suaves y elegantes desde 1 Plaza ($99.990) hasta Super King ($180.000).',
     fullDesc:
       'Hermoso. Su diseño elegante y curvas suaves les dará un toque romántico y sofisticado a tu dormitorio. Tapiz y tonos a elección.',
     image: './images/respaldo-mia.jpg',
@@ -868,9 +868,9 @@ export const PRODUCTS: SofaProduct[] = [
     sizes: [
       { id: '1p', label: '1 Plaza (105 × 138 cm · $99.990)', dimensions: '105 × 138 × 10 cm', priceDelta: 0 },
       { id: '15p', label: '1 1/2 Plaza (120 × 138 cm · $119.990)', dimensions: '120 × 138 × 10 cm', priceDelta: 20000 },
-      { id: '2p', label: '2 Plazas (150 × 138 cm · $169.990)', dimensions: '150 × 138 × 10 cm', priceDelta: 70000 },
-      { id: 'king', label: 'King (180 × 138 cm · $185.990)', dimensions: '180 × 138 × 10 cm', priceDelta: 86000 },
-      { id: 'superking', label: 'Super King (200 × 138 cm · $199.990)', dimensions: '200 × 138 × 10 cm', priceDelta: 100000 },
+      { id: '2p', label: '2 Plazas (150 × 138 cm · $160.000)', dimensions: '150 × 138 × 10 cm', priceDelta: 60010 },
+      { id: 'king', label: 'King (180 × 138 cm · $170.000)', dimensions: '180 × 138 × 10 cm', priceDelta: 70010 },
+      { id: 'superking', label: 'Super King (200 × 138 cm · $180.000)', dimensions: '200 × 138 × 10 cm', priceDelta: 80010 },
     ],
     specs: {
       estructura: 'Silueta curva calada en terciado estructural 18 mm',
@@ -886,9 +886,9 @@ export const PRODUCTS: SofaProduct[] = [
     name: 'Respaldo Modelo Antonia',
     category: 'Respaldos',
     tag: 'Cojines Diagonales · 1P a S. King',
-    basePrice: 99990,
+    basePrice: 109990,
     shortDesc:
-      'Respaldo moderno de cojines diagonales asimétricos desde 1 Plaza ($99.990) hasta Super King ($199.990).',
+      'Respaldo moderno de cojines diagonales asimétricos desde 1 Plaza ($109.990) hasta Super King ($209.990).',
     fullDesc:
       'Elegante respaldo moderno. Su diseño de cojines diagonales asimétricos le dará un toque vanguardista y distintivo a tu habitación. Tapiz y tonos a elección.',
     image: './images/respaldo-antonia.jpg',
@@ -897,11 +897,11 @@ export const PRODUCTS: SofaProduct[] = [
       { id: 'verde-esmeralda', name: 'Verde Esmeralda', fabric: 'Terciopelo Antimanchas', hex: '#113D35', image: './images/respaldo-antonia.jpg' },
     ],
     sizes: [
-      { id: '1p', label: '1 Plaza (105 × 135 cm · $99.990)', dimensions: '105 × 135 × 10 cm', priceDelta: 0 },
-      { id: '15p', label: '1 1/2 Plaza (120 × 135 cm · $119.990)', dimensions: '120 × 135 × 10 cm', priceDelta: 20000 },
-      { id: '2p', label: '2 Plazas (150 × 135 cm · $169.990)', dimensions: '150 × 135 × 10 cm', priceDelta: 70000 },
-      { id: 'king', label: 'King (180 × 135 cm · $185.990)', dimensions: '180 × 135 × 10 cm', priceDelta: 86000 },
-      { id: 'superking', label: 'Super King (200 × 135 cm · $199.990)', dimensions: '200 × 135 × 10 cm', priceDelta: 100000 },
+      { id: '1p', label: '1 Plaza (105 × 135 cm · $109.990)', dimensions: '105 × 135 × 10 cm', priceDelta: 0 },
+      { id: '15p', label: '1 1/2 Plaza (120 × 135 cm · $139.990)', dimensions: '120 × 135 × 10 cm', priceDelta: 30000 },
+      { id: '2p', label: '2 Plazas (150 × 135 cm · $179.990)', dimensions: '150 × 135 × 10 cm', priceDelta: 70000 },
+      { id: 'king', label: 'King (180 × 135 cm · $190.990)', dimensions: '180 × 135 × 10 cm', priceDelta: 81000 },
+      { id: 'superking', label: 'Super King (200 × 135 cm · $209.990)', dimensions: '200 × 135 × 10 cm', priceDelta: 100000 },
     ],
     specs: {
       estructura: 'Tablero estructural reforzado en pino seco',
