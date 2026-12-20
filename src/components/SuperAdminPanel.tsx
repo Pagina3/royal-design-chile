@@ -43,6 +43,7 @@ interface SuperAdminPanelProps {
 const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Todos',
   'Sofás',
+  'Poltronas',
   'Comedores',
   'Respaldos',
   'Banquetas',
@@ -292,16 +293,21 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({ onExit }) => {
     setProdSaving(true);
     setProdError('');
     try {
-      const cleanBasePrice = Math.max(0, Math.round(Number(draftBasePrice) || 0));
+      let cleanBasePrice = Math.max(0, Math.round(Number(draftBasePrice) || 0));
       const sizePrices: Record<string, number> = {};
       if (editingProduct.sizes.length === 1) {
         sizePrices[editingProduct.sizes[0].id] = cleanBasePrice;
       } else {
+        const numericValues: number[] = [];
         for (const [sid, val] of Object.entries(draftSizePrices)) {
           const num = Math.round(Number(val));
           if (Number.isFinite(num) && num >= 0) {
             sizePrices[sid] = num;
+            numericValues.push(num);
           }
+        }
+        if (numericValues.length > 0) {
+          cleanBasePrice = Math.min(...numericValues);
         }
       }
 
@@ -1000,7 +1006,11 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({ onExit }) => {
               {!draftPriceOnReq && (
                 <>
                   <div className="admin-field">
-                    <label htmlFor="prod-base-price">Precio base (CLP)</label>
+                    <label htmlFor="prod-base-price">
+                      {editingProduct.sizes.length > 1
+                        ? 'Precio base / desde (CLP · se sincroniza con la medida menor)'
+                        : 'Precio base (CLP)'}
+                    </label>
                     <input
                       id="prod-base-price"
                       type="number"
@@ -1008,7 +1018,14 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({ onExit }) => {
                       min={0}
                       className="admin-input"
                       value={draftBasePrice}
-                      onChange={(e) => setDraftBasePrice(e.target.value)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setDraftBasePrice(val);
+                        if (editingProduct.sizes.length > 1 && editingProduct.sizes[0]) {
+                          const firstId = editingProduct.sizes[0].id;
+                          setDraftSizePrices((prev) => ({ ...prev, [firstId]: val }));
+                        }
+                      }}
                     />
                   </div>
 
@@ -1030,24 +1047,36 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({ onExit }) => {
                     <div className="admin-field">
                       <label>Precios por medida / formato</label>
                       <div className="admin-size-grid">
-                        {editingProduct.sizes.map((s) => (
-                          <div key={s.id} className="admin-size-row">
-                            <span>{s.dimensions || s.label}</span>
-                            <input
-                              type="number"
-                              inputMode="numeric"
-                              min={0}
-                              className="admin-input"
-                              value={draftSizePrices[s.id] ?? ''}
-                              onChange={(e) =>
-                                setDraftSizePrices((prev) => ({
-                                  ...prev,
-                                  [s.id]: e.target.value,
-                                }))
-                              }
-                            />
-                          </div>
-                        ))}
+                        {editingProduct.sizes.map((s, idx) => {
+                          const cleanName = s.label
+                            .replace(/\s*\([^)]*\$[\d.]+[^)]*\)\s*/g, ' ')
+                            .replace(/\s*·\s*\$[\d.]+/g, '')
+                            .trim();
+                          return (
+                            <div key={s.id} className="admin-size-row">
+                              <span>
+                                <strong>{cleanName}</strong> · {s.dimensions}
+                              </span>
+                              <input
+                                type="number"
+                                inputMode="numeric"
+                                min={0}
+                                className="admin-input"
+                                value={draftSizePrices[s.id] ?? ''}
+                                onChange={(e) => {
+                                  const val = e.target.value;
+                                  setDraftSizePrices((prev) => ({
+                                    ...prev,
+                                    [s.id]: val,
+                                  }));
+                                  if (idx === 0) {
+                                    setDraftBasePrice(val);
+                                  }
+                                }}
+                              />
+                            </div>
+                          );
+                        })}
                       </div>
                     </div>
                   )}

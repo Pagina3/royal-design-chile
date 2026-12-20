@@ -15,6 +15,7 @@ interface CatalogSectionProps {
 const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Todos',
   'Sofás',
+  'Poltronas',
   'Comedores',
   'Respaldos',
   'Banquetas',

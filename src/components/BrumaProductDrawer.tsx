@@ -189,21 +189,93 @@ export const BrumaProductDrawer: React.FC<BrumaProductDrawerProps> = ({
 
             <div>
               <div className="option-label" style={{ marginBottom: '7px' }}>
-                FORMATO Y MEDIDAS · {activeSize.dimensions}
+                {product.sizes.length > 1 && !product.priceOnRequest
+                  ? `PRECIOS POR MEDIDA · ${activeSize.dimensions}`
+                  : `FORMATO Y MEDIDAS · ${activeSize.dimensions}`}
               </div>
-              <div className="choices" role="group" aria-label="Formato y medidas">
-                {product.sizes.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    className="choice"
-                    aria-pressed={activeSize.id === s.id ? 'true' : 'false'}
-                    onClick={() => setSelectedSizeId(s.id)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
+              {product.sizes.length > 1 && !product.priceOnRequest ? (
+                <div
+                  role="group"
+                  aria-label="Precios por medida"
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '6px',
+                  }}
+                >
+                  {product.sizes.map((s) => {
+                    const sizeTotal = product.basePrice + s.priceDelta;
+                    const isSelected = activeSize.id === s.id;
+                    const cleanName = s.label
+                      .replace(/\s*\([^)]*\$[\d.]+[^)]*\)\s*/g, ' ')
+                      .replace(/\s*·\s*\$[\d.]+/g, '')
+                      .trim();
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        aria-pressed={isSelected ? 'true' : 'false'}
+                        onClick={() => setSelectedSizeId(s.id)}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: '10px',
+                          width: '100%',
+                          padding: '10px 12px',
+                          borderRadius: '10px',
+                          border: isSelected ? '1.5px solid #2b241b' : '1px solid #d5cab6',
+                          background: isSelected ? '#2b241b' : '#f7f2e8',
+                          color: isSelected ? '#f7f1e3' : '#2b241b',
+                          fontSize: '13.5px',
+                          fontWeight: isSelected ? 700 : 500,
+                          cursor: 'pointer',
+                          textAlign: 'left',
+                          transition: 'all 0.15s ease',
+                        }}
+                      >
+                        <span>
+                          {cleanName}
+                          <small
+                            style={{
+                              display: 'block',
+                              fontSize: '11px',
+                              fontWeight: 400,
+                              opacity: isSelected ? 0.8 : 0.68,
+                              marginTop: '1px',
+                            }}
+                          >
+                            {s.dimensions}
+                          </small>
+                        </span>
+                        <strong
+                          style={{
+                            fontSize: '14px',
+                            whiteSpace: 'nowrap',
+                            color: isSelected ? '#e2c08f' : '#2b241b',
+                          }}
+                        >
+                          {formatCLP(sizeTotal)}
+                        </strong>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="choices" role="group" aria-label="Formato y medidas">
+                  {product.sizes.map((s) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      className="choice"
+                      aria-pressed={activeSize.id === s.id ? 'true' : 'false'}
+                      onClick={() => setSelectedSizeId(s.id)}
+                    >
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
 
             {product.priceOnRequest ? (

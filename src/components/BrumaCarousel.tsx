@@ -38,14 +38,33 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Sofás ', false],
       ['de Autor', true],
     ],
-    subLabel: 'CATEGORÍA 01 · 32 MODELOS DISPONIBLES',
-    desc: 'Chesterfield clásicos, seccionales, sofás cama, poltronas y diseño orgánico Nube y Velora. Madera seca en cámara y tapiz a elección.',
-    tastes: ['32 MODELOS', 'SOFÁS, SECCIONALES Y POLTRONAS', 'DESPACHO GRATIS'],
+    subLabel: 'CATEGORÍA 01 · 30 MODELOS DISPONIBLES',
+    desc: 'Chesterfield clásicos, seccionales, sofás cama y diseño orgánico Nube y Velora. Madera seca en cámara y tapiz a elección.',
+    tastes: ['30 MODELOS', 'SOFÁS, SECCIONALES Y SOFÁS CAMA', 'DESPACHO GRATIS'],
     swatches: ['#6E3A24'],
     ambientGlow:
       'radial-gradient(ellipse at 67% 50%, rgba(168, 108, 52, 0.34) 0%, rgba(110, 58, 36, 0.24) 40%, #19160f 70%)',
     priceFrom: 290990,
     ctaLabel: 'VER SOFÁS',
+  },
+  {
+    id: 'cat-poltronas',
+    category: 'Poltronas',
+    featuredProductId: 'poltronas-lisas-capitone',
+    image: './images/poltrona-lisa-marfil.jpg',
+    isProductPhoto: true,
+    lines: [
+      ['Poltronas ', false],
+      ['Capitoné', true],
+    ],
+    subLabel: 'CATEGORÍA 02 · 2 MODELOS · PACK 2 POLTRONAS',
+    desc: 'Pack 2 poltronas lisas y talladas capitoné en madera sólida con tapiz, color y tono de barniz a elección.',
+    tastes: ['PACK 2 POLTRONAS', 'LISAS Y TALLADAS', 'DESDE $299.990'],
+    swatches: ['#DDD4C6', '#C58C17'],
+    ambientGlow:
+      'radial-gradient(ellipse at 67% 50%, rgba(197, 140, 23, 0.30) 0%, rgba(110, 78, 32, 0.22) 40%, #19160f 70%)',
+    priceFrom: 299990,
+    ctaLabel: 'VER POLTRONAS',
   },
   {
     id: 'cat-comedores',
@@ -57,7 +76,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Comedores ', false],
       ['Macizos', true],
     ],
-    subLabel: 'CATEGORÍA 02 · 3 MODELOS · 6 Y 8 SILLAS',
+    subLabel: 'CATEGORÍA 03 · 3 MODELOS · 6 Y 8 SILLAS',
     desc: 'Comedores Gaviota, Pata Torneada y Capri en 6 o 8 sillas, con tapiz y terminación de madera a elección.',
     tastes: ['6 Y 8 PERSONAS', 'GAVIOTA, TORNEADA Y CAPRI', 'DESDE $749.990'],
     swatches: ['#4A494C'],
@@ -76,7 +95,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Respaldos ', false],
       ['Capitoné', true],
     ],
-    subLabel: 'CATEGORÍA 03 · 11 MODELOS · 1 PLAZA A SUPER KING',
+    subLabel: 'CATEGORÍA 04 · 11 MODELOS · 1 PLAZA A SUPER KING',
     desc: 'Modelos Imperial, Reina, Victoria, Royal, Sofía, Mía, Antonia, Príncipe/Princess, Geométrico, Capitoné y Acanalado.',
     tastes: ['11 MODELOS', '1 PLAZA A SUPER KING', 'DESDE $85.990'],
     swatches: ['#DDD4C5'],
@@ -95,7 +114,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Banquetas ', false],
       ['Pie de Cama', true],
     ],
-    subLabel: 'CATEGORÍA 04 · DORMITORIO Y VESTIDOR',
+    subLabel: 'CATEGORÍA 05 · DORMITORIO Y VESTIDOR',
     desc: 'Banqueta baúl de 140 × 45 cm con cubierta superior capitoné abotonada, estructura en pino seco y patas de madera oscura. Combínala en el mismo tapiz de tu respaldo.',
     tastes: ['PIE DE CAMA', '140 × 45 CM', 'TERCIOPELO ANTIMANCHAS'],
     swatches: ['#1F2F4C'],
@@ -114,7 +133,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Puffs ', false],
       ['Capitoné', true],
     ],
-    subLabel: 'CATEGORÍA 05 · 2 MODELOS · CAPITONÉ Y GIRATORIO',
+    subLabel: 'CATEGORÍA 06 · 2 MODELOS · CAPITONÉ Y GIRATORIO',
     desc: 'Puffs redondos capitoné hechos a mano con base fija o giratoria 360° y terminaciones con tachas metálicas.',
     tastes: ['CAPITONÉ ARTESANAL', 'FIJO Y GIRATORIO', 'DESDE $179.990'],
     swatches: ['#0D5E63'],
@@ -133,7 +152,7 @@ const CATEGORY_STAGES: CategoryStage[] = [
       ['Mesas ', false],
       ['de Centro', true],
     ],
-    subLabel: 'CATEGORÍA 06 · 3 MODELOS · MADERA Y CAPITONÉ',
+    subLabel: 'CATEGORÍA 07 · 3 MODELOS · MADERA Y CAPITONÉ',
     desc: 'Mesas de centro Aurora ovalada (100×50 cm), Luna redonda (Ø 50 cm) en madera acanalada y Cuadrada Capitoné (80×80 cm).',
     tastes: ['AURORA 100×50', 'LUNA Ø 50', 'CUADRADA CAPITONÉ 80×80'],
     swatches: ['#C98C47'],
@@ -479,8 +498,8 @@ export const BrumaCarousel: React.FC<BrumaCarouselProps> = ({
               </defs>
               <text>
                 <textPath href="#rim-path" startOffset="0%">
-                  01 SOFÁS · 02 COMEDORES · 03 RESPALDOS · 04 BANQUETAS · 05 PUFFS · 06 MESAS DE
-                  CENTRO · MAESTRI VODNIZZA ·{' '}
+                  01 SOFÁS · 02 POLTRONAS · 03 COMEDORES · 04 RESPALDOS · 05 BANQUETAS · 06 PUFFS ·
+                  07 MESAS DE CENTRO · MAESTRI VODNIZZA ·{' '}
                 </textPath>
               </text>
             </svg>

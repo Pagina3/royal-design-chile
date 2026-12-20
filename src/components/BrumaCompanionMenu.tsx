@@ -13,6 +13,7 @@ interface BrumaCompanionMenuProps {
 const CATEGORIES: ('Todos' | ProductCategory)[] = [
   'Todos',
   'Sofás',
+  'Poltronas',
   'Comedores',
   'Respaldos',
   'Banquetas',
@@ -70,9 +71,10 @@ export const BrumaCompanionMenu: React.FC<BrumaCompanionMenuProps> = ({
           <em>hecha a mano.</em>
         </h2>
         <p>
-          Todos nuestros sofás, comedores, respaldos, banquetas, puffs y mesas de centro nacen con
-          esta misma estructura y tapicería en Maestri Vodnizza (La Serena). Selecciona cualquier
-          modelo para abrir su ficha completa, elegir tapiz, medidas y comprar con Mercado Pago.
+          Todos nuestros sofás, poltronas, comedores, respaldos, banquetas, puffs y mesas de
+          centro nacen con esta misma estructura y tapicería en Maestri Vodnizza (La Serena).
+          Selecciona cualquier modelo para abrir su ficha completa, elegir tapiz, medidas y comprar
+          con Mercado Pago.
         </p>
 
         <div className="catalog-filter-pills" role="tablist" aria-label="Filtrar catálogo">
