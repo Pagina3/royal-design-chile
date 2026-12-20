@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { SofaProduct } from '../data/products';
+import { useCatalog } from './CatalogContext';
 
 export interface CartItem {
   key: string;
@@ -40,6 +41,7 @@ const STORAGE_KEY = 'mv_cart_v2';
 const CartContext = createContext<CartContextValue | null>(null);
 
 export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { products } = useCatalog();
   const [items, setItems] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -59,6 +61,40 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // ignore storage errors
     }
   }, [items]);
+
+  // Keep cart item prices & photos synced with live Super Admin catalog overrides
+  useEffect(() => {
+    if (products.length === 0) return;
+    setItems((prev) => {
+      let changed = false;
+      const next = prev.map((item) => {
+        const liveProd = products.find((p) => p.id === item.productId);
+        if (!liveProd) return item;
+        const liveColor = liveProd.colors.find((c) => c.id === item.colorId) || liveProd.colors[0];
+        const liveSize = liveProd.sizes.find((s) => s.id === item.sizeId) || liveProd.sizes[0];
+        const livePrice = liveProd.basePrice + liveSize.priceDelta;
+        const liveImage = liveColor?.image || liveProd.image;
+        const liveSizeLabel = liveSize.label;
+        if (
+          item.unitPrice !== livePrice ||
+          item.image !== liveImage ||
+          item.sizeLabel !== liveSizeLabel ||
+          item.name !== liveProd.name
+        ) {
+          changed = true;
+          return {
+            ...item,
+            name: liveProd.name,
+            unitPrice: livePrice,
+            image: liveImage,
+            sizeLabel: liveSizeLabel,
+          };
+        }
+        return item;
+      });
+      return changed ? next : prev;
+    });
+  }, [products]);
 
   const addItem: CartContextValue['addItem'] = ({
     product,

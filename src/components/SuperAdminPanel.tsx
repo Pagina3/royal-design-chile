@@ -292,16 +292,21 @@ export const SuperAdminPanel: React.FC<SuperAdminPanelProps> = ({ onExit }) => {
     setProdSaving(true);
     setProdError('');
     try {
+      const cleanBasePrice = Math.max(0, Math.round(Number(draftBasePrice) || 0));
       const sizePrices: Record<string, number> = {};
-      for (const [sid, val] of Object.entries(draftSizePrices)) {
-        const num = Math.round(Number(val));
-        if (Number.isFinite(num) && num >= 0) {
-          sizePrices[sid] = num;
+      if (editingProduct.sizes.length === 1) {
+        sizePrices[editingProduct.sizes[0].id] = cleanBasePrice;
+      } else {
+        for (const [sid, val] of Object.entries(draftSizePrices)) {
+          const num = Math.round(Number(val));
+          if (Number.isFinite(num) && num >= 0) {
+            sizePrices[sid] = num;
+          }
         }
       }
 
       const patch: ProductOverride = {
-        basePrice: Math.max(0, Math.round(Number(draftBasePrice) || 0)),
+        basePrice: cleanBasePrice,
         compareAtPrice:
           draftComparePrice.trim() && Number(draftComparePrice) > 0
             ? Math.round(Number(draftComparePrice))

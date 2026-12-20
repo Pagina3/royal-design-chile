@@ -57,6 +57,13 @@ function applyOverrideToProduct(
 
   const sizePrices = ov.sizePrices || {};
   const sizes = base.sizes.map((s) => {
+    if (base.sizes.length === 1) {
+      return {
+        ...s,
+        priceDelta: 0,
+        label: updatePriceInLabel(s.label, basePrice),
+      };
+    }
     const overrideTotal = sizePrices[s.id];
     if (typeof overrideTotal === 'number' && overrideTotal >= 0) {
       return {
