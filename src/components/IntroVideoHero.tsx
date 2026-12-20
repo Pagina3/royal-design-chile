@@ -51,7 +51,7 @@ export const IntroVideoHero: React.FC = () => {
 
     video.muted = isMuted;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || hasEndedRef.current) {
+    if (prefersReduced || (!isMobile && hasEndedRef.current)) {
       freezeAtFinalFrame(video);
       return;
     }
@@ -67,6 +67,11 @@ export const IntroVideoHero: React.FC = () => {
 
   const handleEnded = () => {
     const video = videoRef.current;
+    if (isMobile && video) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+      return;
+    }
     if (video) {
       video.pause();
     }
@@ -104,6 +109,7 @@ export const IntroVideoHero: React.FC = () => {
         className="intro-hero-video"
         src={isMobile ? './videos/intro-mobile.mp4?v=2' : './videos/intro-desktop.mp4'}
         autoPlay
+        loop={isMobile}
         muted={isMuted}
         playsInline
         preload="auto"
@@ -114,7 +120,7 @@ export const IntroVideoHero: React.FC = () => {
 
       <div className="intro-hero-vignette" aria-hidden="true" />
 
-      <div className={`intro-hero-actions ${hasEnded ? 'is-ready' : ''}`}>
+      <div className={`intro-hero-actions ${hasEnded || isMobile ? 'is-ready' : ''}`}>
         <button
           type="button"
           className="intro-hero-btn-primary"
